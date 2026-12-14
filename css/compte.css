@@ -50,7 +50,7 @@ div#carte div#informations p {
 	padding: 10px 0;
 	border-top: 1px solid var(--line);
 	color: var(--text-2);
-	font-size: 0.92rem;
+	font-size: 1rem;
 }
 div#carte div#informations p.titre {
 	padding: 4px 0 14px 0;
@@ -77,7 +77,7 @@ div#carte div#parametres p {
 	align-items: center;
 	gap: 8px;
 	color: var(--text-2);
-	font-size: 0.92rem;
+	font-size: 1rem;
 }
 div#carte div#parametres p.titre {
 	color: var(--text);

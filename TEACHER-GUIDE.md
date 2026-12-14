@@ -1,4 +1,4 @@
-# Guide d'installation de la refonte (version 4, style « terminal »)
+# Guide d'installation de la refonte (version 4.1, style « terminal »)
 
 Ce guide explique, étape par étape, comment mettre le nouveau style sur le site
 Alkhwarizmique. **Aucune ligne de PHP n'est à écrire.** Le fonctionnement du site
@@ -32,11 +32,13 @@ Le plus simple : **remplacer tout le dossier `css/`**. Le logo garde le même no
 
 | Fichier ou dossier | Rôle |
 |---|---|
-| `fonts/` (nouveau dossier, à mettre à la racine du site, à côté de `css/`) | la police IBM Plex Mono (6 fichiers `.woff2`) et sa licence `OFL.txt` (licence libre, gratuite, usage autorisé sur un site) |
+| `fonts/` (nouveau dossier, à mettre à la racine du site, à côté de `css/`) | les polices IBM Plex Mono (menu, boutons, code) et IBM Plex Sans (longs textes de cours) : 11 fichiers `.woff2` et la licence `OFL.txt` (licence libre, gratuite, usage autorisé sur un site) |
 | `js/refonte.js` (nouveau) | mode clair / sombre, dossier « Activités », noms d'étapes clairs, bloc « Ma progression », fond animé, barre d'état, raccourcis clavier, bouton « mes commentaires », indicateur de chargement, confettis |
 
 - Sans le dossier `fonts/`, le site marche quand même : il prend la police « machine à écrire »
-  de l'ordinateur (Menlo, Consolas…).
+  de l'ordinateur (Menlo, Consolas…) et la police sans empattement du système pour les textes.
+- Si le serveur envoie les `.woff2` avec un mauvais type (`application/octet-stream`), les navigateurs
+  les lisent quand même ; pour bien faire, déclarer `font/woff2` pour l'extension `.woff2`.
 - `refonte.js` est **facultatif** : sans lui, le site marche et garde le nouveau style
   (sans fond animé, et la zone « Mes commentaires » reste affichée comme avant).
   Il ne modifie aucun formulaire et n'envoie rien au serveur.
@@ -82,8 +84,14 @@ C'est tout. Il n'y a rien d'autre à changer.
 - **Raccourcis clavier** : 1 à 6 = rubriques du menu, t = thème, c = commentaires. Ils ne marchent pas
   pendant qu'on écrit dans un champ. Ils « cliquent » les vrais boutons, donc l'alerte
   « modifications non enregistrées » reste active.
-- **Fond animé** : léger (une dizaine d'images par seconde), il s'arrête quand l'onglet est caché, et reste
-  immobile si l'appareil demande « réduire les animations ».
+- **Lisibilité** : les longs textes (cours, consignes) sont en IBM Plex Sans, un peu plus grands, avec des lignes
+  de 70 à 80 caractères au maximum ; le menu, les boutons et le code restent en chasse fixe. Le texte posé
+  directement sur le fond a un fond uni, pour que le fond animé ne le gêne jamais.
+- **Fond animé** : très léger. Le motif de caractères est dessiné une seule fois puis déplacé par le navigateur
+  (animation CSS, environ une case par seconde) ; la souris éclaire les caractères autour d'elle. Tout s'arrête
+  quand l'onglet est caché, quand la fenêtre perd le focus et après 5 secondes sans souris ni clavier. Sur un
+  ordinateur faible (2 cœurs ou moins, 2 Go ou moins) le motif ne bouge plus, seule la souris l'éclaire ; avec
+  « réduire les animations », c'est une image fixe.
 - **Bloc « Ma progression »** (accueil) : calculé dans le navigateur à partir des pourcentages déjà affichés
   sur les pages Activités, Python et Projets. L'élève doit les ouvrir une fois ; c'est propre à chaque navigateur.
 - **Animations** : indicateur « [/] chargement » pendant le changement de page, confettis en caractères à

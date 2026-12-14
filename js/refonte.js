@@ -290,73 +290,168 @@
 	}
 
 	/* ---------- 7. Fond animé : champ de caractères ASCII ----------
-	   Un "plasma" de caractères . : - = + * qui dérive lentement, très pâle,
-	   et s'éclaire un peu autour de la souris. Peu coûteux : environ 12
-	   images par seconde, arrêté quand l'onglet est caché, une seule image
-	   fixe si l'appareil demande moins d'animations. */
+	Conçu pour ne presque rien coûter, même sur un PC faible :
+	  - le champ de caractères (. , : ; - = + *) est dessiné UNE SEULE FOIS
+	    sur une petite tuile qui se répète, puis déplacé case par case par
+	    une animation CSS "par paliers" (environ 1 déplacement par seconde) :
+	    aucun calcul en JavaScript, aucune image à redessiner ;
+	  - la souris éclaire les caractères autour d'elle sur un petit canevas
+	    (une centaine de cases au maximum, seulement quand la souris bouge) ;
+	  - arrêt quand l'onglet est caché, quand la fenêtre perd le focus, et après
+	    5 s sans souris ni clavier ni défilement (il repart au moindre geste) ;
+	  - PC faible (2 cœurs ou moins, 2 Go ou moins) ou page lente à l'ouverture :
+	    pas de déplacement, seulement la réaction à la souris ;
+	  - si l'éclairage de la souris est lent, il est coupé : image fixe ;
+	  - mouvements réduits (réglage de l'appareil) : une image fixe, rien d'autre.
+	Rien n'est alloué à chaque image, et le rendu Retina n'est pas utilisé. */
 	function background() {
-		var cv = document.createElement("canvas");
-		cv.className = "nsi-bg";
-		cv.setAttribute("aria-hidden", "true");
-		document.body.insertBefore(cv, document.body.firstChild);
-		var ctx = cv.getContext("2d"), ramp = " .,:;-=+*";
-		var cw = 14, ch = 22, cols = 0, rows = 0, dpr = 1, rgb = "17,17,17", font = "monospace";
-		var mx = -999, my = -999, raf = 0, last = 0, t = 0;
+		var CW = 16, CH = 26, TX = 32, TY = 32;			// case 16 × 26 px ; tuile de 32 × 32 cases
+		var RAMP = " .,:;-=+*", GLYPHS = RAMP.length - 1, LEVELS = 6;
+		var ALPHA = [0.035, 0.05, 0.065, 0.085, 0.11, 0.22];	// très pâle ; seul le centre du halo de la souris monte à 0,22
+		var STEP_MS = 900, IDLE = 5000, RADIUS = 150;
+		var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+			(navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+		var layer = document.createElement("div");		// la tuile répétée, déplacée par CSS
+		layer.className = "nsi-bg";
+		layer.setAttribute("aria-hidden", "true");
+		var fx = document.createElement("canvas");		// éclairage autour de la souris
+		fx.className = "nsi-bg-fx";
+		fx.setAttribute("aria-hidden", "true");
+		document.body.insertBefore(fx, document.body.firstChild);
+		document.body.insertBefore(layer, document.body.firstChild);
+		var ctx = fx.getContext("2d");
+
+		// Champ de caractères de la tuile : somme d'ondes qui se raccordent d'un bord à l'autre
+		var field = new Uint8Array(TX * TY), x, y, k;
+		var WAVES = [[1, 0, 0.0], [0, 1, 1.3], [1, 1, 2.1], [2, -1, 0.7], [1, 2, 4.0]];
+		for (y = 0; y < TY; y++) for (x = 0; x < TX; x++) {
+			var v = 0;
+			for (k = 0; k < WAVES.length; k++) v += Math.sin(2 * Math.PI * (WAVES[k][0] * x / TX + WAVES[k][1] * y / TY) + WAVES[k][2]);
+			var n = Math.floor((v + 5) / 10 * GLYPHS * 1.3) - 2;		// beaucoup de vide
+			field[y * TX + x] = n < 0 ? 0 : (n > GLYPHS ? GLYPHS : n);
+		}
+
+		var rgb = "17,17,17", font = "monospace";
+		var atlas = document.createElement("canvas"), actx = atlas.getContext("2d");
 		function colors() {
 			var cs = getComputedStyle(root);
 			rgb = cs.getPropertyValue("--glyph").trim() || "17, 17, 17";
 			font = cs.getPropertyValue("--mono").trim() || "monospace";
 		}
-		function size() {
-			dpr = Math.min(window.devicePixelRatio || 1, 2);
-			cw = innerWidth < 700 ? 16 : 14;
-			cols = Math.ceil(innerWidth / cw) + 1;
-			rows = Math.ceil(innerHeight / ch) + 1;
-			cv.width = innerWidth * dpr;
-			cv.height = innerHeight * dpr;
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		function paintTile() {						// une seule fois (et au changement de thème)
 			colors();
+			var tile = document.createElement("canvas"), t = tile.getContext("2d");
+			tile.width = TX * CW; tile.height = TY * CH;
+			t.font = "14px " + font; t.textBaseline = "top";
+			atlas.width = GLYPHS * CW; atlas.height = LEVELS * CH;
+			actx.font = "14px " + font; actx.textBaseline = "top";
+			var l, g;
+			for (l = 0; l < LEVELS; l++) {
+				actx.fillStyle = "rgba(" + rgb + "," + ALPHA[l] + ")";
+				for (g = 1; g <= GLYPHS; g++) actx.fillText(RAMP.charAt(g), (g - 1) * CW + 2, l * CH + 4);
+			}
+			for (var yy = 0; yy < TY; yy++) for (var xx = 0; xx < TX; xx++) {
+				var nn = field[yy * TX + xx];
+				if (nn < 1) continue;
+				t.drawImage(atlas, (nn - 1) * CW, (nn >> 1) * CH, CW, CH, xx * CW, yy * CH, CW, CH);
+			}
+			layer.style.backgroundImage = "url(" + tile.toDataURL("image/png") + ")";
+			layer.style.backgroundSize = TX * CW + "px " + TY * CH + "px";
 		}
-		function draw() {
-			ctx.clearRect(0, 0, innerWidth, innerHeight);
-			ctx.font = "13px " + font;
-			ctx.textBaseline = "top";
-			for (var y = 0; y < rows; y++) {
-				for (var x = 0; x < cols; x++) {
-					var v = Math.sin(x * 0.11 + t * 0.5) + Math.sin(y * 0.19 - t * 0.35) +
-						Math.sin((x + y) * 0.06 + t * 0.25) + Math.sin(Math.sqrt(x * x * 0.8 + y * y) * 0.12 - t * 0.4);
-					var n = Math.floor((v + 4) / 8 * ramp.length * 1.25) - 2;	// beaucoup de vide
-					var px = x * cw, py = y * ch, dx = px - mx, dy = py - my;
-					var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 160);
-					if (near > 0 && n < 1) n = 1;
-					if (n < 1) continue;
-					var a = 0.06 + n * 0.016 + near * 0.2;
-					ctx.fillStyle = "rgba(" + rgb + "," + a.toFixed(3) + ")";
-					ctx.fillText(ramp[Math.min(n, ramp.length - 1)], px, py);
+		paintTile();
+
+		if (calm) {							// image fixe, sans souris
+			fx.remove();
+			new MutationObserver(paintTile).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+			return;
+		}
+
+		// Déplacement : 32 paliers = une tuile entière, donc le motif boucle sans coupure
+		var drift = null;
+		if (layer.animate) {
+			drift = layer.animate(
+				[{ backgroundPosition: "0px 0px" }, { backgroundPosition: TX * CW + "px " + TY * CH + "px" }],
+				{ duration: STEP_MS * TX, iterations: Infinity, easing: "steps(" + TX + ", end)" });
+			drift.pause();
+		}
+		function step() {						// palier actuel (0 à 31)
+			if (!drift) return 0;
+			return Math.floor(((drift.currentTime || 0) % (STEP_MS * TX)) / STEP_MS);
+		}
+
+		// Éclairage autour de la souris
+		var mx = -9999, my = -9999, drawnStep = -1, drawnX = -1, drawnY = -1, fxOn = true;
+		var cost = 0, costN = 0;
+		function size() { fx.width = innerWidth; fx.height = innerHeight; drawnStep = -1; }
+		function light() {
+			var s = step(), cx = (mx / CW) | 0, cy = (my / CH) | 0;
+			if (s === drawnStep && cx === drawnX && cy === drawnY) return;	// rien n'a changé
+			drawnStep = s; drawnX = cx; drawnY = cy;
+			var t0 = performance.now();
+			ctx.clearRect(0, 0, fx.width, fx.height);
+			if (mx > -999) {
+				var rc = RADIUS / CW, rr = RADIUS / CH, mcx = mx / CW, mcy = my / CH;
+				var x0 = Math.max(0, (mcx - rc) | 0), x1 = Math.min((fx.width / CW) | 0, Math.ceil(mcx + rc));
+				var y0 = Math.max(0, (mcy - rr) | 0), y1 = Math.min((fx.height / CH) | 0, Math.ceil(mcy + rr));
+				for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) {
+					var dx = (xx + 0.5 - mcx) / rc, dy = (yy + 0.5 - mcy) / rr, d2 = dx * dx + dy * dy;
+					if (d2 >= 1) continue;
+					// le motif a glissé de "s" cases : on lit la case d'origine dans la tuile
+					var tx = ((xx - s) % TX + TX) % TX, ty = ((yy - s) % TY + TY) % TY;
+					var n = field[ty * TX + tx];
+					if (n < 2) n = 2;
+					var lv = 1 + (n >> 1) + (((1 - d2) * 3.5) | 0);
+					if (lv >= LEVELS) lv = LEVELS - 1;
+					ctx.drawImage(atlas, (n - 1) * CW, lv * CH, CW, CH, xx * CW, yy * CH, CW, CH);
 				}
 			}
+			cost += performance.now() - t0;
+			if (++costN === 30) {					// éclairage trop lent : on le coupe
+				if (cost / costN > 6) { fxOn = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+				cost = 0; costN = 0;
+			}
 		}
-		function loop(now) {
-			raf = requestAnimationFrame(loop);
-			if (now - last < 80) return;
-			last = now;
-			t = now / 1000;
-			draw();
+
+		// Marche / arrêt
+		var timer = 0, activeAt = 0, lite = !!weak;
+		function tick() {
+			timer = 0;
+			if (document.hidden || !document.hasFocus() || performance.now() - activeAt > IDLE) { pause(); return; }
+			if (fxOn) light();
+			timer = setTimeout(tick, 100);
 		}
-		function start() { if (!calm && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
-		function stop() { cancelAnimationFrame(raf); raf = 0; }
+		function pause() {
+			clearTimeout(timer); timer = 0;
+			if (drift) drift.pause();
+		}
+		function wake() {
+			activeAt = performance.now();
+			if (document.hidden) return;
+			if (drift && !lite && drift.playState !== "running") drift.play();
+			if (!timer) timer = setTimeout(tick, 0);
+		}
 		size();
-		draw();
-		start();
-		window.addEventListener("resize", function () { size(); draw(); });
-		document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-		if (!calm) window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
-		// Changement de thème : on relit la couleur des caractères
-		new MutationObserver(function () { colors(); draw(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+		window.addEventListener("resize", size);
+		window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; wake(); }, { passive: true });
+		document.addEventListener("pointerleave", function () { mx = my = -9999; });
+		["keydown", "pointerdown", "wheel", "scroll", "touchstart", "focus"].forEach(function (n) { window.addEventListener(n, wake, { passive: true, capture: true }); });
+		window.addEventListener("blur", pause);
+		document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else wake(); });
+		new MutationObserver(paintTile).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 		if (window.matchMedia) {
 			var mq = window.matchMedia("(prefers-color-scheme: dark)");
-			if (mq.addEventListener) mq.addEventListener("change", function () { colors(); draw(); });
+			if (mq.addEventListener) mq.addEventListener("change", paintTile);
 		}
+
+		// Page lente à l'ouverture ? (moins de 20 images/s sur 12 images) => pas de déplacement
+		var probe = 0, p0 = 0;
+		(function measure(now) {
+			if (!p0) p0 = now;
+			if (++probe < 12) { requestAnimationFrame(measure); return; }
+			if ((now - p0) / 11 > 50) { lite = true; if (drift) drift.pause(); }
+		})(performance.now());
+		wake();
 	}
 
 	/* ---------- 8. Fenêtre "mes commentaires" (pages d'activité) ----------
