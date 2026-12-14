@@ -1,93 +1,145 @@
 /*********************************************************************/
-/** SITE NSI ALKHWARIZMIQUE : STYLE GÉNÉRAL (refonte v3)             **/
-/** Esprit Apple (Human Interface Guidelines) : police du système,    **/
-/** surfaces claires, coins arrondis, matériaux translucides.         **/
-/** Couleurs : bleu et rouge de l'Institution Saint-Alyre.            **/
+/** SITE NSI ALKHWARIZMIQUE : STYLE GÉNÉRAL (refonte v4, "terminal") **/
+/** Esthétique BIOS / DOS / interface texte, version moderne :       **/
+/** police à chasse fixe, noir et blanc, cadres fins, angles droits,  **/
+/** un seul accent (rouge Saint-Alyre) pour les erreurs.              **/
 /** Seul le CSS change : mêmes noms de classes, d'id et de variables. **/
 /*********************************************************************/
 
+/** POLICE ************************************************************/
+/* IBM Plex Mono (licence SIL OFL, fichiers dans fonts/). Sans ces
+   fichiers, la police à chasse fixe du système prend le relais. */
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-400.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-500.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-600.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-600.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /** JETONS DE DESIGN *************************************************/
-/* Thème clair par défaut. Thème sombre : automatique si l'appareil est
-   en mode sombre (prefers-color-scheme), ou forcé par l'attribut
+/* Thème clair ("papier") par défaut. Thème sombre ("écran") : automatique
+   si l'appareil est en mode sombre (prefers-color-scheme), ou forcé par
    data-theme="dark" / "light" sur <html> (posé par js/refonte.js).
    Le bloc sombre est écrit deux fois (media query + attribut) : le CSS
    ne permet pas de partager un même bloc entre les deux. */
 :root {
 	/* Surfaces et texte */
-	--bg: #f5f5f7;
-	--card: #ffffff;
-	--raised: #efeff4;			/* remplissage des champs et boutons neutres */
-	--side-bg: rgba(251, 251, 253, .8);	/* matériau translucide du menu */
-	--text: #1d1d1f;
-	--text-2: #515154;
-	--text-3: #6e6e73;
-	--line: rgba(0, 0, 0, .08);
-	--line-strong: rgba(0, 0, 0, .16);
+	--bg: #f2f1ec;
+	--card: #fbfbf8;
+	--raised: #e7e6df;
+	--side-bg: #f2f1ec;
+	--text: #111111;
+	--text-2: #3d3d3a;
+	--text-3: #5f5f5a;
+	--line: rgba(17, 17, 17, .14);
+	--line-strong: rgba(17, 17, 17, .38);
 
-	/* Couleurs Saint-Alyre */
-	--accent: #1f48c5;			/* bleu : actions, sélection, progression */
-	--accent-ink: #163a9f;
-	--accent-wash: #ebf0fc;
-	--on-accent: #ffffff;
-	--brand-red: #d70f1e;		/* rouge : marque, alertes, détails */
+	/* Accent = l'encre elle-même (sélection en vidéo inverse) */
+	--accent: #111111;
+	--accent-ink: #000000;
+	--accent-wash: #e2e1da;
+	--on-accent: #f2f1ec;
+	--brand-red: #c8102e;		/* rouge Saint-Alyre : erreurs, petits détails */
 
-	/* Sens (pas de vert : "réussi" = bleu, "erreur" = rouge) */
-	--pos: #1f48c5;
-	--pos-ink: #163a9f;
-	--pos-wash: #ebf0fc;
-	--pos-line: #a9bff0;
+	/* Sens */
+	--pos: #111111;
+	--pos-ink: #111111;
+	--pos-wash: #e7e6df;
+	--pos-line: rgba(17, 17, 17, .38);
 	--neg: #c8102e;
 	--neg-ink: #9a0c23;
-	--neg-wash: #fcebee;
-	--neg-line: #f0a9b5;
-	--warn: #a05a00;
-	--ai-wash: #fbf3e6;
+	--neg-wash: #f7e3e5;
+	--neg-line: #e2a1aa;
+	--warn: #8a5a00;
+	--ai-wash: #f5efe2;
 	--admin-wash: #e9eef6;
 	--admin-ink: #2a4468;
-	--prof-wash: #fcebee;
+	--prof-wash: #f7e3e5;
 
 	/* Code, terminal, détails */
-	--code-bg: #fafafc;
-	--term-bg: #1d1d1f;
-	--term-text: #f5f5f7;
-	--switch-off: #d1d1d6;
-	--scroll-thumb: #c7c7cc;
-	--shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07);
-	--shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
-	--scrim: rgba(0, 0, 0, .4);
-	--plate: #10203f;				/* fond sous le logo Saint-Alyre (texte clair) */
+	--code-bg: #f7f6f1;
+	--term-bg: #111111;
+	--term-text: #f2f1ec;
+	--switch-off: #c9c8c0;
+	--scroll-thumb: #b5b4ac;
+	--shadow: 6px 6px 0 rgba(17, 17, 17, .16);
+	--shadow-sm: none;	/* ombre "fenêtre DOS", pour les fenêtres seulement */
+	--scrim: rgba(17, 17, 17, .45);
+	--plate: #111111;				/* fond sous le logo Saint-Alyre (texte clair) */
 	--icon-filter: none;			/* icônes noires d'origine (png) */
-	--lvl-a: #f2f4fa; --lvl-b: #dfe6f7; --lvl-c: #c3d1f2; --lvl-d: #96aee8;
-	/* Coloration du code façon Xcode */
-	--tok-base: #1d1d1f; --tok-comment: #5d6c79; --tok-punct: #515154; --tok-tag: #9b2393;
-	--tok-number: #1c00cf; --tok-string: #c41a16; --tok-func: #326d74; --tok-keyword: #9b2393;
+	--glyph: 17, 17, 17;			/* couleur des caractères du fond animé (r, g, b) */
+	--lvl-a: #efeee8; --lvl-b: #dcdbd3; --lvl-c: #c4c3ba; --lvl-d: #9e9d95;
+	--tok-base: #111111; --tok-comment: #6f6f69; --tok-punct: #4a4a46; --tok-tag: #9a0c23;
+	--tok-number: #2a4468; --tok-string: #9a0c23; --tok-func: #111111; --tok-keyword: #000000;
 
 	/* Variables historiques du site (mêmes noms, nouvelles valeurs) */
-	--done-color: #c4d3f6;				/* Items parcourus */
-	--tp-color: #515154;				/* Boutons de progression tp */
-	--bilan-color: #e5e5ea;				/* Boutons de progression bilan */
-	--premiere-color: #e8eefb;			/* Fond pour les élèves de première */
-	--terminale-color: #fbe9eb;			/* Fond pour les élèves de terminale */
+	--done-color: #c4c3ba;				/* Items parcourus */
+	--tp-color: #3d3d3a;				/* Boutons de progression tp */
+	--bilan-color: #ebeae4;				/* Boutons de progression bilan */
+	--premiere-color: #e9e8e2;			/* Fond pour les élèves de première */
+	--terminale-color: #e9e8e2;			/* Fond pour les élèves de terminale */
 	--prof-color: #c8102e;				/* Couleur de prof */
-	--invite-color: #e5e5ea;			/* Couleur des invités */
+	--invite-color: #e7e6df;			/* Couleur des invités */
 	--ai-color: #8a5a12;				/* Couleur de l'évaluation IA */
 	--admin-color: #3b5b8a;				/* Couleur d'admin */
 	color-scheme: light;
 
 	/* Formes, mise en page, typographie */
-	--r-ctl: 10px;
-	--r-card: 16px;
-	--side: 252px;			/* largeur du menu de gauche */
+	--r-ctl: 0;
+	--r-card: 0;
+	--side: 260px;			/* largeur du menu de gauche */
 	--rail: 64px;			/* largeur du menu replié (pages d'activité) */
-	--steps: 240px;			/* largeur du panneau des étapes */
-	--sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+	--steps: 248px;			/* largeur du panneau des étapes */
+	--mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	--sans: var(--mono);		/* tout le site est en chasse fixe */
+	--display: var(--mono);
 
 	/* Mouvement */
 	--ease: cubic-bezier(.2, .8, .2, 1);
-	--t-fast: .15s;
-	--t-med: .3s;
+	--t-fast: .12s;
+	--t-med: .25s;
 
 	--main-color: var(--bg);			/* Fond de page */
 	--second-color: var(--accent);		/* Boutons */
@@ -106,108 +158,110 @@
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-	--bg: #000000;
-	--card: #1c1c1e;
-	--raised: #2c2c2e;
-	--side-bg: rgba(28, 28, 30, .78);
-	--text: #f5f5f7;
-	--text-2: #aeaeb2;
-	--text-3: #8e8e93;
-	--line: rgba(255, 255, 255, .10);
-	--line-strong: rgba(255, 255, 255, .20);
-	--accent: #6e98ff;
-	--accent-ink: #a3bfff;
-	--accent-wash: #16264a;
-	--on-accent: #04112e;
-	--brand-red: #ff4d5a;
-	--pos: #6e98ff;
-	--pos-ink: #a3bfff;
-	--pos-wash: #142446;
-	--pos-line: #2f4f8f;
+	--bg: #0b0b0b;
+	--card: #111111;
+	--raised: #1c1c1c;
+	--side-bg: #0b0b0b;
+	--text: #ecece6;
+	--text-2: #b9b9b2;
+	--text-3: #8c8c86;
+	--line: rgba(236, 236, 230, .14);
+	--line-strong: rgba(236, 236, 230, .36);
+	--accent: #ecece6;
+	--accent-ink: #ffffff;
+	--accent-wash: #262626;
+	--on-accent: #0b0b0b;
+	--brand-red: #ff5a64;
+	--pos: #ecece6;
+	--pos-ink: #ffffff;
+	--pos-wash: #1c1c1c;
+	--pos-line: rgba(236, 236, 230, .36);
 	--neg: #ff6b75;
 	--neg-ink: #ffa3a9;
-	--neg-wash: #3a1519;
-	--neg-line: #7d2a33;
-	--warn: #ffb340;
-	--ai-wash: #2e2414;
+	--neg-wash: #2a1214;
+	--neg-line: #6e2a31;
+	--warn: #e0ad55;
+	--ai-wash: #241d10;
 	--admin-wash: #1a2333;
 	--admin-ink: #b9cbe6;
-	--prof-wash: #331a1d;
-	--code-bg: #141416;
-	--term-bg: #0b0b0d;
-	--term-text: #e5e5ea;
-	--switch-off: #48484a;
-	--scroll-thumb: #48484a;
-	--shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .5);
-	--shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05);
-	--scrim: rgba(0, 0, 0, .6);
+	--prof-wash: #2a1214;
+	--code-bg: #0f0f0f;
+	--term-bg: #000000;
+	--term-text: #ecece6;
+	--switch-off: #3a3a3a;
+	--scroll-thumb: #3a3a3a;
+	--shadow: 6px 6px 0 rgba(0, 0, 0, .6);
+	--shadow-sm: none;
+	--scrim: rgba(0, 0, 0, .7);
 	--plate: transparent;
 	--icon-filter: invert(1);
-	--lvl-a: #1c1c1e; --lvl-b: #2a2d35; --lvl-c: #36405a; --lvl-d: #4a5b85;
-	--tok-base: #dfdfe0; --tok-comment: #7f8c98; --tok-punct: #aeaeb2; --tok-tag: #fc5fa3;
-	--tok-number: #d0bf69; --tok-string: #fc6a5d; --tok-func: #67b7a4; --tok-keyword: #fc5fa3;
+	--glyph: 236, 236, 230;		/* couleur des caractères du fond animé (r, g, b) */
+	--lvl-a: #141414; --lvl-b: #222222; --lvl-c: #333333; --lvl-d: #4d4d4d;
+	--tok-base: #ecece6; --tok-comment: #7c7c76; --tok-punct: #b9b9b2; --tok-tag: #ff8a8f;
+	--tok-number: #9db7ff; --tok-string: #ff8a8f; --tok-func: #ecece6; --tok-keyword: #ffffff;
 
-	--done-color: #24427f;
-	--tp-color: #8e8e93;
-	--bilan-color: #2c2c2e;
-	--premiere-color: #172340;
-	--terminale-color: #3a171c;
+	--done-color: #4a4a46;
+	--tp-color: #8c8c86;
+	--bilan-color: #1c1c1c;
+	--premiere-color: #1c1c1c;
+	--terminale-color: #1c1c1c;
 	--prof-color: #ff6b75;
-	--invite-color: #2c2c2e;
+	--invite-color: #1c1c1c;
 	--ai-color: #e0ad55;
 	--admin-color: #8fb0dc;
 	color-scheme: dark;
 	}
 }
 :root[data-theme="dark"] {
-	--bg: #000000;
-	--card: #1c1c1e;
-	--raised: #2c2c2e;
-	--side-bg: rgba(28, 28, 30, .78);
-	--text: #f5f5f7;
-	--text-2: #aeaeb2;
-	--text-3: #8e8e93;
-	--line: rgba(255, 255, 255, .10);
-	--line-strong: rgba(255, 255, 255, .20);
-	--accent: #6e98ff;
-	--accent-ink: #a3bfff;
-	--accent-wash: #16264a;
-	--on-accent: #04112e;
-	--brand-red: #ff4d5a;
-	--pos: #6e98ff;
-	--pos-ink: #a3bfff;
-	--pos-wash: #142446;
-	--pos-line: #2f4f8f;
+	--bg: #0b0b0b;
+	--card: #111111;
+	--raised: #1c1c1c;
+	--side-bg: #0b0b0b;
+	--text: #ecece6;
+	--text-2: #b9b9b2;
+	--text-3: #8c8c86;
+	--line: rgba(236, 236, 230, .14);
+	--line-strong: rgba(236, 236, 230, .36);
+	--accent: #ecece6;
+	--accent-ink: #ffffff;
+	--accent-wash: #262626;
+	--on-accent: #0b0b0b;
+	--brand-red: #ff5a64;
+	--pos: #ecece6;
+	--pos-ink: #ffffff;
+	--pos-wash: #1c1c1c;
+	--pos-line: rgba(236, 236, 230, .36);
 	--neg: #ff6b75;
 	--neg-ink: #ffa3a9;
-	--neg-wash: #3a1519;
-	--neg-line: #7d2a33;
-	--warn: #ffb340;
-	--ai-wash: #2e2414;
+	--neg-wash: #2a1214;
+	--neg-line: #6e2a31;
+	--warn: #e0ad55;
+	--ai-wash: #241d10;
 	--admin-wash: #1a2333;
 	--admin-ink: #b9cbe6;
-	--prof-wash: #331a1d;
-	--code-bg: #141416;
-	--term-bg: #0b0b0d;
-	--term-text: #e5e5ea;
-	--switch-off: #48484a;
-	--scroll-thumb: #48484a;
-	--shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .5);
-	--shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05);
-	--scrim: rgba(0, 0, 0, .6);
+	--prof-wash: #2a1214;
+	--code-bg: #0f0f0f;
+	--term-bg: #000000;
+	--term-text: #ecece6;
+	--switch-off: #3a3a3a;
+	--scroll-thumb: #3a3a3a;
+	--shadow: 6px 6px 0 rgba(0, 0, 0, .6);
+	--shadow-sm: none;
+	--scrim: rgba(0, 0, 0, .7);
 	--plate: transparent;
 	--icon-filter: invert(1);
-	--lvl-a: #1c1c1e; --lvl-b: #2a2d35; --lvl-c: #36405a; --lvl-d: #4a5b85;
-	--tok-base: #dfdfe0; --tok-comment: #7f8c98; --tok-punct: #aeaeb2; --tok-tag: #fc5fa3;
-	--tok-number: #d0bf69; --tok-string: #fc6a5d; --tok-func: #67b7a4; --tok-keyword: #fc5fa3;
+	--glyph: 236, 236, 230;		/* couleur des caractères du fond animé (r, g, b) */
+	--lvl-a: #141414; --lvl-b: #222222; --lvl-c: #333333; --lvl-d: #4d4d4d;
+	--tok-base: #ecece6; --tok-comment: #7c7c76; --tok-punct: #b9b9b2; --tok-tag: #ff8a8f;
+	--tok-number: #9db7ff; --tok-string: #ff8a8f; --tok-func: #ecece6; --tok-keyword: #ffffff;
 
-	--done-color: #24427f;
-	--tp-color: #8e8e93;
-	--bilan-color: #2c2c2e;
-	--premiere-color: #172340;
-	--terminale-color: #3a171c;
+	--done-color: #4a4a46;
+	--tp-color: #8c8c86;
+	--bilan-color: #1c1c1c;
+	--premiere-color: #1c1c1c;
+	--terminale-color: #1c1c1c;
 	--prof-color: #ff6b75;
-	--invite-color: #2c2c2e;
+	--invite-color: #1c1c1c;
 	--ai-color: #e0ad55;
 	--admin-color: #8fb0dc;
 	color-scheme: dark;
@@ -239,12 +293,15 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	background-color: var(--bg);
 }
+/* Le fond est porté par <html> : le canevas animé (js/refonte.js) se
+   glisse entre les deux. */
 body {
 	font-family: var(--sans);
-	font-size: 15px;
-	line-height: 1.6;
-	background-color: var(--bg);
+	font-size: 14px;
+	line-height: 1.65;
+	background-color: transparent;
 	color: var(--text);
 	margin: 0;
 	width: 100%;
@@ -378,7 +435,7 @@ section#console.eval, section#console.modif {
 			section#console.modif ul#arborescence li button.organize_act {
 				background-color: var(--second-color);
 				color: var(--on-accent);
-				border-radius: 4px;
+				border-radius: var(--r-ctl);
 				padding: 1px 4px;
 			}
 		section#console.modif ul#arborescence ul {
@@ -395,7 +452,7 @@ section#console.eval, section#console.modif {
 					background-color: var(--second-color);
 					color: var(--on-accent);
 					font-size: 0.8em;
-					border-radius: 4px;
+					border-radius: var(--r-ctl);
 					padding: 1px 4px;
 					cursor: pointer;
 				}
@@ -459,7 +516,7 @@ section#console.eval, section#console.modif {
 			left: calc(var(--spacing) - var(--radius) - 1px);
 			width: calc(2 * var(--radius));
 			height: calc(2 * var(--radius));
-			border-radius: 3px;
+			border-radius: var(--r-ctl);
 			background: var(--font-color);
 			font-size: 1.5em;
 		}
@@ -546,7 +603,7 @@ section#console.eval, section#console.modif {
 			section#console.modif ul#arborescence li.items.final button {
 				background-color: var(--second-color);
 				font-size: 0.8em;
-				border-radius: 4px;
+				border-radius: var(--r-ctl);
 				padding: 1px 4px;
 				color: var(--on-accent);
 			}
@@ -591,7 +648,7 @@ section#console.eval, section#console.modif {
 }
 ::-webkit-scrollbar-thumb {
 	background: var(--scroll-thumb);
-	border-radius: 10px;
+	border-radius: var(--r-ctl);
 	border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -606,11 +663,11 @@ section#console.eval, section#console.modif {
 h2, h3, h4 {
 	font-family: var(--sans);
 	color: var(--text);
-	letter-spacing: -0.01em;
+	letter-spacing: 0;
 }
 h2 {
 	text-align: left;
-	font-size: 1.75rem;
+	font-size: 1.5rem;
 	line-height: 1.2;
 	font-weight: 600;
 	margin: 0 0 20px 0;
@@ -619,7 +676,7 @@ h2.login {
 	text-align: center;
 }
 h3 {
-	font-size: 1.1rem;
+	font-size: 1.05rem;
 	line-height: 1.35;
 	font-weight: 600;
 	margin: 28px 0 10px 0;
@@ -752,8 +809,8 @@ table {
 }
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus {
 	outline: none;
-	border-color: var(--accent);
-	box-shadow: 0 0 0 3px var(--accent-wash);
+	border-color: var(--text);
+	box-shadow: inset 0 0 0 1px var(--text);
 }
 input[type="checkbox"], input[type="radio"] {
 	accent-color: var(--accent);
@@ -776,9 +833,11 @@ button {
 	margin: 2px 4px;
 	transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
 }
+	/* Survol : le bouton s'inverse (contour seul) */
 	button:hover {
-		background-color: var(--accent-ink);
-		border-color: var(--accent-ink);
+		background-color: var(--card);
+		border-color: var(--text);
+		color: var(--text);
 	}
 	button:disabled {
 		background-color: var(--raised);
@@ -930,20 +989,32 @@ section.nsi-progress {
 	margin: 4px 0 32px 0;
 }
 .nsi-card {
+	position: relative;
 	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 14px;
-	padding: 20px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	padding: 22px 20px 18px;
 	min-width: 0;
 }
 .nsi-card.nsi-wide, .nsi-card.nsi-empty {
 	grid-column: 1 / -1;
 }
+/* Titre posé sur le cadre, comme une fenêtre de BIOS : ─[ Par rubrique ]── */
 .nsi-card h4 {
-	margin: 0 0 8px 0;
-	font-size: 0.95rem;
-	font-weight: 600;
+	position: absolute;
+	top: 0;
+	left: 14px;
+	transform: translateY(-50%);
+	margin: 0;
+	padding: 0 6px;
+	background: var(--card);
+	font-size: 0.8rem;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: lowercase;
 }
+.nsi-card h4::before { content: "[ "; color: var(--text-3); }
+.nsi-card h4::after { content: " ]"; color: var(--text-3); }
 .nsi-row {
 	display: flex;
 	justify-content: space-between;
@@ -954,14 +1025,19 @@ section.nsi-progress {
 	text-align: right;
 }
 .nsi-label {
-	font-size: 0.8rem;
+	font-size: 0.78rem;
 	color: var(--text-2);
+	text-transform: lowercase;
+}
+.nsi-label::before {
+	content: "> ";
+	color: var(--text-3);
 }
 .nsi-big {
 	font-size: 3.5rem;
 	line-height: 1;
 	font-weight: 500;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.04em;
 	font-variant-numeric: tabular-nums;
 	margin: 10px 0 8px;
 }
@@ -982,18 +1058,22 @@ section.nsi-progress {
 	font-size: 0.82rem;
 	color: var(--text-2);
 }
+/* Barres "en blocs" ▮▮▮▮▯▯ dessinées en CSS */
 .nsi-ruler {
 	position: relative;
-	height: 4px;
+	height: 12px;
 	margin-top: 22px;
-	border-radius: 2px;
-	background: var(--raised);
+	border-radius: var(--r-ctl);
+}
+.nsi-ruler,
+.nsi-bar {
+	background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 9px);
 }
 .nsi-ruler .nsi-fill {
 	position: absolute;
 	inset: 0 auto 0 0;
-	border-radius: 2px;
-	background: var(--accent);
+	border-radius: var(--r-ctl);
+	background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 9px);
 }
 .nsi-ticks {
 	display: flex;
@@ -1004,16 +1084,15 @@ section.nsi-progress {
 	font-variant-numeric: tabular-nums;
 }
 .nsi-bar {
-	height: 4px;
-	border-radius: 2px;
-	background: var(--raised);
+	height: 8px;
+	border-radius: var(--r-ctl);
 	overflow: hidden;
 }
 .nsi-bar > span {
 	display: block;
 	height: 100%;
-	border-radius: 2px;
-	background: var(--accent);
+	border-radius: var(--r-ctl);
+	background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 9px);
 }
 .nsi-skill, .nsi-item {
 	display: grid;
@@ -1088,7 +1167,7 @@ section.nsi-progress {
 /* Entrée douce du contenu ("backwards" : aucune transformation ne reste
    après l'animation, les éléments fixes du contenu ne sont pas gênés) */
 main {
-	animation: nsi-rise .4s var(--ease) backwards;
+	animation: nsi-rise .3s var(--ease) backwards;
 }
 
 /* Appui sur les boutons d'action */
@@ -1106,31 +1185,21 @@ div#endPage button#nextButton:not(:disabled):active {
 	transform: scale(-.96, .96);	/* garde le miroir de la flèche "suite" */
 }
 
-/* Barre de chargement pendant le changement de page (js/refonte.js) */
-@keyframes nsi-loading {
-	from { transform: translateX(-100%); }
-	to   { transform: translateX(250%); }
-}
+/* Indicateur de chargement : "[/] chargement" qui tourne en haut à droite
+   pendant le changement de page (texte écrit par js/refonte.js) */
 .nsi-loader {
 	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 3px;
+	top: 12px;
+	right: 12px;
 	z-index: 10000;
-	overflow: hidden;
+	padding: 4px 10px;
+	background: var(--text);
+	color: var(--bg);
+	font: 500 0.78rem/1.4 var(--mono);
+	white-space: pre;
 	pointer-events: none;
 	opacity: 0;
 	transition: opacity var(--t-fast);
-}
-.nsi-loader::before {
-	content: "";
-	display: block;
-	width: 40%;
-	height: 100%;
-	border-radius: 0 3px 3px 0;
-	background: var(--accent);
-	animation: nsi-loading 1.1s var(--ease) infinite;
 }
 html.nsi-loading .nsi-loader {
 	opacity: 1;
@@ -1150,4 +1219,253 @@ canvas.nsi-confetti {
 	height: 100%;
 	z-index: 10001;
 	pointer-events: none;
+}
+
+
+/*********************************************************************/
+/** TOUCHE "TERMINAL" (refonte v4)                                   **/
+/** Fond animé, curseur, sélection, barre d'état, fenêtre des        **/
+/** commentaires. Les éléments nsi-* sont créés par js/refonte.js :  **/
+/** sans ce fichier JS, rien de tout cela n'apparaît.                **/
+/*********************************************************************/
+
+/* Sélection de texte en vidéo inverse */
+::selection {
+	background: var(--text);
+	color: var(--bg);
+}
+
+/* Fond animé (canevas) : derrière tout, ne capte aucun clic */
+canvas.nsi-bg {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* Titre de page : invite de commande et curseur clignotant
+   > Accueil█ */
+main > h2:first-of-type::before {
+	content: "> ";
+	color: var(--text-3);
+	font-weight: 400;
+}
+main > h2:first-of-type::after {
+	content: "";
+	display: inline-block;
+	width: 0.6em;
+	height: 1.05em;
+	margin-left: 0.25em;
+	vertical-align: -0.12em;
+	background: var(--text);
+	animation: nsi-blink 1.1s steps(1) infinite;
+}
+@keyframes nsi-blink {
+	50% { opacity: 0; }
+}
+
+/* Barre d'état en bas de l'écran */
+.nsi-status {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 55;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	height: 26px;
+	padding: 0 12px 0 0;
+	background: var(--card);
+	border-top: 1px solid var(--line-strong);
+	color: var(--text-2);
+	font: 400 0.75rem/1 var(--mono);
+	white-space: nowrap;
+	overflow: hidden;
+}
+.nsi-status b {
+	align-self: stretch;
+	display: grid;
+	place-items: center;
+	padding: 0 10px;
+	background: var(--text);
+	color: var(--bg);
+	font-weight: 600;
+}
+.nsi-status .nsi-path {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--text);
+}
+.nsi-status .nsi-hints {
+	display: flex;
+	gap: 14px;
+	margin-left: auto;
+	color: var(--text-3);
+}
+.nsi-status .nsi-save:empty {
+	display: none;
+}
+html.nsi-has-status body {
+	padding-bottom: 26px;
+}
+
+/* Bouton flottant "mes commentaires" */
+.nsi-notes-btn {
+	position: fixed;
+	right: 20px;
+	bottom: 44px;
+	z-index: 56;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 14px;
+	background: var(--text);
+	border: 1px solid var(--text);
+	color: var(--bg);
+	font: 500 0.85rem/1.2 var(--mono);
+	box-shadow: var(--shadow);
+}
+.nsi-notes-btn:hover {
+	background: var(--bg);
+	border-color: var(--text);
+	color: var(--text);
+}
+.nsi-notes-btn .nsi-key {
+	opacity: .7;
+}
+/* Petit carré plein quand des commentaires sont déjà écrits */
+.nsi-notes-btn.nsi-has-text .nsi-notes-dot {
+	width: 7px;
+	height: 7px;
+	background: currentColor;
+}
+
+/* Fenêtre des commentaires */
+.nsi-notes {
+	position: fixed;
+	inset: 0;
+	z-index: 9000;
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	background: var(--scrim);
+}
+.nsi-notes[hidden] {
+	display: none;
+}
+.nsi-notes-win {
+	display: flex;
+	flex-direction: column;
+	width: min(640px, 100%);
+	max-height: min(560px, calc(100vh - 40px));
+	background: var(--card);
+	border: 1px solid var(--text);
+	box-shadow: var(--shadow);
+	animation: nsi-rise .2s var(--ease);
+}
+.nsi-notes-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 0 0 0 12px;
+	background: var(--text);
+	color: var(--bg);
+	font: 500 0.82rem/1 var(--mono);
+}
+.nsi-notes-bar button.nsi-notes-close {
+	margin: 0;
+	padding: 9px 12px;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	font: inherit;
+}
+.nsi-notes-bar button.nsi-notes-close:hover {
+	background: var(--bg);
+	color: var(--text);
+}
+.nsi-notes-body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	padding: 14px;
+}
+/* La zone d'origine du site, déplacée ici telle quelle */
+.nsi-notes-body div#console_remark {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: 8px;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.nsi-notes-body div#console_remark label {
+	font-size: 0.8rem;
+	color: var(--text-2);
+}
+.nsi-notes-body div#console_remark label br {
+	display: none;
+}
+.nsi-notes-body textarea#remark {
+	flex: 1;
+	width: 100%;
+	min-height: 260px;
+	resize: vertical;
+	font: 0.9rem/1.6 var(--mono);
+	background: var(--bg);
+}
+.nsi-notes-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 14px;
+	border-top: 1px solid var(--line);
+	font: 0.78rem var(--mono);
+	color: var(--text-3);
+}
+.nsi-notes-foot button.nsi-notes-save {
+	margin: 0;
+}
+html.nsi-notes-open {
+	overflow: hidden;
+}
+html.nsi-has-notes body footer {
+	padding-bottom: 64px;	/* le bouton flottant ne cache pas le bas du pied de page */
+}
+html.nsi-notes-open .nsi-notes-btn {
+	visibility: hidden;
+}
+
+/* Téléphone : barre d'état réduite, bouton des commentaires compact */
+@media (max-width: 860px) {
+	.nsi-status .nsi-hints,
+	.nsi-status .nsi-save {
+		display: none;
+	}
+	.nsi-status .nsi-clock {
+		margin-left: auto;
+	}
+	.nsi-notes-btn {
+		right: 12px;
+		bottom: 38px;
+		padding: 9px 12px;
+	}
+	.nsi-notes-btn .nsi-key,
+	.nsi-notes-close .nsi-key {
+		display: none;
+	}
+	.nsi-notes {
+		padding: 10px;
+		align-items: end;
+	}
 }

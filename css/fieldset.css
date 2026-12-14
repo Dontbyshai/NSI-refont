@@ -41,7 +41,7 @@ fieldset {	/* zones des items ou exercices */
 fieldset legend {	/* Légende des items ou exercices */
 	color: var(--accent-ink);
 	background-color: var(--accent-wash);
-	border-radius: 6px;
+	border-radius: var(--r-ctl);
 	padding: 3px 10px;
 	font-size: 0.85rem;
 	font-weight: 600;
@@ -62,7 +62,7 @@ fieldset label {	/* légendes des zones de saisie */
 
 fieldset input {
 	display: block;
-	border-radius: 6px;
+	border-radius: var(--r-ctl);
 	margin: 0 0 10px 0;
 }
 
@@ -81,7 +81,7 @@ fieldset div {
 		width: 100%;
 		background-color: var(--bg);
 		border: 1px solid var(--line);
-		border-radius: 10px;
+		border-radius: var(--r-ctl);
 		padding: 12px;
 		margin: 0;
 		box-sizing: border-box;
@@ -114,12 +114,15 @@ fieldset div {
 				align-items: center;
 			}
 			fieldset div.file_console div.fileinput button.catch_clipboard:hover {
-				background-color: var(--accent-ink);
-				border-color: var(--accent-ink);
+				background-color: var(--accent);
+				border-color: var(--accent);
+				opacity: .8;
 			}
+				/* icône blanche d'origine : passée en noir sur le bouton clair du mode sombre */
 				fieldset div.file_console div.fileinput button.catch_clipboard img {
 					width: 22px;
 					height: 22px;
+					filter: var(--icon-filter);
 				}
 			fieldset div.file_console div.fileinput input.filechoice {
 				margin: 0;
@@ -138,7 +141,7 @@ fieldset div {
 			flex: 1 0 30%;
 			background-color: var(--card);
 			border: 1px dashed var(--line-strong);
-			border-radius: 10px;
+			border-radius: var(--r-ctl);
 			padding: 8px 10px;
 			display: flex;
 			flex-flow: row wrap;
@@ -156,7 +159,7 @@ fieldset div {
 				fieldset div.file_console div.piecesjointes div.piecejointe img {
 					margin-left: 10px;
 					border: solid 1px var(--line-strong);
-					border-radius: 6px;
+					border-radius: var(--r-ctl);
 					padding: 4px;
 					background: #fff;
 				}
@@ -189,7 +192,7 @@ CORRECTION et COMMENTAIRE
 *************************************************************/
 fieldset div.correction {
 	box-sizing: border-box;
-	border-radius: 10px;
+	border-radius: var(--r-ctl);
 	border: solid 1px;
 	border-color: var(--pos);
 	background-color: var(--pos-wash);
@@ -214,7 +217,7 @@ button.correction:hover {
 
 fieldset div.correction_ai {
 	box-sizing: border-box;
-	border-radius: 10px;
+	border-radius: var(--r-ctl);
 	border: solid 1px;
 	border-color: var(--ai-color);
 	background-color: var(--ai-wash);

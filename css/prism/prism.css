@@ -1,9 +1,9 @@
 /* Thème Prism clair pour le site NSI (remplace okaidia).
    Mêmes sélecteurs que PrismJS 1.30 : seules les couleurs changent. */
 code[class*=language-],pre[class*=language-]{color:var(--tok-base);background:0 0;text-shadow:none;font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}
-pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto;border-radius:.3em}
+pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto;border-radius:0}
 :not(pre)>code[class*=language-],pre[class*=language-]{background:var(--code-bg)}
-:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}
+:not(pre)>code[class*=language-]{padding:.1em;border-radius:0;white-space:normal}
 .token.cdata,.token.comment,.token.doctype,.token.prolog{color:var(--tok-comment)}
 .token.comment{font-style:italic}
 .token.punctuation{color:var(--tok-punct)}

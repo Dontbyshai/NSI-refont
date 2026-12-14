@@ -2,7 +2,8 @@
    refonte.js : petites améliorations d'affichage pour le site NSI
    (thème clair/sombre, dossier "Activités" dans le menu, étapes
    numérotées des activités, bloc "Ma progression" sur l'accueil,
-   barre de chargement et confettis).
+   indicateur de chargement, confettis, fond animé "terminal",
+   barre d'état, raccourcis clavier et fenêtre "mes commentaires").
 
    - Facultatif : sans ce fichier, le site marche et reste propre.
    - Ne touche à aucun formulaire, ni au formulaire caché nav_form,
@@ -196,6 +197,15 @@
 		bar.className = "nsi-loader";
 		bar.setAttribute("aria-hidden", "true");
 		document.body.appendChild(bar);
+		// Petite roue en caractères | / - \ qui tourne tant que html.nsi-loading est là
+		var frames = ["|", "/", "-", "\\"], f = 0, spin = 0;
+		function draw() { bar.textContent = "[" + frames[f++ % 4] + "] chargement"; }
+		draw();
+		new MutationObserver(function () {
+			var on = root.classList.contains("nsi-loading");
+			if (on && !spin) spin = setInterval(draw, 110);
+			if (!on && spin) { clearInterval(spin); spin = 0; }
+		}).observe(root, { attributes: true, attributeFilter: ["class"] });
 		var pending = null, timer = 0;
 		function stop() {
 			root.classList.remove("nsi-loading");
@@ -225,8 +235,9 @@
 	function confetti(x, y) {
 		if (calm) return;
 		var cs = getComputedStyle(root);
-		var colors = [cs.getPropertyValue("--accent"), cs.getPropertyValue("--brand-red"), "#ffd60a", cs.getPropertyValue("--done-color")]
-			.map(function (c) { return c.trim() || "#1f48c5"; });
+		var ink = cs.getPropertyValue("--text").trim() || "#111", red = cs.getPropertyValue("--brand-red").trim() || "#c8102e";
+		var mono = cs.getPropertyValue("--mono").trim() || "monospace";
+		var glyphs = "01{}<>[]/*+=#;:$".split("");
 		var cv = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
 		cv.className = "nsi-confetti";
 		cv.width = innerWidth * dpr;
@@ -234,13 +245,15 @@
 		document.body.appendChild(cv);
 		var ctx = cv.getContext("2d"), parts = [];
 		ctx.scale(dpr, dpr);
-		for (var i = 0; i < 80; i++) {
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		for (var i = 0; i < 90; i++) {
 			var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 6 + Math.random() * 7;
-			parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.3,
-				vr: (Math.random() - 0.5) * 0.4, w: 5 + Math.random() * 5, h: 3 + Math.random() * 3,
-				c: colors[i % colors.length] });
+			parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (Math.random() - 0.5) * 0.6,
+				vr: (Math.random() - 0.5) * 0.12, s: 12 + Math.random() * 10,
+				g: glyphs[i % glyphs.length], c: i % 5 === 0 ? red : ink });
 		}
-		var t0 = performance.now(), life = 1600;
+		var t0 = performance.now(), life = 1700;
 		(function frame(now) {
 			var k = (now - t0) / life;
 			ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -249,7 +262,8 @@
 			parts.forEach(function (q) {
 				q.vy += 0.28; q.vx *= 0.985; q.x += q.vx; q.y += q.vy; q.r += q.vr;
 				ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r);
-				ctx.fillStyle = q.c; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h);
+				ctx.font = "600 " + Math.round(q.s) + "px " + mono;
+				ctx.fillStyle = q.c; ctx.fillText(q.g, 0, 0);
 				ctx.restore();
 			});
 			requestAnimationFrame(frame);
@@ -275,6 +289,217 @@
 		}
 	}
 
+	/* ---------- 7. Fond animé : champ de caractères ASCII ----------
+	   Un "plasma" de caractères . : - = + * qui dérive lentement, très pâle,
+	   et s'éclaire un peu autour de la souris. Peu coûteux : environ 12
+	   images par seconde, arrêté quand l'onglet est caché, une seule image
+	   fixe si l'appareil demande moins d'animations. */
+	function background() {
+		var cv = document.createElement("canvas");
+		cv.className = "nsi-bg";
+		cv.setAttribute("aria-hidden", "true");
+		document.body.insertBefore(cv, document.body.firstChild);
+		var ctx = cv.getContext("2d"), ramp = " .,:;-=+*";
+		var cw = 14, ch = 22, cols = 0, rows = 0, dpr = 1, rgb = "17,17,17", font = "monospace";
+		var mx = -999, my = -999, raf = 0, last = 0, t = 0;
+		function colors() {
+			var cs = getComputedStyle(root);
+			rgb = cs.getPropertyValue("--glyph").trim() || "17, 17, 17";
+			font = cs.getPropertyValue("--mono").trim() || "monospace";
+		}
+		function size() {
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			cw = innerWidth < 700 ? 16 : 14;
+			cols = Math.ceil(innerWidth / cw) + 1;
+			rows = Math.ceil(innerHeight / ch) + 1;
+			cv.width = innerWidth * dpr;
+			cv.height = innerHeight * dpr;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			colors();
+		}
+		function draw() {
+			ctx.clearRect(0, 0, innerWidth, innerHeight);
+			ctx.font = "13px " + font;
+			ctx.textBaseline = "top";
+			for (var y = 0; y < rows; y++) {
+				for (var x = 0; x < cols; x++) {
+					var v = Math.sin(x * 0.11 + t * 0.5) + Math.sin(y * 0.19 - t * 0.35) +
+						Math.sin((x + y) * 0.06 + t * 0.25) + Math.sin(Math.sqrt(x * x * 0.8 + y * y) * 0.12 - t * 0.4);
+					var n = Math.floor((v + 4) / 8 * ramp.length * 1.25) - 2;	// beaucoup de vide
+					var px = x * cw, py = y * ch, dx = px - mx, dy = py - my;
+					var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 160);
+					if (near > 0 && n < 1) n = 1;
+					if (n < 1) continue;
+					var a = 0.06 + n * 0.016 + near * 0.2;
+					ctx.fillStyle = "rgba(" + rgb + "," + a.toFixed(3) + ")";
+					ctx.fillText(ramp[Math.min(n, ramp.length - 1)], px, py);
+				}
+			}
+		}
+		function loop(now) {
+			raf = requestAnimationFrame(loop);
+			if (now - last < 80) return;
+			last = now;
+			t = now / 1000;
+			draw();
+		}
+		function start() { if (!calm && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
+		function stop() { cancelAnimationFrame(raf); raf = 0; }
+		size();
+		draw();
+		start();
+		window.addEventListener("resize", function () { size(); draw(); });
+		document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+		if (!calm) window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+		// Changement de thème : on relit la couleur des caractères
+		new MutationObserver(function () { colors(); draw(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+		if (window.matchMedia) {
+			var mq = window.matchMedia("(prefers-color-scheme: dark)");
+			if (mq.addEventListener) mq.addEventListener("change", function () { colors(); draw(); });
+		}
+	}
+
+	/* ---------- 8. Fenêtre "mes commentaires" (pages d'activité) ----------
+	   La zone #console_remark (étiquette + textarea name="remark") est
+	   DÉPLACÉE (pas copiée) dans une fenêtre qui s'ouvre avec un bouton
+	   toujours visible. Le textarea garde son id, son nom et form="mainform" :
+	   il est enregistré exactement comme avant. Sans JS, rien ne change. */
+	var notes = null;
+	function notesWindow() {
+		var zone = document.getElementById("console_remark"), area = document.getElementById("remark");
+		if (!zone || !area) return;
+		var save = document.getElementById("save_button");
+
+		var btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "nsi-notes-btn";
+		btn.setAttribute("aria-haspopup", "dialog");
+		btn.setAttribute("aria-controls", "nsi-notes");
+		btn.setAttribute("aria-expanded", "false");
+		btn.innerHTML = "<span class='nsi-key'>[c]</span> mes commentaires<span class='nsi-notes-dot' aria-hidden='true'></span>";
+
+		var box = document.createElement("div");
+		box.className = "nsi-notes";
+		box.id = "nsi-notes";
+		box.hidden = true;
+		box.innerHTML =
+			"<div class='nsi-notes-win' role='dialog' aria-modal='true' aria-labelledby='nsi-notes-title'>" +
+			"<div class='nsi-notes-bar'><span id='nsi-notes-title'>commentaires.txt</span>" +
+			"<button type='button' class='nsi-notes-close'><span class='nsi-key'>[esc]</span> fermer</button></div>" +
+			"<div class='nsi-notes-body'></div>" +
+			"<div class='nsi-notes-foot'><span class='nsi-notes-state' aria-live='polite'></span></div></div>";
+		box.querySelector(".nsi-notes-body").appendChild(zone);	// déplacement, pas de copie
+
+		// Bouton "Sauvegarder" de la fenêtre : il appuie simplement sur le vrai
+		var foot = box.querySelector(".nsi-notes-foot"), state = box.querySelector(".nsi-notes-state"), proxy = null;
+		if (save) {
+			proxy = document.createElement("button");
+			proxy.type = "button";
+			proxy.className = "nsi-notes-save";
+			proxy.textContent = "Sauvegarder";
+			proxy.addEventListener("click", function () { if (!save.disabled) save.click(); });
+			foot.appendChild(proxy);
+		}
+		function sync() {
+			if (proxy) proxy.disabled = save.disabled;
+			state.textContent = save ? (save.disabled ? "enregistré" : "modifié, pas encore enregistré") : "";
+			btn.classList.toggle("nsi-has-text", area.value.trim() !== "");
+		}
+		if (save) new MutationObserver(sync).observe(save, { attributes: true, attributeFilter: ["disabled"] });
+		area.addEventListener("input", sync);
+		sync();
+
+		function focusables() {
+			return Array.prototype.filter.call(box.querySelectorAll("button, textarea, input, select, a[href]"), function (el) {
+				return !el.disabled && el.offsetParent !== null;
+			});
+		}
+		function open() {
+			box.hidden = false;
+			root.classList.add("nsi-notes-open");
+			btn.setAttribute("aria-expanded", "true");
+			area.focus();
+		}
+		function close() {
+			box.hidden = true;
+			root.classList.remove("nsi-notes-open");
+			btn.setAttribute("aria-expanded", "false");
+			btn.focus();
+		}
+		btn.addEventListener("click", open);
+		box.querySelector(".nsi-notes-close").addEventListener("click", close);
+		box.addEventListener("mousedown", function (e) { if (e.target === box) close(); });	// clic à côté de la fenêtre
+		box.addEventListener("keydown", function (e) {
+			if (e.key === "Escape") { e.preventDefault(); close(); return; }
+			if (e.key !== "Tab") return;
+			var f = focusables(); if (!f.length) return;
+			var first = f[0], lastEl = f[f.length - 1];
+			if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+			else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+		});
+		document.body.appendChild(btn);
+		document.body.appendChild(box);
+		root.classList.add("nsi-has-notes");
+		notes = { open: open, isOpen: function () { return !box.hidden; } };
+	}
+
+	/* ---------- 9. Barre d'état en bas de l'écran ---------- */
+	function slug(s) {
+		return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+	}
+	function statusBar(menu) {
+		var path = "~";
+		var chosenNav = document.querySelector("nav#headernav li.chosen > button[value]");
+		var title = document.querySelector("#console_title p");
+		if (menu && title) {
+			var step = menu.querySelector("button.progress.chosen");
+			path += "/" + slug(txt(title)) + (step ? "/" + slug(step.getAttribute("data-label") || txt(step)) : "");
+		} else if (chosenNav) {
+			var v = chosenNav.getAttribute("value");
+			path += "/" + (v === "menu.account" ? "compte" : v === "menu.home" ? "accueil" : slug(txt(chosenNav)));
+		} else if (document.querySelector("form.box, #registerform")) {
+			path += "/connexion";
+		}
+		var bar = document.createElement("div");
+		bar.className = "nsi-status";
+		bar.setAttribute("aria-hidden", "true");	// décoratif : tout y est déjà ailleurs
+		var hints = document.getElementById("headernav") ? "<span>[1-6] menu</span><span>[t] thème</span>" : "<span>[t] thème</span>";
+		if (notes) hints += "<span>[c] commentaires</span>";
+		bar.innerHTML = "<b>NSI</b><span class='nsi-path'>" + esc(path) + "</span><span class='nsi-hints'>" + hints + "</span>" +
+			"<span class='nsi-save'></span><span class='nsi-clock'></span>";
+		document.body.appendChild(bar);
+		root.classList.add("nsi-has-status");
+		var save = document.getElementById("save_button"), saveEl = bar.querySelector(".nsi-save");
+		function saveState() { if (save) saveEl.textContent = save.disabled ? "[ok] enregistré" : "[*] modifié"; }
+		if (save) new MutationObserver(saveState).observe(save, { attributes: true, attributeFilter: ["disabled"] });
+		saveState();
+		var clock = bar.querySelector(".nsi-clock");
+		function tick() { var d = new Date(); clock.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+		tick();
+		setInterval(tick, 15000);
+	}
+
+	/* ---------- 10. Raccourcis clavier ----------
+	   1 à 6 : rubriques du menu (on clique le vrai bouton : même
+	   comportement qu'à la souris, y compris l'alerte "non enregistré") ;
+	   t : thème ; c : commentaires. Inactifs pendant la saisie. */
+	var KEYS = { "1": "menu.home", "2": "menu.ressources", "3": "menu.activities:normal", "4": "menu.activities:python", "5": "menu.activities:projet", "6": "menu.wall" };
+	function keyboard() {
+		document.addEventListener("keydown", function (e) {
+			if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+			var el = e.target;
+			if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+			if (notes && notes.isOpen()) return;
+			var modal = document.getElementById("unsavedModal");
+			if (modal && getComputedStyle(modal).display !== "none") return;
+			var k = e.key.toLowerCase(), target = null;
+			if (KEYS[k]) target = document.querySelector("nav#headernav button[value='" + KEYS[k] + "']");
+			else if (k === "t") target = Array.prototype.filter.call(document.querySelectorAll(".nsi-theme-toggle"), function (b) { return b.offsetParent !== null; })[0];
+			else if (k === "c" && notes) { e.preventDefault(); notes.open(); return; }
+			if (target && target.offsetParent !== null) { e.preventDefault(); target.click(); }
+		});
+	}
+
 	/* ---------- Lancement ---------- */
 	function init() {
 		try {
@@ -292,6 +517,10 @@
 			if (main && navValue() === "menu.home") accueil(main);
 			loader();
 			celebrations(menu);
+			background();
+			notesWindow();
+			statusBar(menu);
+			keyboard();
 		} catch (e) {
 			if (window.console) console.warn("refonte.js :", e);
 		}

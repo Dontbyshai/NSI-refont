@@ -7,71 +7,78 @@
 <title>Alkhwarizmique · aperçu de la refonte</title>
 <link rel="icon" href="/nouveau/img/logo_icon.svg">
 <style>
+	@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/nouveau/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); }
+	@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("/nouveau/fonts/ibm-plex-mono-latin-600.woff2") format("woff2"); }
 	:root {
 		color-scheme: light dark;
-		--bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --text-2: #6e6e73; --line: #e3e3e8;
-		--accent: #2350c8; --accent-ink: #1a3e9e; --red: #d70f1e; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+		--bg: #f2f1ec; --card: #fbfbf8; --text: #111; --text-2: #4a4a46; --line: rgba(17,17,17,.38);
+		--red: #c8102e; --shadow: 6px 6px 0 rgba(17,17,17,.16);
+		--mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 	}
 	@media (prefers-color-scheme: dark) {
-		:root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --text-2: #a1a1a6; --line: #2c2c2e;
-			--accent: #6b93ff; --accent-ink: #9db7ff; --red: #ff4d57; --shadow: none; }
+		:root { --bg: #0b0b0b; --card: #111; --text: #ecece6; --text-2: #a9a9a2; --line: rgba(236,236,230,.36);
+			--red: #ff5a64; --shadow: 6px 6px 0 rgba(0,0,0,.6); }
 	}
 	* { box-sizing: border-box; }
+	::selection { background: var(--text); color: var(--bg); }
 	body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-		font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
-		-webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
-	main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 72px 24px 48px; }
-	.eyebrow { font-size: 14px; font-weight: 600; color: var(--red); margin: 0 0 8px; }
-	h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; }
-	.lead { font-size: 19px; color: var(--text-2); max-width: 620px; margin: 0 0 40px; }
-	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-	.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-		overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--shadow);
-		transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-	.card:hover { transform: translateY(-3px); }
-	.card:active { transform: scale(.985); }
-	.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-	.thumb { aspect-ratio: 16 / 10; background: var(--line) center top / cover no-repeat; border-bottom: 1px solid var(--line); }
-	.body { padding: 20px 22px 22px; }
-	.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
-		background: color-mix(in srgb, var(--text-2) 14%, transparent); color: var(--text-2); }
-	.card.new .tag { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
-	h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
-	.body p { margin: 0 0 16px; color: var(--text-2); font-size: 15px; }
-	.cta { font-size: 15px; font-weight: 600; color: var(--accent); }
-	.cta::after { content: " ›"; }
-	.links { margin-top: 10px; font-size: 14px; color: var(--text-2); }
-	.links a { color: var(--accent); text-decoration: none; }
-	.note { margin-top: 36px; padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
-		font-size: 14px; color: var(--text-2); }
-	footer { text-align: center; font-size: 12px; color: var(--text-2); padding: 24px; }
-	@media (max-width: 700px) { main { padding-top: 40px; } .grid { grid-template-columns: 1fr; } }
-	@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+		font: 15px/1.6 var(--mono); display: flex; flex-direction: column; }
+	main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 64px 24px 40px; }
+	.eyebrow { font-size: 13px; color: var(--text-2); margin: 0 0 10px; }
+	.eyebrow b { color: var(--red); font-weight: 600; }
+	h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; margin: 0 0 14px; font-weight: 600; }
+	h1::before { content: "> "; color: var(--text-2); font-weight: 400; }
+	h1::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: .2em; vertical-align: -.1em;
+		background: var(--text); animation: blink 1.1s steps(1) infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+	.lead { color: var(--text-2); max-width: 640px; margin: 0 0 40px; }
+	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+	.card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+		color: inherit; text-decoration: none; transition: box-shadow .15s, border-color .15s; }
+	.card:hover, .card:focus-visible { border-color: var(--text); box-shadow: var(--shadow); outline: none; }
+	.bar { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 13px; border-bottom: 1px solid var(--line); }
+	.card.new .bar { background: var(--text); color: var(--bg); border-color: var(--text); }
+	.thumb { aspect-ratio: 16 / 10; background: var(--bg) center top / cover no-repeat; border-bottom: 1px solid var(--line); }
+	.body { padding: 18px 20px 20px; }
+	h2 { font-size: 19px; margin: 0 0 6px; font-weight: 600; }
+	.body p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
+	.cta { font-size: 14px; font-weight: 600; }
+	.cta::before { content: "[ "; color: var(--text-2); font-weight: 400; }
+	.cta::after { content: " ]"; color: var(--text-2); font-weight: 400; }
+	.card:hover .cta { background: var(--text); color: var(--bg); }
+	.links { margin-top: 14px; font-size: 13px; color: var(--text-2); }
+	.links a { color: var(--text); text-underline-offset: 3px; }
+	.note { margin-top: 36px; padding: 14px 16px; border: 1px dashed var(--line); font-size: 13px; color: var(--text-2); }
+	.note::before { content: "note: "; color: var(--text); }
+	footer { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--text-2);
+		padding: 6px 12px; border-top: 1px solid var(--line); }
+	@media (max-width: 700px) { main { padding-top: 40px; } .grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 2px; } }
+	@media (prefers-reduced-motion: reduce) { h1::after { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-	<p class="eyebrow">NSI · Lycée Saint-Alyre</p>
+	<p class="eyebrow">NSI · <b>Lycée Saint-Alyre</b></p>
 	<h1>Refonte du site Alkhwarizmique</h1>
 	<p class="lead">Deux versions du même site, avec les mêmes pages. Choisissez-en une pour naviguer dedans comme un élève : les menus et les activités fonctionnent.</p>
 
 	<div class="grid">
 		<a class="card old" href="/ancien/pages-publiques/login.html">
+			<div class="bar"><span>ancien/</span><span>actuel</span></div>
 			<div class="thumb" style="background-image:url(/thumbs/ancien.png)"></div>
 			<div class="body">
-				<span class="tag">Actuel</span>
 				<h2>Ancien site</h2>
 				<p>Le style d'origine, sans aucune modification.</p>
-				<span class="cta">Ouvrir l'ancien site</span>
+				<span class="cta">ouvrir l'ancien site</span>
 			</div>
 		</a>
 		<a class="card new" href="/nouveau/pages-publiques/login.html">
+			<div class="bar"><span>nouveau/</span><span>refonte</span></div>
 			<div class="thumb" style="background-image:url(/thumbs/nouveau.png)"></div>
 			<div class="body">
-				<span class="tag">Refonte</span>
 				<h2>Nouveau site</h2>
-				<p>Menu à gauche, progression sur l'accueil, étapes numérotées et mode sombre.</p>
-				<span class="cta">Ouvrir le nouveau site</span>
+				<p>Style terminal, menu à gauche, progression sur l'accueil, étapes numérotées, commentaires dans une fenêtre et mode sombre.</p>
+				<span class="cta">ouvrir le nouveau site</span>
 			</div>
 		</a>
 	</div>
@@ -79,6 +86,6 @@
 
 	<p class="note">Ceci est une copie de démonstration : aucun compte réel, rien n'est enregistré. Sur la page de connexion, n'importe quel identifiant fait entrer.</p>
 </main>
-<footer>Aperçu non référencé · contenu du site © ses auteurs, licence CC BY-SA</footer>
+<footer><span>aperçu non référencé</span><span>contenu du site © ses auteurs, licence CC BY-SA</span></footer>
 </body>
 </html>

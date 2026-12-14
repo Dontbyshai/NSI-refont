@@ -6,7 +6,7 @@ code {
 	font-size: 0.88em;
 	padding: 1px 6px;
 	border: 1px solid var(--line-strong);
-	border-radius: 5px;
+	border-radius: var(--r-ctl);
 	background-color: var(--raised);
 	color: var(--text);
 }

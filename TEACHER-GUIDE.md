@@ -1,4 +1,4 @@
-# Guide d'installation de la refonte (version 3)
+# Guide d'installation de la refonte (version 4, style « terminal »)
 
 Ce guide explique, étape par étape, comment mettre le nouveau style sur le site
 Alkhwarizmique. **Aucune ligne de PHP n'est à écrire.** Le fonctionnement du site
@@ -14,28 +14,32 @@ Copiez ces fichiers de ce dépôt vers le site, **au même endroit et avec le m�
 
 | Fichier | Ce que c'est |
 |---|---|
-| `css/general.css` | couleurs, polices, mise en page générale, animations |
-| `css/menu.css` | menu à gauche, icônes, dossier « Activités », étapes numérotées |
+| `css/general.css` | couleurs, police, mise en page générale, animations, touche « terminal » |
+| `css/menu.css` | menu à gauche, touches [1]…[6], dossier « Activités », étapes numérotées |
 | `css/responsive.css` | téléphone et tablette |
 | `css/login.css` | pages de connexion et d'inscription |
 | `css/compte.css` | page « Compte » |
 | `css/footer.css` | pied de page |
 | `css/activite.css`, `css/fieldset.css`, `css/console_python.css`, `css/code.css`, `css/media.css`, `css/profadmin-style.css`, `css/projet.css`, `css/admin-reglages.css`, `css/debug.css`, `css/team.css`, `css/copy-button.css` | le reste du style (mêmes classes qu'avant) |
-| `css/prism/prism.css` | couleurs du code (façon Xcode), clair et sombre |
-| `img/logo.svg` | **nouveau logo** (portrait d'al-Khwârizmî + « Alkhwarizmique ») |
-| `img/logo_icon.svg` | nouvelle icône d'onglet (favicon) |
+| `css/prism/prism.css` | couleurs du code |
+| `img/logo.svg` | logo (portrait d'al-Khwârizmî + « Alkhwarizmique ») |
+| `img/logo_icon.svg` | icône d'onglet (favicon) |
 
-Le logo garde le même nom de fichier : **aucune balise `<img>` à modifier.**
+Le plus simple : **remplacer tout le dossier `css/`**. Le logo garde le même nom de fichier :
+**aucune balise `<img>` à modifier.**
 
-## 2. Fichier à ajouter
+## 2. À ajouter
 
-| Fichier | Rôle |
+| Fichier ou dossier | Rôle |
 |---|---|
-| `js/refonte.js` (nouveau) | bouton mode clair / sombre, dossier « Activités » repliable, noms d'étapes clairs (« Exercice 1 », « Bilan »), bloc « Ma progression » de l'accueil, barre de chargement, confettis |
+| `fonts/` (nouveau dossier, à mettre à la racine du site, à côté de `css/`) | la police IBM Plex Mono (6 fichiers `.woff2`) et sa licence `OFL.txt` (licence libre, gratuite, usage autorisé sur un site) |
+| `js/refonte.js` (nouveau) | mode clair / sombre, dossier « Activités », noms d'étapes clairs, bloc « Ma progression », fond animé, barre d'état, raccourcis clavier, bouton « mes commentaires », indicateur de chargement, confettis |
 
-Ce fichier est **facultatif** : sans lui, le site marche et garde le nouveau style
-(le mode sombre suit alors simplement le réglage de l'ordinateur ou du téléphone).
-Il ne modifie aucun formulaire et n'envoie rien au serveur.
+- Sans le dossier `fonts/`, le site marche quand même : il prend la police « machine à écrire »
+  de l'ordinateur (Menlo, Consolas…).
+- `refonte.js` est **facultatif** : sans lui, le site marche et garde le nouveau style
+  (sans fond animé, et la zone « Mes commentaires » reste affichée comme avant).
+  Il ne modifie aucun formulaire et n'envoie rien au serveur.
 
 ## 3. Deux lignes à ajouter dans l'en-tête commun
 
@@ -56,24 +60,35 @@ C'est tout. Il n'y a rien d'autre à changer.
 
 ## 4. Vérifier
 
-1. Ouvrir la page de connexion : carte centrée, logo au-dessus, bouton « Mode sombre » en haut à droite.
-2. Se connecter : menu à gauche, dossier « Activités » qui s'ouvre et se ferme.
-3. Ouvrir une activité : le menu devient une colonne d'icônes, les étapes 1, 2, 3… s'affichent à gauche.
-4. Sur téléphone : barre en haut avec le bouton menu (☰).
-5. En cas de souci : remettre les anciens dossiers `css/` et `img/` sauvegardés.
+1. Page de connexion : une « fenêtre » noire et blanche centrée, bouton « [t] Mode sombre » en haut à droite,
+   des caractères qui bougent doucement dans le fond.
+2. Se connecter : menu à gauche avec [1] Accueil, [2] Ressources…, dossier « Activités » qui s'ouvre et se ferme,
+   barre d'état tout en bas.
+3. Ouvrir une activité : le menu devient une colonne étroite, les étapes 01, 02, 03… s'affichent à gauche,
+   et un bouton **« [c] mes commentaires »** apparaît en bas à droite.
+4. Cliquer ce bouton : une fenêtre s'ouvre avec la zone « Mes commentaires ». Écrire, puis « Sauvegarder »
+   (dans la fenêtre ou en haut, c'est le même bouton). Échap ferme la fenêtre.
+5. Sur téléphone : barre en haut avec le bouton menu (☰).
+6. En cas de souci : remettre les anciens dossiers `css/`, `img/` et `js/` sauvegardés.
 
 ## 5. À savoir
 
-- **Polices** : celles du système (San Francisco sur Mac/iPhone, Segoe UI sur Windows, Roboto sur Android).
-  Plus aucun appel à Google Fonts.
-- **Couleurs** : bleu et rouge de l'Institution Saint-Alyre. Pas de vert : « fait / réussi » est en bleu,
-  « erreur » en rouge.
-- **Bloc « Ma progression »** (accueil) : il est calculé dans le navigateur à partir des pourcentages déjà
-  affichés sur les pages Activités, Python et Projets. L'élève doit les ouvrir une fois ; c'est propre à chaque
-  navigateur. Plus tard, si vous le souhaitez, ces chiffres pourraient être écrits directement par le PHP.
-- **Animations** : entrée douce des pages, effet d'appui sur les boutons, barre de chargement pendant le
-  changement de page, confettis à l'ouverture d'une activité terminée ou quand toutes les étapes d'une activité
-  sont faites. Tout est coupé si l'appareil demande « réduire les animations ».
+- **Style** : inspiré des écrans de BIOS / DOS, en version moderne. Une seule police à chasse fixe
+  (IBM Plex Mono), noir sur blanc cassé en mode clair, blanc sur noir en mode sombre, angles droits,
+  cadres fins. Le rouge Saint-Alyre ne sert que pour les erreurs et quelques détails.
+- **Commentaires** : la zone d'origine (`#console_remark`, avec le champ `name="remark"`) est *déplacée*
+  dans la fenêtre, pas copiée. Elle reste reliée au formulaire `mainform` et s'enregistre exactement
+  comme avant.
+- **Raccourcis clavier** : 1 à 6 = rubriques du menu, t = thème, c = commentaires. Ils ne marchent pas
+  pendant qu'on écrit dans un champ. Ils « cliquent » les vrais boutons, donc l'alerte
+  « modifications non enregistrées » reste active.
+- **Fond animé** : léger (une dizaine d'images par seconde), il s'arrête quand l'onglet est caché, et reste
+  immobile si l'appareil demande « réduire les animations ».
+- **Bloc « Ma progression »** (accueil) : calculé dans le navigateur à partir des pourcentages déjà affichés
+  sur les pages Activités, Python et Projets. L'élève doit les ouvrir une fois ; c'est propre à chaque navigateur.
+- **Animations** : indicateur « [/] chargement » pendant le changement de page, confettis en caractères à
+  l'ouverture d'une activité terminée ou quand toutes les étapes sont faites. Tout est coupé si l'appareil
+  demande « réduire les animations ».
 - **Navigateurs** : Chrome, Edge, Firefox et Safari récents. Le menu replié des activités utilise `:has()`
   (Firefox 121+, 2023) ; avec `refonte.js`, il marche aussi sur les navigateurs plus anciens.
 - Les menus professeur / administrateur gardent leurs classes ; ils n'ont pas pu être testés sur la copie

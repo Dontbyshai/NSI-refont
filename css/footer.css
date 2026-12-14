@@ -36,7 +36,7 @@ footer img {
 footer div#footer-left a {
 	display: block;
 	padding: 10px 14px;
-	border-radius: 12px;
+	border-radius: var(--r-ctl);
 	background: var(--plate);
 	transition: transform var(--t-fast) var(--ease);
 }
@@ -45,7 +45,7 @@ footer div#footer-left img {
 }
 footer div#footer-right img {
 	height: 30px;
-	border-radius: 6px;
+	border-radius: var(--r-ctl);
 }
 footer a:active {
 	transform: scale(.97);
