@@ -2,7 +2,7 @@
 FOOTER (bandeau sombre : le logo Saint-Alyre a un texte blanc)
 ****************************************************************/
 footer {
-	background-color: #111827;
+	background-color: var(--term-bg);
 	border-top: 0;
 	padding: 28px 32px;
 	margin-left: var(--admin-offset);
@@ -28,7 +28,10 @@ footer div#footer-center {
 	color: #fff;
 }
 footer div#footer-left, footer div#footer-right {
-	flex: 0 1 180px;
+	flex: 0 0 160px;
+}
+footer div#footer-center {
+	min-width: 0;
 }
 footer img {
 	margin: auto;

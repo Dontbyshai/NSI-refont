@@ -1,62 +1,74 @@
 /***********************************************************************/
-/* Page "Compte" : carte d'identité + paramètres                       */
+/* Page "Compte" : profil + paramètres                                 */
 /***********************************************************************/
 div#carte {
-	display: flex;
-	flex-flow: row wrap;
-	gap: 8px 32px;
-	align-items: flex-start;
-	justify-content: flex-start;
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr);
+	grid-template-areas:
+		"photo info"
+		"param param";
+	gap: 0 24px;
+	align-items: start;
 	background-color: var(--card);
 	border: 1px solid var(--line);
-	border-radius: var(--r-card);
+	border-radius: 14px;
 	padding: 24px;
 	font-family: var(--sans);
+	max-width: 760px;
 }
 
 /* Photo d'identité */
 div#carte figure#photo {
-	flex: 0 0 104px;
-	width: 104px;
+	grid-area: photo;
+	width: 88px;
 	margin: 0;
-	padding: 4px;
+	padding: 0;
+	border: 1px solid var(--line-strong);
 	border-radius: 50%;
 	overflow: hidden;
 	background: var(--raised);
+	aspect-ratio: 1 / 1;
 }
 div#carte figure#photo img {
 	width: 100%;
-	aspect-ratio: 1 / 1;
+	height: 100%;
 	object-fit: cover;
-	border-radius: 50%;
 	display: block;
 }
 
-/* Informations utilisateur */
+/* Informations : une ligne par information */
 div#carte div#informations {
+	grid-area: info;
 	display: flex;
 	flex-flow: column nowrap;
 	margin: 0;
 	padding: 0;
-	justify-content: flex-start;
-	min-width: 220px;
+	min-width: 0;
 }
 div#carte div#informations p {
-	margin: 0 0 6px 0;
+	margin: 0;
+	padding: 10px 0;
+	border-top: 1px solid var(--line);
 	color: var(--text-2);
+	font-size: 0.92rem;
 }
 div#carte div#informations p.titre {
-	margin: 0 0 10px 0;
-	font-size: 1.25rem;
+	padding: 4px 0 14px 0;
+	border-top: 0;
+	font-size: 1.35rem;
 	font-weight: 600;
+	letter-spacing: -0.01em;
 	color: var(--text);
 }
 
 /* Paramètres */
 div#carte div#parametres {
+	grid-area: param;
 	display: flex;
 	flex-flow: column nowrap;
-	padding: 0;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
 }
 div#carte div#parametres p {
 	margin: 0 0 8px 0;
@@ -65,12 +77,13 @@ div#carte div#parametres p {
 	align-items: center;
 	gap: 8px;
 	color: var(--text-2);
+	font-size: 0.92rem;
 }
 div#carte div#parametres p.titre {
 	color: var(--text);
-	font-size: 1.25rem;
+	font-size: 1rem;
 	font-weight: 600;
-	margin: 0 0 10px 0;
+	margin: 0 0 12px 0;
 }
 div#carte div#parametres button {
 	display: flex;
@@ -83,7 +96,7 @@ div#carte div#parametres button {
 }
 div#carte div#parametres button:hover {
 	background-color: var(--raised);
-	border-color: var(--text-3);
+	border-color: var(--line-strong);
 }
 div#carte div#parametres button:disabled {
 	opacity: 1;
@@ -102,6 +115,11 @@ div#carte div#parametres p button.chosen:disabled {
 }
 @media (max-width: 600px) {
 	div#carte {
-		padding: 16px;
+		grid-template-columns: 64px minmax(0, 1fr);
+		gap: 0 16px;
+		padding: 18px;
+	}
+	div#carte figure#photo {
+		width: 64px;
 	}
 }

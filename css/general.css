@@ -9,11 +9,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
 
 /** PALETTE ***********************************************************/
+/* Thème clair par défaut. Thème sombre : automatique si l'appareil est
+   en mode sombre (prefers-color-scheme), ou forcé par l'attribut
+   data-theme="dark" / "light" sur <html> (posé par js/refonte.js). */
 :root {
-	/* Nouvelles variables */
 	--bg: #f5f7fa;
 	--card: #ffffff;
 	--raised: #eceff4;
+	--side-bg: #fbfcfd;
 	--text: #111827;
 	--text-2: #4b5565;
 	--text-3: #626b7f;
@@ -22,38 +25,167 @@
 	--accent: #0f766e;
 	--accent-ink: #0b5a54;
 	--accent-wash: #e7f1f0;
+	--on-accent: #ffffff;
 	--pos: #16794a;
+	--pos-ink: #0f5a2a;
+	--pos-wash: #e8f5ee;
+	--pos-line: #9fd2b5;
 	--neg: #c42b2b;
+	--neg-ink: #8c1f1f;
+	--neg-wash: #fbeaea;
+	--neg-line: #e5a3a3;
 	--warn: #9a5b06;
+	--ai-wash: #fbf3e6;
+	--admin-wash: #e9eef6;
+	--admin-ink: #2a4468;
+	--prof-wash: #eef4ea;
+	--code-bg: #f8fafc;
+	--term-bg: #111827;
+	--term-text: #e5e7eb;
+	--switch-off: #c3cad6;
+	--scroll-thumb: #c3cad6;
+	--shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 8px 24px rgba(17, 24, 39, .06);
+	--scrim: rgba(17, 24, 39, .45);
+	--icon-filter: none;			/* icônes noires d'origine (png) */
+	--lvl-a: #f1f5f9; --lvl-b: #dde4ec; --lvl-c: #c3cdd9; --lvl-d: #9aa8b8;
+	--tok-base: #1f2937; --tok-comment: #5f6877; --tok-punct: #475569; --tok-tag: #be123c;
+	--tok-number: #b45309; --tok-string: #15803d; --tok-func: #0f766e; --tok-keyword: #1d4ed8;
+
+	/* Variables historiques du site (mêmes noms, nouvelles valeurs) */
+	--done-color: #8fd3ad;				/* Items parcourus (remplissage vert doux) */
+	--tp-color: #475569;				/* Boutons de progression tp */
+	--bilan-color: #dce6f2;				/* Boutons de progression bilan */
+	--premiere-color: #dcefe9;			/* Fond pour les élèves de première */
+	--terminale-color: #dde8f6;			/* Fond pour les élèves de terminale */
+	--prof-color: #15803d;				/* Couleur de prof */
+	--invite-color: #e2e8f0;			/* Couleur des invités */
+	--ai-color: #8a5a12;				/* Couleur de l'évaluation IA */
+	--admin-color: #3b5b8a;				/* Couleur d'admin */
+	color-scheme: light;
 	--r-ctl: 8px;
 	--r-card: 12px;
+	--side: 248px;			/* largeur du menu de gauche */
+	--rail: 64px;			/* largeur du menu replié (pages d'activité) */
+	--steps: 236px;			/* largeur du panneau des étapes */
 	--sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	--mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-	/* Variables historiques du site (mêmes noms, nouvelles valeurs) */
 	--main-color: var(--bg);			/* Fond de page */
 	--second-color: var(--accent);		/* Boutons */
 	--third-color: #b45309;
 	--font-color: var(--text);			/* Texte */
 	--input-color: var(--raised);		/* Champs, zones grisées */
-	--black-color: var(--card);			/* Pied de page, fenêtres */
-	--admin-color: #3b5b8a;				/* Couleur d'admin */
+	--black-color: var(--card);			/* Fenêtres */
 	--progress-color: var(--pos);		/* Boutons de progression */
 	--sidenav-color: var(--card);		/* Fond du menu mobile */
 	--menu-color: var(--text-3);
 	--deconnexion-color: var(--neg);	/* Bouton de déconnexion */
 	--hover-color: var(--accent-ink);	/* Survol des boutons et des liens */
 	--link-color: var(--accent);		/* Liens */
-	--done-color: #8fd3ad;				/* Items parcourus (remplissage vert doux) */
-	--tp-color: #475569;				/* Boutons de progression tp */
-	--bilan-color: #dce6f2;				/* Boutons de progression bilan */
 	--allegement-color: var(--raised);	/* Boutons d'activité allégée */
-	--premiere-color: #dcefe9;			/* Fond pour les élèves de première */
-	--terminale-color: #dde8f6;			/* Fond pour les élèves de terminale */
-	--prof-color: #15803d;				/* Couleur de prof */
-	--invite-color: #e2e8f0;			/* Couleur des invités */
-	--ai-color: #8a5a12;				/* Couleur de l'évaluation IA */
 	--ai-color-gradient: linear-gradient(var(--ai-color), var(--ai-color));
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+	--bg: #0e1116;
+	--card: #161a21;
+	--raised: #222831;
+	--side-bg: #12161c;
+	--text: #e6e8ec;
+	--text-2: #aeb5c1;
+	--text-3: #8f97a5;
+	--line: rgba(255, 255, 255, .08);
+	--line-strong: rgba(255, 255, 255, .17);
+	--accent: #2fb3a3;
+	--accent-ink: #5fd0c2;
+	--accent-wash: #15302d;
+	--on-accent: #06201d;
+	--pos: #4cc38a;
+	--pos-ink: #8fe0b6;
+	--pos-wash: #12291f;
+	--pos-line: #2c6b4c;
+	--neg: #f07a7a;
+	--neg-ink: #ffb4b4;
+	--neg-wash: #321a1c;
+	--neg-line: #7a3434;
+	--warn: #e0a43a;
+	--ai-wash: #2b2214;
+	--admin-wash: #1b2433;
+	--admin-ink: #b9cbe6;
+	--prof-wash: #18261b;
+	--code-bg: #11151b;
+	--term-bg: #07090c;
+	--term-text: #e5e7eb;
+	--switch-off: #3a414d;
+	--scroll-thumb: #3a414d;
+	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+	--scrim: rgba(0, 0, 0, .6);
+	--icon-filter: invert(1);
+	--lvl-a: #1c222b; --lvl-b: #27303b; --lvl-c: #34404e; --lvl-d: #465566;
+	--tok-base: #e6e8ec; --tok-comment: #8f97a5; --tok-punct: #aeb5c1; --tok-tag: #ff8fa3;
+	--tok-number: #f2b26b; --tok-string: #7fd6a0; --tok-func: #5fd0c2; --tok-keyword: #8ab4ff;
+
+	--done-color: #1f6b48;
+	--tp-color: #94a3b8;
+	--bilan-color: #243246;
+	--premiere-color: #17322c;
+	--terminale-color: #1b2740;
+	--prof-color: #4cc38a;
+	--invite-color: #2a3140;
+	--ai-color: #d9a54a;
+	--admin-color: #8fb0dc;
+	color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #0e1116;
+	--card: #161a21;
+	--raised: #222831;
+	--side-bg: #12161c;
+	--text: #e6e8ec;
+	--text-2: #aeb5c1;
+	--text-3: #8f97a5;
+	--line: rgba(255, 255, 255, .08);
+	--line-strong: rgba(255, 255, 255, .17);
+	--accent: #2fb3a3;
+	--accent-ink: #5fd0c2;
+	--accent-wash: #15302d;
+	--on-accent: #06201d;
+	--pos: #4cc38a;
+	--pos-ink: #8fe0b6;
+	--pos-wash: #12291f;
+	--pos-line: #2c6b4c;
+	--neg: #f07a7a;
+	--neg-ink: #ffb4b4;
+	--neg-wash: #321a1c;
+	--neg-line: #7a3434;
+	--warn: #e0a43a;
+	--ai-wash: #2b2214;
+	--admin-wash: #1b2433;
+	--admin-ink: #b9cbe6;
+	--prof-wash: #18261b;
+	--code-bg: #11151b;
+	--term-bg: #07090c;
+	--term-text: #e5e7eb;
+	--switch-off: #3a414d;
+	--scroll-thumb: #3a414d;
+	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+	--scrim: rgba(0, 0, 0, .6);
+	--icon-filter: invert(1);
+	--lvl-a: #1c222b; --lvl-b: #27303b; --lvl-c: #34404e; --lvl-d: #465566;
+	--tok-base: #e6e8ec; --tok-comment: #8f97a5; --tok-punct: #aeb5c1; --tok-tag: #ff8fa3;
+	--tok-number: #f2b26b; --tok-string: #7fd6a0; --tok-func: #5fd0c2; --tok-keyword: #8ab4ff;
+
+	--done-color: #1f6b48;
+	--tp-color: #94a3b8;
+	--bilan-color: #243246;
+	--premiere-color: #17322c;
+	--terminale-color: #1b2740;
+	--prof-color: #4cc38a;
+	--invite-color: #2a3140;
+	--ai-color: #d9a54a;
+	--admin-color: #8fb0dc;
+	color-scheme: dark;
 }
 
 :root {
@@ -220,7 +352,7 @@ section#console.eval, section#console.modif {
 			}
 			section#console.modif ul#arborescence li button.organize_act {
 				background-color: var(--second-color);
-				color: #fff;
+				color: var(--on-accent);
 				border-radius: 4px;
 				padding: 1px 4px;
 			}
@@ -236,7 +368,7 @@ section#console.eval, section#console.modif {
 				}
 				section#console.modif ul#arborescence ul div.new_item button.new_item_btn {
 					background-color: var(--second-color);
-					color: #fff;
+					color: var(--on-accent);
 					font-size: 0.8em;
 					border-radius: 4px;
 					padding: 1px 4px;
@@ -316,7 +448,7 @@ section#console.eval, section#console.modif {
 		section#console.modif ul#arborescence li.items.bilan::after,
 		section#console.modif ul#arborescence li.items.tp::after		{
 			background-color: var(--prof-color);
-			color: #fff;
+			color: var(--on-accent);
 		}
 		section#console.modif ul#arborescence li.items.section::after { content: "S"; }
 		section#console.modif ul#arborescence li.items.bilan::after { content: "B"; }
@@ -341,20 +473,20 @@ section#console.eval, section#console.modif {
 			section#console.modif ul#arborescence li.items.short_description::after, section#console.modif ul#arborescence li.items.long_description::after, section#console.modif ul#arborescence li.items.distribution::after, section#console.modif ul#arborescence li.items.specification::after, section#console.modif ul#arborescence li.items.report::after { content: "Te"; }
 		
 		section#console.modif ul#arborescence li.items.code::after {
-			background-color: #4b5565;
-			color: #fff;
+			background-color: var(--text-2);
+			color: var(--on-accent);
 		}
 			section#console.modif ul#arborescence li.items.code::after { content: "C"; }
 
 		section#console.modif ul#arborescence li.items.step::after {
-			background-color: #16794a;
-			color: #fff;
+			background-color: var(--pos);
+			color: var(--on-accent);
 		}
 			section#console.modif ul#arborescence li.items.step::after { content: "S"; }
 			
 		section#console.modif ul#arborescence li.items.problem::after {
-			background-color: #0b5a54;
-			color: #fff;
+			background-color: var(--accent-ink);
+			color: var(--on-accent);
 		}
 			section#console.modif ul#arborescence li.items.problem::after { content: "P"; }
 
@@ -368,7 +500,7 @@ section#console.eval, section#console.modif {
 		section#console.modif ul#arborescence li.items.specification::after,
 		section#console.modif ul#arborescence li.items.report::after {
 			background-color: var(--second-color);
-			color: #fff;
+			color: var(--on-accent);
 		}
 			section#console.modif ul#arborescence li.items.textarea::after { content: "T"; }
 			section#console.modif ul#arborescence li.items.textfile::after { content: "tf"; }
@@ -391,14 +523,14 @@ section#console.eval, section#console.modif {
 				font-size: 0.8em;
 				border-radius: 4px;
 				padding: 1px 4px;
-				color: #fff;
+				color: var(--on-accent);
 			}
 
 		section#console.modif ul#arborescence summary::before {
 			content: "+";
 			z-index: 1;
 			background: var(--second-color);
-			color: #fff;
+			color: var(--on-accent);
 			line-height: calc(2 * var(--radius));
 			text-align: center;
 		}
@@ -433,12 +565,12 @@ section#console.eval, section#console.modif {
 	background-color: transparent;
 }
 ::-webkit-scrollbar-thumb {
-	background: #c3cad6;
+	background: var(--scroll-thumb);
 	border-radius: 10px;
 	border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-	background: #9aa3b2;
+	background: var(--text-3);
 }
 
 /*********************************************************************/
@@ -487,7 +619,7 @@ p {
 a {
 	color: var(--link-color);
 	text-decoration: underline;
-	text-decoration-color: rgba(15, 118, 110, .35);
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 	text-underline-offset: 3px;
 	transition: color .15s, text-decoration-color .15s;
 }
@@ -571,7 +703,7 @@ table {
 
 /* Evaluation IA */
 .correction_ai {
-	color: #fff;
+	color: var(--on-accent);
 	background-color: var(--ai-color);
 	font: 0.85rem var(--sans);
 }
@@ -617,7 +749,7 @@ button {
 	line-height: 1.25;
 	padding: 8px 14px;
 	background-color: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	border: 1px solid var(--accent);
 	border-radius: var(--r-ctl);
 	cursor: pointer;
@@ -688,7 +820,7 @@ input[type="file"] {
 	inset: 0;
 	display: none;
 	z-index: 99999;
-	background: rgba(17, 24, 39, 0.5);
+	background: var(--scrim);
 	justify-content: center;
 	align-items: center;
 }
@@ -702,7 +834,7 @@ input[type="file"] {
 	width: 90%;
 	max-width: 440px;
 	border: 1px solid var(--line-strong);
-	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.18);
+	box-shadow: var(--shadow);
 	font-size: 15px;
 }
 
@@ -742,7 +874,7 @@ input[type="file"] {
 #unsavedModal #saveAndLeave {
 	background: var(--accent);
 	border-color: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 #unsavedModal #saveAndLeave:hover {
 	background: var(--accent-ink);
@@ -763,5 +895,162 @@ input[type="file"] {
 	}
 	#unsavedModal button {
 		text-align: center;
+	}
+}
+
+
+/*********************************************************************/
+/** BLOC "MA PROGRESSION" DE L'ACCUEIL (créé par js/refonte.js)     **/
+/** Inspiré du tableau de bord NotiaNote x KEDGE.                    **/
+/*********************************************************************/
+section.nsi-progress {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	gap: 16px;
+	margin: 4px 0 32px 0;
+}
+.nsi-card {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 20px;
+	min-width: 0;
+}
+.nsi-card.nsi-wide, .nsi-card.nsi-empty {
+	grid-column: 1 / -1;
+}
+.nsi-card h4 {
+	margin: 0 0 8px 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+.nsi-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+}
+.nsi-right {
+	text-align: right;
+}
+.nsi-label {
+	font-size: 0.8rem;
+	color: var(--text-2);
+}
+.nsi-big {
+	font-size: 3.5rem;
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+	margin: 10px 0 8px;
+}
+.nsi-big small {
+	font-size: 1.25rem;
+	color: var(--text-3);
+	font-weight: 400;
+	letter-spacing: 0;
+	margin-left: 4px;
+}
+.nsi-value {
+	font-size: 1.6rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	margin: 6px 0 2px;
+}
+.nsi-sub {
+	font-size: 0.82rem;
+	color: var(--text-2);
+}
+.nsi-ruler {
+	position: relative;
+	height: 4px;
+	margin-top: 22px;
+	border-radius: 2px;
+	background: var(--raised);
+}
+.nsi-ruler .nsi-fill {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: 2px;
+	background: var(--accent);
+}
+.nsi-ticks {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 8px;
+	font-size: 0.72rem;
+	color: var(--text-3);
+	font-variant-numeric: tabular-nums;
+}
+.nsi-bar {
+	height: 4px;
+	border-radius: 2px;
+	background: var(--raised);
+	overflow: hidden;
+}
+.nsi-bar > span {
+	display: block;
+	height: 100%;
+	border-radius: 2px;
+	background: var(--accent);
+}
+.nsi-skill, .nsi-item {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr) 76px;
+	align-items: center;
+	gap: 16px;
+	min-height: 42px;
+	border-top: 1px solid var(--line);
+	font-size: 0.9rem;
+}
+.nsi-card h4 + .nsi-skill, .nsi-card h4 + .nsi-item {
+	border-top: 0;
+}
+.nsi-item {
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 56px;
+	padding: 6px 0;
+}
+.nsi-item small {
+	display: block;
+	font-size: 0.75rem;
+	color: var(--text-3);
+}
+.nsi-skill b, .nsi-item b {
+	text-align: right;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.nsi-skill b i {
+	font-style: normal;
+	font-weight: 400;
+	font-size: 0.78rem;
+	color: var(--text-3);
+}
+.nsi-note {
+	font-size: 0.78rem;
+	color: var(--text-3);
+	margin: 10px 0 0 0;
+}
+.nsi-empty p {
+	margin: 8px 0 0 0;
+	color: var(--text-2);
+}
+@media (max-width: 860px) {
+	section.nsi-progress {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.nsi-big {
+		font-size: 2.75rem;
+	}
+	.nsi-skill {
+		grid-template-columns: 90px minmax(0, 1fr) 64px;
+		gap: 12px;
+	}
+	.nsi-item {
+		grid-template-columns: minmax(0, 1fr) 48px;
+	}
+	.nsi-item .nsi-bar {
+		display: none;
 	}
 }

@@ -1,17 +1,67 @@
 /***********************************************************************/
-/* Mise en forme de l'écran de connexion et d'inscription              */
+/* Écran de connexion et d'inscription (clair et sombre)               */
 /***********************************************************************/
 
+/* La page de connexion n'a pas de menu : on centre tout */
+body > main:has(> form.box) {
+	min-height: 100vh;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 16px;
+	max-width: none;
+}
+img#logo_nsi {
+	position: absolute;
+	top: 24px;
+	left: 28px;
+	height: 36px;
+	width: auto;
+	filter: var(--icon-filter);
+}
+h2.login {
+	font-size: 1.5rem;
+	margin: 0 0 8px 0;
+}
 .box {
 	border: 1px solid var(--line);
-	border-radius: var(--r-card);
-	padding: 32px 28px 20px 28px;
+	border-radius: 16px;
+	padding: 32px 32px 22px 32px;
 	background: var(--card);
-	box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+	box-shadow: var(--shadow);
 	margin: 12vh auto 30px auto;
 	width: 100%;
 	max-width: 400px;
 	box-sizing: border-box;
+}
+/* Titre de la carte (texte ajouté en CSS) */
+.box::before {
+	content: "Connexion";
+	display: block;
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--text);
+	margin: 0 0 4px 0;
+}
+.box::after {
+	content: "Espace NSI · Alkhwarizmique";
+	display: block;
+	order: -1;
+	font-size: 0.85rem;
+	color: var(--text-3);
+	text-align: center;
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+}
+form#registerform.box::before {
+	content: "Créer mon compte";
+}
+form#registerform.box {
+	margin-top: 8px;
+}
+body > main:has(> form.box) > form.box:first-of-type {
+	margin-top: 0;
 }
 .box-button {
 	border-radius: var(--r-ctl);
@@ -24,8 +74,8 @@
 	width: 100%;
 	height: 46px;
 	padding: 0;
-	margin: 0 0 8px 0;
-	color: #fff;
+	margin: 6px 0 8px 0;
+	color: var(--on-accent);
 	border: 0;
 	outline: 0;
 	transition: background-color .15s;
@@ -39,7 +89,7 @@
 }
 .box-register {
 	text-align: center;
-	margin: 16px 0 8px 0;
+	margin: 14px 0 0 0;
 	color: var(--text-2);
 	font-size: 0.92rem;
 }
@@ -55,16 +105,18 @@
 p.register {
 	width: 100%;
 	max-width: 400px;
-	margin: 10px auto 10px auto;
+	margin: 0 auto 20px auto;
 	text-align: center;
+	color: var(--text-2);
+	font-size: 0.92rem;
 }
 input.box-input {
 	font-family: var(--sans);
 	font-size: 1rem;
-	background-color: var(--card);
+	background-color: var(--bg);
 	color: var(--text);
 	border: 1px solid var(--line-strong);
-	margin: 0 0 16px 0;
+	margin: 0 0 14px 0;
 	padding: 0 14px;
 	border-radius: var(--r-ctl);
 	width: 100%;
@@ -72,8 +124,12 @@ input.box-input {
 	box-sizing: border-box;
 	display: block;
 }
+.box > input.box-input:first-of-type {
+	margin-top: 22px;
+}
 input.box-input:focus {
 	outline: none;
+	background-color: var(--card);
 	border-color: var(--accent);
 	box-shadow: 0 0 0 3px var(--accent-wash);
 }
@@ -85,10 +141,10 @@ input.box-input:focus {
 select.box-choice {
 	font-family: var(--sans);
 	font-size: 1rem;
-	background-color: var(--card);
+	background-color: var(--bg);
 	color: var(--text-3);
 	border: 1px solid var(--line-strong);
-	margin: 0 0 16px 0;
+	margin: 0 0 14px 0;
 	padding: 0 12px;
 	border-radius: var(--r-ctl);
 	width: 100%;
@@ -110,31 +166,36 @@ input.box-input::placeholder, select.box-choice::placeholder {
 }
 select.box-choice option {
 	color: var(--text);
+	background: var(--card);
 }
 select.box-choice option.optdefault {
 	color: var(--text-3);
 }
 p.errorMessage {
-	background-color: #fbeaea;
-	border: 1px solid #e5a3a3;
+	background-color: var(--neg-wash);
+	border: 1px solid var(--neg-line);
 	padding: 8px 12px;
-	color: #8c1f1f;
+	color: var(--neg-ink);
 	border-radius: var(--r-ctl);
 }
 p.successMessage {
-	background-color: #e8f5ee;
-	border: 1px solid #9fd2b5;
+	background-color: var(--pos-wash);
+	border: 1px solid var(--pos-line);
 	padding: 8px 12px;
-	color: #0f5a2a;
+	color: var(--pos-ink);
 	border-radius: var(--r-ctl);
 }
 @media (max-width: 480px) {
+	body > main:has(> form.box) {
+		justify-content: flex-start;
+		padding-top: 88px;
+	}
 	.box {
-		margin-top: 96px;
-		padding: 24px 18px 14px 18px;
-		border-left: 0;
-		border-right: 0;
-		border-radius: 0;
-		box-shadow: none;
+		margin-top: 88px;
+		padding: 24px 20px 16px 20px;
+	}
+	img#logo_nsi {
+		left: 20px;
+		top: 20px;
 	}
 }

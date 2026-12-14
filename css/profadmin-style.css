@@ -23,7 +23,7 @@ table.prof-table th.eval {
 }
 
 thead.prof-table {
-	background-color: #dcefe3;
+	background-color: var(--pos-wash);
 }
 
 table.item-text {
@@ -57,10 +57,10 @@ table.item-text td {
 	color: var(--font-color);
 }
 .Sevigne, .Sévigné {
-	color: #1d4f91;
+	color: var(--admin-color);
 }
 .Sainte-Thecle, .Sainte-Thècle {
-	color: #15803d;
+	color: var(--prof-color);
 }
 
 /***********************************************************************/
@@ -425,7 +425,7 @@ table.prof-lock-table td.st_authorization.auth, td.st_authorization.auth0 {
 	color: var(--input-color);
 }
 table.prof-lock-table td.st_authorization.auth1 {
-	background-color: #bcd4ef;	/* opened */
+	background-color: var(--bilan-color);	/* opened */
 }
 table.prof-lock-table td.st_authorization.auth2 {
 	background-color: var(--done-color);		/* closed */
@@ -606,7 +606,7 @@ table.users-table {
 	font-size: 0.85rem;
 }
 	table.users-table thead.users-table {
-		background-color: #dcefe3;
+		background-color: var(--pos-wash);
 	}
 	table.users-table img {
 		height: 50px;
@@ -619,7 +619,7 @@ table.users-table {
 		padding: 2px 5px;
 		margin: 2px 5px;
 		font-size: 0.85rem;
-		color: #fff;
+		color: var(--on-accent);
 		background-color: var(--second-color);
 		border: 1px solid var(--second-color);
 		border-radius: var(--r-ctl);
@@ -668,17 +668,17 @@ table.users-table {
 }
 
 .backup-btn:hover {
-	background: #dde1e8;
+	background: var(--line-strong);
 }
 
 .backup-btn.primary {
 	background: var(--pos);
 	border-color: var(--pos);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 .backup-btn.primary:hover {
-	background: #0f5a2a;
+	background: var(--pos-ink);
 }
 
 /* INPUTS */
@@ -717,7 +717,7 @@ table.users-table {
 .backup-slider {
 	position: absolute;
 	inset: 0;
-	background: #c3cad6;
+	background: var(--switch-off);
 	border-radius: 22px;
 	cursor: pointer;
 	transition: 0.3s;
@@ -753,7 +753,7 @@ table.users-table {
 
 /* MODE ATTENTION */
 .backup-warning .backup-slider {
-	background: #e5b4b4;
+	background: var(--neg-line);
 }
 
 .backup-warning input:checked + .backup-slider {

@@ -25,7 +25,7 @@ pre {
 }
 pre[class*=language-] {
 	border-radius: var(--r-ctl);
-	background: #f8fafc;
+	background: var(--code-bg);
 }
 pre div.code-logo {
 	flex: 0 0 34px;

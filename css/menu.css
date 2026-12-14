@@ -1,112 +1,129 @@
 /*********************************************************************/
 /** MENU GENERAL DE NAVIGATION ***************************************/
+/** Ordinateur : menu à gauche (barre latérale).                     **/
+/** Pages d'activité : menu replié en rail d'icônes + panneau des    **/
+/** étapes numérotées.  Téléphone/tablette : barre en haut + menu    **/
+/** "hamburger" (voir responsive.css).                               **/
 /*********************************************************************/
-/* ============================= */
-/* HEADER NAVIGATION */
-/* ============================= */
 
+/* ============================= */
+/* BARRE DU MENU (base commune)  */
+/* ============================= */
 nav#headernav {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 24px;
+	gap: 16px;
 	height: 64px;
 	padding: 0 24px;
-	background-color: var(--card);
+	background-color: var(--side-bg);
 	border-bottom: 1px solid var(--line);
 	position: relative;
 	z-index: 50;
 }
 nav#headernav > img {
-	height: 36px;
+	height: 34px;
 	width: auto;
 	flex: none;
+	filter: var(--icon-filter);
 }
-
-/* ============================= */
-/* MENU PRINCIPAL */
-/* ============================= */
-
-nav#headernav > ul {
-	display: flex;
-	flex: 1 1 auto;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 4px;
+nav#headernav ul {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
-
-/* éléments du menu */
-nav#headernav > ul > li {
+nav#headernav > ul {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+nav#headernav li {
 	position: relative;
 	margin: 0;
-}
-
-/* élément actif */
-nav#headernav > ul > li.chosen > .menu_general_button {
-	background-color: var(--accent-wash);
-	color: var(--accent-ink);
-	font-weight: 600;
 }
 
 /* ============================= */
 /* BOUTONS DU MENU */
 /* ============================= */
-
 .menu_general_button {
 	display: inline-flex;
 	align-items: center;
+	gap: 12px;
 	background: none;
 	border: none;
 	border-radius: var(--r-ctl);
-	padding: 8px 14px;
+	padding: 8px 12px;
 	margin: 0;
 	color: var(--text-2);
 	font-family: var(--sans);
-	font-size: 0.95rem;
+	font-size: 0.92rem;
 	font-weight: 500;
 	line-height: 1.25;
 	text-decoration: none;
 	text-shadow: none;
+	white-space: nowrap;
 	cursor: pointer;
 	transition: background-color .15s, color .15s;
 }
-
-/* hover */
 .menu_general_button:hover {
-	background-color: var(--bg);
+	background-color: var(--raised);
 	color: var(--text);
 }
+/* élément actif */
+nav li.chosen > .menu_general_button {
+	background-color: var(--accent-wash);
+	color: var(--accent-ink);
+	font-weight: 600;
+}
+
+/* Icônes (dessinées en CSS, d'après la valeur du bouton) */
+.menu_general_button[value^="menu."]::before,
+.nsi-folder-btn::before {
+	content: "";
+	flex: none;
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask: var(--ico) center / contain no-repeat;
+	mask: var(--ico) center / contain no-repeat;
+}
+.menu_general_button[value="menu.home"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.ressources"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.activities:normal"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 13l2 2 4-4'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.activities:python"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.activities:projet"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 8l10 5 10-5z'/%3E%3Cpath d='m2 13 10 5 10-5'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.wall"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+.menu_general_button[value="menu.account"]::before { display: none; }
+.nsi-folder-btn { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
 
 /* ============================= */
-/* SHORT MENU (COMPTE / LOGOUT) */
+/* COMPTE / DECONNEXION */
 /* ============================= */
-
 nav#headernav ul#shortmenu {
 	display: flex;
 	flex-flow: row nowrap;
 	align-items: center;
-	justify-content: flex-end;
 	gap: 4px;
 	flex: 0 0 auto;
 	height: auto;
-	list-style: none;
-	margin: 0;
-	padding: 0;
 }
 nav#headernav ul#shortmenu li {
 	height: auto;
-	margin: 0;
 }
 nav#headernav ul#shortmenu .menu_general_button {
 	padding: 6px 8px;
 }
-nav#headernav ul#shortmenu img {
+nav ul#shortmenu img {
 	height: 20px;
 	display: block;
+}
+nav ul#shortmenu a#deconnexion img {
+	filter: var(--icon-filter);
+	opacity: .85;
+}
+nav ul#shortmenu a#deconnexion:hover {
+	background-color: var(--neg-wash);
+	color: var(--neg);
 }
 	img.avatar {
 		height: 28px;
@@ -119,16 +136,134 @@ nav#headernav ul#shortmenu img {
 		transform-origin: center center;
 	}
 	img.avatar:hover {
-		transform: scale(1.12);
+		transform: scale(1.08);
 	}
-nav#headernav ul#shortmenu a#deconnexion:hover {
-	background-color: #fbeaea;
+
+/* ============================= */
+/* DOSSIER "ACTIVITES" (créé par js/refonte.js) */
+/* ============================= */
+nav li.nsi-folder {
+	margin: 10px 0 2px 0;
+}
+.nsi-folder-btn {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+	padding: 8px 12px;
+	background: none;
+	border: 0;
+	border-radius: var(--r-ctl);
+	color: var(--text);
+	font-family: var(--sans);
+	font-size: 0.92rem;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+.nsi-folder-btn::after {
+	content: "";
+	margin-left: auto;
+	width: 14px;
+	height: 14px;
+	background-color: var(--text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transform: rotate(90deg);
+	transition: transform .2s;
+}
+.nsi-folder-btn:hover {
+	background-color: var(--raised);
+	color: var(--text);
+}
+ul.nsi-closed .nsi-folder-btn::after {
+	transform: rotate(0deg);
+}
+ul.nsi-closed > li.nsi-sub {
+	display: none;
+}
+nav li.nsi-sub {
+	padding-left: 20px;
+}
+nav li.nsi-sub::before {
+	content: "";
+	position: absolute;
+	left: 20px;
+	top: 0;
+	bottom: 0;
+	border-left: 1px solid var(--line-strong);
+}
+nav li.nsi-sub > .menu_general_button {
+	margin-left: 9px;
+	width: calc(100% - 9px);
+}
+/* Le lien "Activités" du dossier devient "Cours NSI" (seulement avec refonte.js) */
+nav li.nsi-sub > .menu_general_button[value="menu.activities:normal"] {
+	font-size: 0;
+}
+nav li.nsi-sub > .menu_general_button[value="menu.activities:normal"]::after {
+	content: "Cours NSI";
+	font-size: 0.92rem;
+}
+nav li.nsi-folder + li.nsi-sub ~ li:not(.nsi-sub) {
+	margin-top: 10px;
 }
 
 /* ============================= */
-/* DROPDOWN MENU */
+/* BOUTON THEME CLAIR / SOMBRE (créé par js/refonte.js) */
 /* ============================= */
+button.nsi-theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 10px;
+	background: none;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	color: var(--text-2);
+	font-size: 0.85rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+button.nsi-theme-toggle:hover {
+	background: var(--raised);
+	border-color: var(--line-strong);
+	color: var(--text);
+}
+button.nsi-theme-toggle::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	flex: none;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-theme="dark"] button.nsi-theme-toggle::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) button.nsi-theme-toggle::before {
+		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+	}
+}
+/* Sur la page de connexion : en haut à droite */
+body > button.nsi-theme-toggle {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	z-index: 60;
+	background: var(--card);
+}
 
+/* ============================= */
+/* DROPDOWN MENU (menus prof/admin) */
+/* ============================= */
 nav#headernav li.dropdown ul.dropdown_menu {
 	display: none;
 	position: absolute;
@@ -138,13 +273,12 @@ nav#headernav li.dropdown ul.dropdown_menu {
 	background: var(--card);
 	border: 1px solid var(--line-strong);
 	border-radius: var(--r-ctl);
-	box-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+	box-shadow: var(--shadow);
 	list-style: none;
 	padding: 6px;
 	margin-top: 0;
 	z-index: 1000;
 }
-
 nav#headernav li.dropdown::after {
 	content: "";
 	position: absolute;
@@ -153,12 +287,9 @@ nav#headernav li.dropdown::after {
 	top: 100%;
 	height: 10px;
 }
-
 nav#headernav li.dropdown > button {
 	cursor: context-menu;
 }
-
-/* reset complet des boutons */
 nav#headernav li.dropdown ul.dropdown_menu button {
 	all: unset;
 	display: block;
@@ -171,30 +302,21 @@ nav#headernav li.dropdown ul.dropdown_menu button {
 	cursor: pointer;
 	box-sizing: border-box;
 }
-
 nav#headernav li.dropdown ul.dropdown_menu button:hover {
-	background-color: var(--bg);
+	background-color: var(--raised);
 	color: var(--text);
 }
-
-nav#headernav li.dropdown ul.dropdown_menu li {
-	margin: 0;
-}
-
-/* apparition */
-nav#headernav li.dropdown:hover ul.dropdown_menu {
+nav#headernav li.dropdown:hover ul.dropdown_menu,
+nav#headernav li.dropdown:focus-within ul.dropdown_menu {
 	display: block;
 }
-
 nav#headernav li.dropdown ul.dropdown_menu {
 	animation: dropdownFade 0.15s ease-out;
 }
-
 @keyframes dropdownFade {
 	from { opacity: 0; transform: translateY(-4px); }
 	to   { opacity: 1; transform: translateY(0); }
 }
-
 nav#headernav li.dropdown > button::after {
 	content: " ▾";
 	font-size: 0.8em;
@@ -202,9 +324,8 @@ nav#headernav li.dropdown > button::after {
 }
 
 /*********************************************************************/
-/** MENU LATERAL "HAMBURGER" DE NAVIGATION ***************************/
+/** MENU "HAMBURGER" (téléphone) *************************************/
 /*********************************************************************/
-
 section#hamburger {
 	position: fixed;
 	top: 0;
@@ -212,11 +333,6 @@ section#hamburger {
 	height: 0;
 	z-index: 55;
 }
-
-/* ============================= */
-/* SIDENAV */
-/* ============================= */
-
 nav#sidenav {
 	position: fixed;
 	top: 0;
@@ -232,82 +348,41 @@ nav#sidenav {
 	transition: right 0.3s ease, visibility 0s linear 0.3s;
 	z-index: 60;
 }
-
-/* ouverture */
 nav#sidenav.active {
 	right: 0;
 	visibility: visible;
 	transition: right 0.3s ease, visibility 0s;
-	box-shadow: -12px 0 32px rgba(17, 24, 39, 0.12), 0 0 0 100vmax rgba(17, 24, 39, 0.4);
+	box-shadow: 0 0 0 100vmax var(--scrim);
 }
-
-/* ============================= */
-/* LISTES */
-/* ============================= */
-
 nav#sidenav ul {
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	padding: 0;
+	padding: 0 12px;
 	margin: 0;
+	position: relative;
 }
-
 nav#sidenav li {
 	width: 100%;
-	margin: 0;
+	margin: 0 0 2px 0;
+	position: relative;
 }
-
-/* ============================= */
-/* BOUTONS */
-/* ============================= */
-
 nav#sidenav button.menu_general_button {
-	background: none;
-	border: none;
-	outline: none;
-	box-shadow: none;
-	border-radius: 0;
-	font-family: var(--sans);
 	width: 100%;
-	display: block;
+	display: flex;
 	text-align: left;
-	cursor: pointer;
-}
-
-nav#sidenav .menu_general_button {
-	padding: 13px 24px;
+	padding: 11px 12px;
 	font-size: 1rem;
-	color: var(--text-2);
-	transition: background-color 0.15s;
-}
-
-nav#sidenav .menu_general_button:hover {
-	background-color: var(--bg);
-	color: var(--text);
 }
 nav#sidenav button.menu_general_button:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: -2px;
 }
-
-nav#sidenav li.chosen > .menu_general_button {
-	background-color: var(--accent-wash);
-	color: var(--accent-ink);
-	font-weight: 600;
-}
-
-/* ============================= */
-/* DROPDOWN (version verticale) */
-/* ============================= */
-
 nav#sidenav li.dropdown > button::after {
 	content: " ▾";
 	font-size: 0.8em;
-	float: right;
+	margin-left: auto;
 }
-
-/* sous menu */
 nav#sidenav li.dropdown ul.dropdown_menu {
 	position: static;
 	display: block;
@@ -316,7 +391,6 @@ nav#sidenav li.dropdown ul.dropdown_menu {
 	border: none;
 	box-shadow: none;
 }
-
 nav#sidenav li.dropdown ul.dropdown_menu button {
 	background: none;
 	border: none;
@@ -324,22 +398,10 @@ nav#sidenav li.dropdown ul.dropdown_menu button {
 	padding: 8px 24px 8px 40px;
 	font-size: 0.95rem;
 }
-
-nav#sidenav li.dropdown ul.dropdown_menu button::before {
-	content: "– ";
-	color: var(--text-3);
-}
-
 nav#sidenav li.dropdown ul.dropdown_menu button:hover {
 	background: var(--raised);
 }
-
-/* ============================= */
-/* SHORTMENU */
-/* ============================= */
-
 nav#sidenav ul#shortmenu {
-	display: flex;
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: center;
@@ -354,20 +416,14 @@ nav#sidenav ul#shortmenu li {
 nav#sidenav ul#shortmenu .menu_general_button {
 	width: auto;
 	padding: 8px 10px;
-	border-radius: var(--r-ctl);
-}
-nav#sidenav ul#shortmenu img {
-	height: 22px;
-	display: block;
 }
 nav#sidenav ul#shortmenu img.avatar {
 	height: 30px;
+	width: 30px;
 }
-
-/* ============================= */
-/* BOUTON FERMETURE */
-/* ============================= */
-
+nav#sidenav .nsi-theme-toggle {
+	margin: 4px 24px 24px;
+}
 a#closeBtn {
 	position: absolute;
 	top: 10px;
@@ -384,14 +440,9 @@ a#closeBtn {
 	color: var(--text-2);
 }
 a#closeBtn:hover {
-	background: var(--bg);
+	background: var(--raised);
 	color: var(--text);
 }
-
-/* ============================= */
-/* BOUTON OUVERTURE (visible seulement sur petit écran) */
-/* ============================= */
-
 a#openBtn {
 	display: none;
 	position: fixed;
@@ -411,10 +462,8 @@ a#openBtn {
 	z-index: 55;
 }
 a#openBtn:hover {
-	background: var(--bg);
+	background: var(--raised);
 }
-
-/* icône burger */
 a#openBtn span#burger-icon {
 	display: block;
 	width: 18px;
@@ -451,10 +500,10 @@ section.menu {
 	/* BARRES DE MENU PROF ET ADMIN */
 	section.menu.prof, section.menu.admin {
 		padding: 6px 16px;
-		background-color: #eef4ea;
+		background-color: var(--prof-wash);
 	}
 	section.menu.admin {
-		background-color: #e9eef6;
+		background-color: var(--admin-wash);
 	}
 
 	/* Barres de sous-menu (prof et admin) */
@@ -520,14 +569,14 @@ section.menu {
 		/************************ Bouton prof et admin sélectionné */
 		section.menu.prof button.chosen {
 			border-color: var(--prof-color);
-			background-color: #e3f1e7;
-			color: #0f5a2a;
+			background-color: var(--pos-wash);
+			color: var(--pos-ink);
 			font-weight: 600;
 		}
 		section.menu.admin button.chosen {
 			border-color: var(--admin-color);
-			background-color: #dde6f3;
-			color: #2a4468;
+			background-color: var(--admin-wash);
+			color: var(--admin-ink);
 			font-weight: 600;
 		}
 
@@ -585,7 +634,7 @@ section.menu {
 					width: 26px;
 					height: 12px;
 					padding: 0;
-					background-color: #c3cad6;
+					background-color: var(--switch-off);
 					border: 0;
 					border-radius: 7px;
 					cursor: pointer;
@@ -600,7 +649,7 @@ section.menu {
 						left: 2px;
 						top: 2px;
 						border-radius: 50%;
-						background-color: #fff;
+						background-color: var(--on-accent);
 						transition: transform 0.2s;
 					}
 
@@ -626,7 +675,7 @@ section#menu_prof button.prof.js, section#menu_prof_activites button.prof.js {
 /* BOUTON DE SAUVEGARDE */
 section.menu button#save_button {
 	background-color: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	padding: 3px 12px;
 	border: 1px solid var(--accent);
 	font-size: 0.78rem;
@@ -647,7 +696,7 @@ section.menu button#save_button {
 #IA_batch {
 	background-color: var(--ai-color);
 	border-color: var(--ai-color);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 
@@ -711,12 +760,12 @@ section.menu button#save_button {
 	#menu_progression button.progress.tp {
 		background-color: var(--tp-color);
 		border-color: var(--tp-color);
-		color: #fff;
+		color: var(--on-accent);
 	}
 	/* Bilans */
 	#menu_progression button.progress.bilan {
 		background-color: var(--bilan-color);
-		border-color: #aebfd6;
+		border-color: var(--line-strong);
 		color: var(--text);
 	}
 	/* Parcouru */
@@ -745,7 +794,7 @@ section.menu button#save_button {
 	#menu_progression button.progress.done.chosen {
 		background-color: var(--accent);
 		border-color: var(--accent-ink);
-		color: #fff;
+		color: var(--on-accent);
 	}
 	#menu_progression button.progress.allegement {
 		background-color: var(--allegement-color);
@@ -764,3 +813,418 @@ section.menu button#save_button {
 		border-color: var(--line);
 		color: var(--text-3);
 	}
+
+
+/*********************************************************************/
+/** ORDINATEUR : MENU A GAUCHE ***************************************/
+/*********************************************************************/
+@media (min-width: 861px) and (min-aspect-ratio: 1001/1000) {
+	nav#headernav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: var(--side);
+		height: auto;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 0;
+		padding: 20px 12px 16px;
+		border-bottom: 0;
+		border-right: 1px solid var(--line);
+		overflow-x: hidden;
+		overflow-y: auto;
+		transition: width .2s ease, box-shadow .2s ease;
+	}
+	nav#headernav > img {
+		align-self: flex-start;
+		height: 30px;
+		margin: 0 10px 24px;
+	}
+	nav#headernav > ul:not(#shortmenu) {
+		flex-direction: column;
+		align-items: stretch;
+		flex: 0 0 auto;
+	}
+	nav#headernav > ul:not(#shortmenu)::before {
+		content: "Espace élève";
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--text-3);
+		padding: 0 12px 6px;
+		white-space: nowrap;
+	}
+	nav#headernav > ul:not(#shortmenu) > li > .menu_general_button {
+		display: flex;
+		width: 100%;
+		height: 38px;
+		padding: 0 12px;
+	}
+	nav#headernav li.dropdown ul.dropdown_menu {
+		left: 100%;
+		top: 0;
+	}
+
+	/* Compte, déconnexion, thème : en bas */
+	nav#headernav ul#shortmenu {
+		margin-top: auto;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2px;
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
+	}
+	nav#headernav ul#shortmenu .menu_general_button {
+		display: flex;
+		width: 100%;
+		height: 40px;
+		padding: 0 10px;
+	}
+	nav#headernav ul#shortmenu .menu_general_button[value="menu.account"]::after {
+		content: "Mon compte";
+	}
+	nav#headernav ul#shortmenu a#deconnexion::after {
+		content: "Déconnexion";
+	}
+	nav#headernav ul#shortmenu a#deconnexion img {
+		height: 18px;
+		width: 28px;
+		object-fit: contain;
+	}
+	nav#headernav > .nsi-theme-toggle {
+		margin: 8px 0 0 0;
+		justify-content: flex-start;
+		border-color: transparent;
+		padding: 0 10px;
+		height: 40px;
+		white-space: nowrap;
+	}
+	nav#headernav > .nsi-theme-toggle::before {
+		margin: 0 6px;
+	}
+
+	/* Le contenu se décale à droite du menu */
+	div#layout,
+	body footer,
+	section.menu:not(#menu_progression) {
+		margin-left: calc(var(--admin-offset) + var(--side));
+	}
+	#admin-bar {
+		left: var(--side);
+	}
+
+	/* ===== Pages d'activité : menu replié en rail d'icônes ===== */
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav {
+		width: var(--rail);
+		padding: 16px 10px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > img {
+		width: 44px;
+		height: auto;
+		margin: 0 0 20px 0;
+		align-self: center;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > ul:not(#shortmenu)::before {
+		font-size: 0;
+		padding: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav .menu_general_button,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav .nsi-folder-btn,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > .nsi-theme-toggle {
+		font-size: 0;
+		gap: 0;
+		justify-content: center;
+		padding: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > .nsi-theme-toggle::before {
+		margin: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-folder,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-sub::before,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav .nsi-folder-btn::after {
+		display: none;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav ul.nsi-closed > li.nsi-sub {
+		display: list-item;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-sub {
+		padding-left: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-sub > .menu_general_button {
+		margin-left: 0;
+		width: 100%;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-sub > .menu_general_button[value="menu.activities:normal"]::after,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav ul#shortmenu .menu_general_button::after,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav ul#shortmenu a#deconnexion::after {
+		content: none;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav li.nsi-folder + li.nsi-sub ~ li:not(.nsi-sub) {
+		margin-top: 0;
+	}
+	/* Survol du rail : il se déplie par-dessus le contenu */
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within {
+		width: var(--side);
+		padding: 16px 12px;
+		box-shadow: var(--shadow);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover > img,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within > img {
+		align-self: flex-start;
+		margin: 0 10px 20px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover .menu_general_button,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within .menu_general_button,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover > .nsi-theme-toggle,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within > .nsi-theme-toggle {
+		font-size: 0.92rem;
+		gap: 12px;
+		justify-content: flex-start;
+		padding: 0 12px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover ul#shortmenu .menu_general_button[value="menu.account"]::after,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within ul#shortmenu .menu_general_button[value="menu.account"]::after {
+		content: "Mon compte";
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover ul#shortmenu a#deconnexion::after,
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within ul#shortmenu a#deconnexion::after {
+		content: "Déconnexion";
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover li.nsi-sub > .menu_general_button[value="menu.activities:normal"],
+	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within li.nsi-sub > .menu_general_button[value="menu.activities:normal"] {
+		font-size: 0.92rem;
+	}
+
+	/* ===== Panneau des étapes numérotées (barre de progression) ===== */
+	:is(body.nsi-activite, body:has(#menu_progression)) section#menu_progression {
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		left: var(--rail);
+		width: var(--steps);
+		margin: 0;
+		padding: 20px 12px 24px;
+		display: flex;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 2px;
+		background: var(--card);
+		border-bottom: 0;
+		border-right: 1px solid var(--line);
+		overflow-y: auto;
+		z-index: 40;
+		counter-reset: nsi-step;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#menu_progression::before {
+		content: "Étapes";
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--text-3);
+		padding: 0 8px 8px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#menu_progression.nsi-has-head::before {
+		content: none;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression div.part {
+		display: contents;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.chosen,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.start,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.end,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.pyLesson,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression div.part button.progress.start {
+		counter-increment: nsi-step;
+		display: flex;
+		align-items: center;
+		gap: 0;
+		width: 100%;
+		min-height: 36px;
+		margin: 0;
+		padding: 4px 8px;
+		border: 0;
+		border-radius: var(--r-ctl);
+		background: transparent;
+		color: var(--text-2);
+		font-size: 0.88rem;
+		font-weight: 500;
+		text-align: left;
+		line-height: 1.25;
+		white-space: normal;
+	}
+	/* Petit espace entre deux groupes (cours, exercices, problèmes...) */
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.start {
+		margin-top: 8px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression > button.progress:first-of-type,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression > div.part:first-of-type > button.progress.start {
+		margin-top: 0;
+	}
+	/* Pastille numérotée 1, 2, 3... */
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress::before {
+		content: counter(nsi-step);
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 7px;
+		background: var(--raised);
+		color: var(--text-2);
+		font: 500 0.78rem/1 var(--mono);
+		margin-right: 10px;
+	}
+	/* Libellé plus clair posé par refonte.js (data-label) */
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress[data-label],
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression div.part button.progress.start[data-label] {
+		font-size: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress[data-label]::after {
+		content: attr(data-label);
+		font-size: 0.88rem;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress:hover {
+		background: var(--raised);
+		color: var(--text);
+		border: 0;
+	}
+	/* États */
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done {
+		background: transparent;
+		color: var(--text);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done::before {
+		background: var(--accent-wash);
+		color: var(--accent-ink);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done.eval::before,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done.eval_ai::before {
+		background: linear-gradient(to top, var(--done-color) 0 calc(var(--note) * 20%), var(--raised) calc(var(--note) * 20%) 100%);
+		color: var(--text);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done.eval,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done.eval_ai {
+		background: transparent;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.bilan::before {
+		background: var(--bilan-color);
+		color: var(--text);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.tp::before {
+		background: var(--tp-color);
+		color: var(--on-accent);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.bilan,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.tp {
+		background: transparent;
+		color: var(--text-2);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.chosen,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.done.chosen {
+		background: var(--accent-wash);
+		color: var(--accent-ink);
+		font-weight: 600;
+		box-shadow: inset 3px 0 0 var(--accent);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.chosen::before {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.off,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress:disabled {
+		background: transparent;
+		color: var(--text-3);
+		opacity: .7;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress.off::before,
+	:is(body.nsi-activite, body:has(#menu_progression)) #menu_progression button.progress:disabled::before {
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		color: var(--text-3);
+	}
+
+	/* En-tête du panneau (créé par refonte.js) */
+	.nsi-steps-head {
+		padding: 0 8px 14px;
+		margin-bottom: 8px;
+		border-bottom: 1px solid var(--line);
+	}
+	.nsi-steps-head small {
+		display: block;
+		font-size: 0.75rem;
+		color: var(--text-3);
+		font-weight: 500;
+	}
+	.nsi-steps-head b {
+		display: block;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--text);
+		line-height: 1.3;
+		margin: 2px 0 10px;
+	}
+	.nsi-steps-head .nsi-bar {
+		margin-top: 4px;
+	}
+	.nsi-steps-head span.nsi-count {
+		display: block;
+		font-size: 0.78rem;
+		color: var(--text-2);
+		margin-top: 6px;
+	}
+
+	/* Le contenu se place à droite du rail + panneau */
+	:is(body.nsi-activite, body:has(#menu_progression)) div#layout,
+	:is(body.nsi-activite, body:has(#menu_progression)) footer {
+		margin-left: calc(var(--admin-offset) + var(--rail) + var(--steps));
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) #admin-bar {
+		left: calc(var(--rail) + var(--steps));
+	}
+	/* Console (titre, sauvegarde, commentaires) : bandeau compact au-dessus du contenu */
+	:is(body.nsi-activite, body:has(#menu_progression)) section#corps {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#corps > section#console {
+		position: static;
+		align-self: stretch;
+		flex: none;
+		width: auto;
+		max-width: 1120px;
+		margin: 24px 32px 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 4px 16px;
+		padding: 12px 16px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#console div#console_title {
+		margin: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#console div#console_remark {
+		grid-column: 1 / -1;
+		margin: 6px 0 0 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#console div#console_remark textarea {
+		height: 44px;
+		transition: height .2s;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#console div#console_remark textarea:focus {
+		height: 160px;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#console #save_button {
+		margin: 0;
+	}
+	:is(body.nsi-activite, body:has(#menu_progression)) section#corps > main {
+		width: 100%;
+		max-width: calc(1120px + 64px);
+		margin: 0;
+	}
+}

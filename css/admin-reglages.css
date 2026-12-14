@@ -63,7 +63,7 @@ div.param-control .slider {
 	right: 0;
 	bottom: 0;
 	border-radius: 26px;
-	background-color: #c3cad6;
+	background-color: var(--switch-off);
 	transition: .25s;
 }
 div.param-control .slider:before {

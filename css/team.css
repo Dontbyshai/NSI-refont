@@ -20,7 +20,7 @@ div#file_console_team div.fileinput button.delete {
 	grid-column: 3;
 }
 div#file_console_team div.fileinput button.delete:hover {
-	background: #fbeaea;
+	background: var(--neg-wash);
 }
 	div#file_console_team div.fileinput button.delete img {
 		height: 20px;

@@ -169,7 +169,7 @@ fieldset div {
 					border-color: var(--line-strong);
 				}
 				fieldset div.file_console div.piecesjointes div.piecejointe button.filedelete:hover {
-					background-color: #fbeaea;
+					background-color: var(--neg-wash);
 					border-color: var(--neg);
 				}
 		fieldset div.file_console button.filecancel {
@@ -192,7 +192,7 @@ fieldset div.correction {
 	border-radius: 10px;
 	border: solid 1px;
 	border-color: var(--pos);
-	background-color: #eef7f1;
+	background-color: var(--pos-wash);
 	color: var(--text);
 	padding: 10px 12px;
 	width: 100%;
@@ -202,14 +202,14 @@ fieldset div.correction {
 button.correction {
 	font-size: 0.8rem;
 	padding: 3px 10px;
-	background-color: #e3f1e7;
+	background-color: var(--pos-wash);
 	border-color: var(--pos);
-	color: #0f5a2a;
+	color: var(--pos-ink);
 }
 button.correction:hover {
 	background-color: var(--pos);
 	border-color: var(--pos);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 fieldset div.correction_ai {
@@ -217,7 +217,7 @@ fieldset div.correction_ai {
 	border-radius: 10px;
 	border: solid 1px;
 	border-color: var(--ai-color);
-	background-color: #fbf3e6;
+	background-color: var(--ai-wash);
 	color: var(--text);
 	padding: 8px 10px;
 	width: 100%;
@@ -239,7 +239,7 @@ button.correction_ai {
 	padding: 3px 10px;
 	background-color: var(--ai-color);
 	border-color: var(--ai-color);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 
@@ -291,7 +291,7 @@ div.code-editor pre {
 	width: 100%;
 	margin: 0;
 	pointer-events: none;
-	background-color: #f8fafc;
+	background-color: var(--code-bg);
 	border: 1px solid var(--line-strong);
 	border-radius: var(--r-ctl);
 	display: block;

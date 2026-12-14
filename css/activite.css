@@ -45,13 +45,13 @@ div.Act:hover {
 	}
 		/* Utilisé lors des allègement de programme du bac */
 		div.Act button.activite.allegement {
-			background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,.65) 4px, rgba(255,255,255,.65) 8px);
+			background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, color-mix(in srgb, var(--card) 65%, transparent) 4px, color-mix(in srgb, var(--card) 65%, transparent) 8px);
 		}
 		div.Act > button.activite.Prem {
-			border-left-color: #0f766e;
+			border-left-color: var(--accent);
 		}
 		div.Act > button.activite.Term {
-			border-left-color: #3b5b8a;
+			border-left-color: var(--admin-color);
 		}
 		div.Act > button.activite.opened {
 			background-color: var(--bilan-color);
@@ -61,7 +61,7 @@ div.Act:hover {
 		div.Act > button.activite:disabled {
 			background-color: var(--raised);
 			border-color: var(--line);
-			border-left-color: #9aa3b2;
+			border-left-color: var(--text-3);
 			color: var(--text-2);
 			font-weight: 500;
 			cursor: not-allowed;
@@ -71,7 +71,7 @@ div.Act:hover {
 			box-shadow: none;
 			background-color: var(--raised);
 			border-color: var(--line);
-			border-left-color: #9aa3b2;
+			border-left-color: var(--text-3);
 		}
 	div.Act p.description {
 		margin: 0;

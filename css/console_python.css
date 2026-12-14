@@ -101,9 +101,9 @@ fieldset.pyFieldset > div.middle {
 			padding: 14px 12px;
 			flex: 10 0 auto;
 			white-space: pre-wrap;
-			background-color: #111827;
-			border-color: #111827;
-			color: #e5e7eb;
+			background-color: var(--term-bg);
+			border-color: var(--term-bg);
+			color: var(--term-text);
 			margin: 0;
 			font-size: 0.85rem;
 		}
