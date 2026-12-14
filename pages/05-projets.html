@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <title>NSI avec Al Khwarizmi</title>
+
+	<!-- CSS tiers -->
+    <link rel="stylesheet" href="../css/prism/prism.css">
+
+    <!-- CSS du site -->
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/console_python.css">
+    <link rel="stylesheet" href="../css/profadmin-style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/code.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/fieldset.css">
+    <link rel="stylesheet" href="../css/activite.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/compte.css">
+    <link rel="stylesheet" href="../css/projet.css">
+    <link rel="stylesheet" href="../css/admin-reglages.css">
+    <link rel="stylesheet" href="../css/copy-button.css">
+	<link rel="stylesheet" href="../css/debug.css">
+	<link rel="stylesheet" href="../css/team.css">
+	
+	<!-- Icone de la barre du navigateur -->
+	<link rel="icon" href="../img/logo_icon.svg">
+	
+	<!-- Desindexation du site par des robots: utile? -->
+	<meta name="robots" content="noindex, nofollow">
+	
+	<!-- Initialisation des variables globales -->
+		
+	<script>
+		window.APP_CONFIG = {
+			maxFileSize: 65536,
+			maxFilePj: 5,
+			scrollPOST: null		};
+		// Déclarations générales pour les tâches des zones Python
+		let taskCheck = false;
+		let taskText = null;
+		let	taskResult = null;
+		let nTask = 0;
+		let currentTask = 0;
+	</script>
+
+	<!-- Scripts tiers -->
+	<script src="../js/jquery.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt-stdlib.js" type="text/javascript"></script> 
+	<script src="../js/prism/prism.js" type="text/javascript"></script> 
+	
+	<!-- Scripts du site -->
+	<script src="../js/personnal.js" type="text/javascript"></script> 
+	<script src="../js/run_sk_python.js" type="text/javascript"></script> 
+	<script src="../js/admin.js" type="text/javascript"></script> 
+    <!-- <script src="../js/debug.js" type="text/javascript" defer></script>-->
+    <script src="../js/app-events.js" type="text/javascript" defer=""></script>
+	
+</head>
+
+<body style="zoom: 1;">
+
+<header>
+	<!--  Formulaire de navigation -->
+	<form id="nav_form" method="post">
+		<input type="hidden" name="nav[action]" id="nav_action">
+	</form>	
+</header>
+
+
+
+	
+
+	<nav id="headernav">
+		<img src="../img/logo.svg" alt="Logo NSI" width="70px">
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class="chosen"><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+<section id="hamburger">
+	<nav id="sidenav">
+		<a id="closeBtn" href="#closeBtn" class="close">×</a>
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class="chosen"><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+	<a href="#openBtn" id="openBtn">
+		<span id="burger-icon">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</a>
+	<script>
+		var sidenav = document.getElementById("sidenav");
+		var openBtn = document.getElementById("openBtn");
+		var closeBtn = document.getElementById("closeBtn");
+		openBtn.onclick = openNav;
+		closeBtn.onclick = closeNav;
+		function openNav() {
+	  		sidenav.classList.add("active");
+		}
+		function closeNav() {
+	  		sidenav.classList.remove("active");
+		}
+	</script>
+</section> <!-- Fin hamburger -->
+
+<form id="mainform" enctype="multipart/form-data" method="post"></form>
+
+<div id="layout"><section id="corps">
+<main>
+	<h2>Projets en sciences informatiques</h2>
+	<h3>Thème: Langages et programmation</h3>
+	<div class="Act">
+		<button id="image" class="activite locked Prem" disabled="" name="nav" value="activity.open:48" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Manipulation d'image </button>
+		<p class="description">Projet de manipulation d'image numérique avec le langage Python. Les images sont codées sous forme de tableaux à 2 dimensions (matrices); les modules <code>PIL</code> et <code>tkinter</code> sont utilisés.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="escape" class="activite opened Prem" name="nav" value="activity.open:51" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Jeu d'énigmes / Escape game </button>
+		<p class="description">Dans ce projet vous réaliserez un mini jeu d'énigmes à la manière d'un escape game, comportant une interface graphique et un canevas, le tout programmé en langage Python.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="ecosys" class="activite locked Prem" disabled="" name="nav" value="activity.open:52" style="background-image: linear-gradient(to right, var(--done-color) %, var(--bilan-color) %);" form="nav_form" percent=""> Simulation d'écosystème </button>
+		<p class="description">L'objectif de ce projet est de simuler le fonctionnement d'un écosystème à l'aide d'une grille sur laquelle vont se positionner différents éléments: végétaux, animaux, etc. Programmtion en langage python, interface TKinter.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="pygame" class="activite locked Term" disabled="" name="nav" value="activity.open:47" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Jeu en Python </button>
+		<p class="description">Programmation d'un jeu en python à l'aide du module <code>pygame</code>.
+		</p>
+	</div>
+	<h3>Thème: Algorithmique</h3>
+	<div class="Act">
+		<button id="robot" class="activite opened Prem" name="nav" value="activity.open:49" style="background-image: linear-gradient(to right, var(--done-color) 80%, var(--bilan-color) 80%);" form="nav_form" percent="80"> Robot Lego </button>
+		<p class="description">Programmation d'un robot fabriqué en Lego, à l'aide du langage natif Lego ou de Python, en vue d'un concours entre différentes équipes dont le but est la réalisation d'un certain nombre de tâches effectuées sur un tapis imprimé.
+		</p>
+	</div>
+	<h3>Thème: Interactions entre l'homme et la machine sur le Web</h3>
+	<div class="Act">
+		<button id="pageweb" class="activite opened Prem" name="nav" value="activity.open:46" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Site web interactif </button>
+		<p class="description">Projet de création de site web interactif, à base de formulaires et d'un serveur Python utilisant le module <code>flask</code>. Langages utilisés: <code>HTML</code>, <code>CSS</code>, <code>JavaScript</code> et <code>Python</code>. Pas d'utilisation de base de données.
+		</p>
+	</div>
+	<h3>Thème: Bases de données</h3>
+	<div class="Act">
+		<button id="siteweb" class="activite opened Term" name="nav" value="activity.open:45" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Site web dynamique </button>
+		<p class="description">Création d'un <a href="data/projet_site_dynamique.pdf" target="_blank">site dynamique</a> avec formulaires de soumission de données et base de données. On utilisera les langages <code>HTML</code>, <code>CSS</code>, <code>JavaScript</code>, et <code>SQL</code> pour ce projet.
+		</p>
+	</div>
+</main>
+</section></div>
+
+	<div id="at_big">
+		<img src="" id="grandeImage" onclick="mouseOutImg();">
+	</div>
+
+	<footer>
+
+		<div id="footer-left">
+			<a href="https://saint-alyre.net/"><img src="../img/Logo_Saint-Alyre_2025.png" alt="Saint-Alyre"></a>
+		</div>
+		
+		<div id="footer-center">
+			<p>Ce site a été conçu à partir des ressources publiées sur <a href="https://pixees.fr/informatiquelycee/">Pixees</a>
+			   par David ROCHE, et modifié par Géraud LAVEISSIERE (glaveissiere@ac-clermont.fr).</p>
+			<p>Le contenu de ce site est sous licence CC BY SA (sauf mention contraire)</p>
+			<p>Remerciements aux élèves suivants pour leur implication dans le contenu et la conception du site: Baptiste Champion (feuilles de style), Nicholas Saintvil (traductions), Louis Colbert (programmes).</p>
+		</div>
+		
+		<div id="footer-right">
+			<a href="https://creativecommons.fr/"><img src="../img/cc.png" alt="Creative Commons"></a>
+		</div>
+		
+	</footer>
+		
+<div id="unsavedModal">
+    <div class="modal-box">
+        <p>Des modifications non enregistrées ont été détectées.</p>
+
+        <div class="modal-actions">
+            <button id="saveAndLeave">Enregistrer et quitter</button>
+            <button id="leaveWithoutSave">Quitter sans enregistrer</button>
+            <button id="cancelLeave">Annuler</button>
+        </div>
+    </div>
+</div>
+
+
+	
+
+
+ 
+
+</body></html>

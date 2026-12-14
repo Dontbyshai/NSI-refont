@@ -1,0 +1,117 @@
+﻿
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NSI avec Al Khwarizmi</title>
+
+	<!-- CSS tiers -->
+    <link rel="stylesheet" href="../css/prism/prism.css">
+
+    <!-- CSS du site -->
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/console_python.css">
+    <link rel="stylesheet" href="../css/profadmin-style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/code.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/fieldset.css">
+    <link rel="stylesheet" href="../css/activite.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/compte.css">
+    <link rel="stylesheet" href="../css/projet.css">
+    <link rel="stylesheet" href="../css/admin-reglages.css">
+    <link rel="stylesheet" href="../css/copy-button.css">
+	<link rel="stylesheet" href="../css/debug.css">
+	<link rel="stylesheet" href="../css/team.css">
+	
+	<!-- Icone de la barre du navigateur -->
+	<link rel="icon" href="../img/logo_icon.svg">
+	
+	<!-- Desindexation du site par des robots: utile? -->
+	<meta name="robots" content="noindex, nofollow">
+	
+	<!-- Initialisation des variables globales -->
+		
+	<script>
+		window.APP_CONFIG = {
+			maxFileSize: 65536,
+			maxFilePj: 5,
+			scrollPOST: null		};
+		// Déclarations générales pour les tâches des zones Python
+		let taskCheck = false;
+		let taskText = null;
+		let	taskResult = null;
+		let nTask = 0;
+		let currentTask = 0;
+	</script>
+
+	<!-- Scripts tiers -->
+	<script src="../js/jquery.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt-stdlib.js" type="text/javascript"></script> 
+	<script src="../js/prism/prism.js" type="text/javascript"></script> 
+	
+	<!-- Scripts du site -->
+	<script src="../js/personnal.js" type="text/javascript"></script> 
+	<script src="../js/run_sk_python.js" type="text/javascript"></script> 
+	<script src="../js/admin.js" type="text/javascript"></script> 
+    <!-- <script src="../js/debug.js" type="text/javascript" defer></script>-->
+    <script src="../js/app-events.js" type="text/javascript" defer></script>
+	
+</head>
+
+<body>
+
+<header>
+	<!--  Formulaire de navigation -->
+	<form id="nav_form" method="post">
+		<input type="hidden" name="nav[action]" id="nav_action">
+	</form>	
+</header>
+
+
+
+	
+
+
+	<main>
+		<img id="logo_nsi" src="../img/logo.svg" alt="Logo NSI" width="70px">
+		<h2 class="login">Formulaire d'enregistrement</h2>
+		<p class="register">Afin de vous enregistrer, veuillez renseigner les informations suivantes. Si vous ignorez votre code de connexion, veuillez contacter votre enseignant.</p>
+		<form id="registerform" class="box" action="" method="post">
+		
+			<input type="text" class="box-input" name="us_lastname" placeholder="Nom" autofocus required pattern="^[A-Za-zàéèêëï \'-]+$" maxlength="30">
+			
+			<input type="text" class="box-input" name="us_firstname" placeholder="Prénom" required pattern="^[A-Za-zàéèêëï \'-]+$" maxlength="20">
+			
+			<select class="box-choice" name="le_name" required>
+				<option class="optdefault" value="">-- Indiquez votre niveau de classe --</option>
+				<option value="Première">Première</option>
+				<option value="Terminale">Terminale</option>
+				<option value="Enseignant">Enseignant</option>
+				<option value="Invité">Invité</option>
+			</select>
+			
+			<select class="box-choice" name="ly_name" required >
+				<option class="optdefault" value="">-- Indiquez votre lycee --</option>
+				<option value="Emile Duclaux">Emile Duclaux</option>
+				<option value="Fénelon">Fénelon</option>
+				<option value="Godefroy de Bouillon">Godefroy de Bouillon</option>
+				<option value="Saint-Alyre">Saint-Alyre</option>
+				<option value="Sainte-Thècle">Sainte-Thècle</option>
+				<option value="Sévigné Saint-Louis">Sévigné Saint-Louis</option>
+			</select>
+			
+			<input type="text" class="box-input" name="us_tmpcode" placeholder="Votre code" required pattern="^[0-9]+$" minlength="6" maxlength="6">
+			
+			<input type="submit" class="box-button" name="submit" value="S'inscrire">
+			
+			<p class="box-register">Déjà inscrit? <a href="/login.php">Connectez-vous ici</a></p>
+		</form>
+	</main>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <title>NSI avec Al Khwarizmi</title>
+
+	<!-- CSS tiers -->
+    <link rel="stylesheet" href="../css/prism/prism.css">
+
+    <!-- CSS du site -->
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/console_python.css">
+    <link rel="stylesheet" href="../css/profadmin-style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/code.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/fieldset.css">
+    <link rel="stylesheet" href="../css/activite.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/compte.css">
+    <link rel="stylesheet" href="../css/projet.css">
+    <link rel="stylesheet" href="../css/admin-reglages.css">
+    <link rel="stylesheet" href="../css/copy-button.css">
+	<link rel="stylesheet" href="../css/debug.css">
+	<link rel="stylesheet" href="../css/team.css">
+	
+	<!-- Icone de la barre du navigateur -->
+	<link rel="icon" href="../img/logo_icon.svg">
+	
+	<!-- Desindexation du site par des robots: utile? -->
+	<meta name="robots" content="noindex, nofollow">
+	
+	<!-- Initialisation des variables globales -->
+		
+	<script>
+		window.APP_CONFIG = {
+			maxFileSize: 65536,
+			maxFilePj: 5,
+			scrollPOST: null		};
+		// Déclarations générales pour les tâches des zones Python
+		let taskCheck = false;
+		let taskText = null;
+		let	taskResult = null;
+		let nTask = 0;
+		let currentTask = 0;
+	</script>
+
+	<!-- Scripts tiers -->
+	<script src="../js/jquery.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt-stdlib.js" type="text/javascript"></script> 
+	<script src="../js/prism/prism.js" type="text/javascript"></script> 
+	
+	<!-- Scripts du site -->
+	<script src="../js/personnal.js" type="text/javascript"></script> 
+	<script src="../js/run_sk_python.js" type="text/javascript"></script> 
+	<script src="../js/admin.js" type="text/javascript"></script> 
+    <!-- <script src="../js/debug.js" type="text/javascript" defer></script>-->
+    <script src="../js/app-events.js" type="text/javascript" defer=""></script>
+	
+</head>
+
+<body style="zoom: 1;">
+
+<header>
+	<!--  Formulaire de navigation -->
+	<form id="nav_form" method="post">
+		<input type="hidden" name="nav[action]" id="nav_action">
+	</form>	
+</header>
+
+
+
+	
+
+	<nav id="headernav">
+		<img src="../img/logo.svg" alt="Logo NSI" width="70px">
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class="chosen"><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+<section id="hamburger">
+	<nav id="sidenav">
+		<a id="closeBtn" href="#closeBtn" class="close">×</a>
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class="chosen"><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+	<a href="#openBtn" id="openBtn">
+		<span id="burger-icon">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</a>
+	<script>
+		var sidenav = document.getElementById("sidenav");
+		var openBtn = document.getElementById("openBtn");
+		var closeBtn = document.getElementById("closeBtn");
+		openBtn.onclick = openNav;
+		closeBtn.onclick = closeNav;
+		function openNav() {
+	  		sidenav.classList.add("active");
+		}
+		function closeNav() {
+	  		sidenav.classList.remove("active");
+		}
+	</script>
+</section> <!-- Fin hamburger -->
+
+
+<div id="layout">
+<section id="corps">
+<form id="mainform" enctype="multipart/form-data" method="post"></form>
+<main>
+	<h2> Paramètres du compte </h2>
+	<div id="carte">
+		<figure id="photo">
+				<img src="../img/photos/Utilisateurs/avatar.png">
+		</figure>
+		<div id="informations">
+			<p class="titre">NOM Prénom</p>
+	<p>Identifiant: shai563</p>
+	<p>Email: eleve@example.com</p>
+	<p>Statut: Utilisateur</p>
+	<p>Lycée: Saint-Alyre</p>
+	<p>Niveau: Terminale</p>
+		</div>
+		<div id="parametres">
+			<p class="titre">Paramètres</p>
+			<p>Langue préférée: 
+				<button name="us_language" value="fr" class="chosen" disabled="" form="mainform"><img src="../img/french.png">Français</button>
+				<button name="us_language" value="en" form="mainform"><img src="../img/english.png">English</button>
+			</p>
+		</div>
+	</div>
+</main>
+</section>
+</div>
+
+
+	<div id="at_big">
+		<img src="" id="grandeImage" onclick="mouseOutImg();">
+	</div>
+
+	<footer>
+
+		<div id="footer-left">
+			<a href="https://saint-alyre.net/"><img src="../img/Logo_Saint-Alyre_2025.png" alt="Saint-Alyre"></a>
+		</div>
+		
+		<div id="footer-center">
+			<p>Ce site a été conçu à partir des ressources publiées sur <a href="https://pixees.fr/informatiquelycee/">Pixees</a>
+			   par David ROCHE, et modifié par Géraud LAVEISSIERE (glaveissiere@ac-clermont.fr).</p>
+			<p>Le contenu de ce site est sous licence CC BY SA (sauf mention contraire)</p>
+			<p>Remerciements aux élèves suivants pour leur implication dans le contenu et la conception du site: Baptiste Champion (feuilles de style), Nicholas Saintvil (traductions), Louis Colbert (programmes).</p>
+		</div>
+		
+		<div id="footer-right">
+			<a href="https://creativecommons.fr/"><img src="../img/cc.png" alt="Creative Commons"></a>
+		</div>
+		
+	</footer>
+		
+<div id="unsavedModal">
+    <div class="modal-box">
+        <p>Des modifications non enregistrées ont été détectées.</p>
+
+        <div class="modal-actions">
+            <button id="saveAndLeave">Enregistrer et quitter</button>
+            <button id="leaveWithoutSave">Quitter sans enregistrer</button>
+            <button id="cancelLeave">Annuler</button>
+        </div>
+    </div>
+</div>
+
+
+	
+
+
+ 
+
+</body></html>

@@ -1,0 +1,152 @@
+/***********************************************************************/
+/* Mise en forme du mur à idées */
+/***********************************************************************/
+
+iframe {
+	width: 100%;
+	height: 700px;
+}
+
+/***********************************************************************/
+/* Mise en forme des figures / images */
+/***********************************************************************/
+
+figure {
+	text-align: center;
+	font-style: italic;
+	font-size: smaller;
+	text-indent: 0;
+	border: thin silver solid;
+	margin: 0.5em;
+	padding: 0.5em;
+}
+
+figure.center {
+	width: auto;
+	max-width: 100%;
+}
+
+figure.photoID {
+	float: left;
+	width: 30%;
+	margin-right: 50px;
+}
+
+img.intext {
+	max-height: 1em;
+}
+img.onheader {
+	background-color: var(--font-color);
+}
+
+img.inpara {
+	max-height: 3em;
+}
+
+img.inparasize {
+	max-height: auto;
+}
+
+img.full {
+	width: auto;
+	max-width: 100%;
+	display: block;
+	margin: 0 auto 0 auto;
+	background-color: white;
+}
+
+img.miniature {
+	height: 4em;
+	width: auto;
+}
+
+img.miniminiature {
+	height: 2em;
+	float: left;
+	width: auto;
+	border: thin black solid;
+	margin-right: 4px;
+}
+img.at_mini {
+	float: right;
+	max-height: 1.8em;
+	max-width: 20%;
+	margin: 5px;
+}
+
+img.piece_jointe {
+    width: 500px;
+    height: auto;
+    float: center;
+}
+
+img.logo {
+	height: 0.9em;
+	width: auto;
+	margin-left: 2px;
+	margin-right: 2px;
+}
+
+div.legend {
+	background-color: silver;
+	text-align: left;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+
+/* Symbole s'affichant quand une tâche est réalisée */
+img.task {
+	height: 1em;
+	margin-left: 5px;
+}
+
+
+/*******************************************************
+VISUALISATION DES MINIATURES
+*******************************************************/
+div#at_big {
+	z-index: 50;
+	width: 100%;
+	position: fixed;
+	top: 150px;
+	margin: auto;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+img#grandeImage {
+	background: black;
+	border: 5px solid var(--second-color);
+	padding: 5px;
+	max-width: 600px;
+	max-height: 500px;
+}
+
+/***********************************************************************/
+/* Galerie d'images */
+/***********************************************************************/
+table.galerie td {
+	padding: 5px 5px 0 5px;
+	font-weight: normal; 
+}
+table.galerie img.miniature {
+	height: 8em;
+}
+
+/***********************************************************************/
+/* Mise en forme des vidéos */
+/***********************************************************************/
+div.iframecontainer {
+	position: relative;
+	overflow: hidden;
+	padding-top: 56.25%;
+}
+div.iframecontainer iframe {
+	position: absolute; 
+	top: 0; 
+	left: 0; 
+	width: 100%;
+	height: 100%;
+}
+

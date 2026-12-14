@@ -1,0 +1,32 @@
+table.eval {
+	margin: 0 0 10px 0;
+}
+table.eval thead {
+	background-color: var(--progress-color);
+	color: black;
+}
+table.eval th.item, table.eval th.skill {
+	width: 20%;
+}
+table.eval li {
+	text-align: left;
+}
+table.eval th.level {
+	width: 30px;
+}
+table.eval td.A {
+	background-color: #EEEEEE;
+	color: black;
+}
+table.eval td.B {
+	background-color: #CCCCCC;
+	color: black;
+}
+table.eval td.C {
+	background-color: #AAAAAA;
+	color: black;
+}
+table.eval td.D {
+	background-color: #777777;
+	color: black;
+}

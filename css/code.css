@@ -1,0 +1,78 @@
+/********************************************************
+ELEMENTS DE CODE
+********************************************************/
+code {
+	padding: 0 5px;
+	border: 1px solid;
+	border-radius: 3px;
+	background-color: var(--input-color);
+}
+
+pre {
+	tab-size: 7;
+	box-sizing: border-box;
+	border: 1px solid;
+	width: 100% !important;
+	margin-right: 0;
+	display: flex;
+}
+pre[class*=language-] {
+  border-radius: 10px;
+}
+pre div.code-logo {
+	flex: 0 0 30px;
+	padding: 5px;
+	vertical-align: top;
+	border-right: 1px solid;
+}
+pre div.code-logo img {
+	width: 30px;
+	margin: 0 auto;
+}
+pre code {
+	border: none;
+}
+
+pre.answer {
+    white-space: pre-wrap;
+	border: 0;
+	margin: 5px;
+}
+
+/***********************************************************************/
+/* Mise en forme des zones de code */
+/***********************************************************************/
+
+pre.language-python {
+	border: 1px solid yellow;
+}
+
+code.Assembleur, pre.language-assembleur {
+	border-color: lightgrey;
+}
+
+code.Hypertext, pre.language-markup {
+	border-color: red;
+}
+
+code.CSS, pre.language-css {
+	border-color: blue;
+}
+
+code.Javascript, pre.language-javascript {
+	border-color: gold;
+}
+
+code.Algorithme, pre.language-algorithm {
+	border-color: grey;
+}
+
+code.SQL, pre.language-sql {
+    border-color: grey;
+}
+
+code.Shell, pre.language-shell {
+    border-color: #FFCCFF;
+}
+
+

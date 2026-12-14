@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <title>NSI avec Al Khwarizmi</title>
+
+	<!-- CSS tiers -->
+    <link rel="stylesheet" href="../css/prism/prism.css">
+
+    <!-- CSS du site -->
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/console_python.css">
+    <link rel="stylesheet" href="../css/profadmin-style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/code.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/fieldset.css">
+    <link rel="stylesheet" href="../css/activite.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/compte.css">
+    <link rel="stylesheet" href="../css/projet.css">
+    <link rel="stylesheet" href="../css/admin-reglages.css">
+    <link rel="stylesheet" href="../css/copy-button.css">
+	<link rel="stylesheet" href="../css/debug.css">
+	<link rel="stylesheet" href="../css/team.css">
+	
+	<!-- Icone de la barre du navigateur -->
+	<link rel="icon" href="../img/logo_icon.svg">
+	
+	<!-- Desindexation du site par des robots: utile? -->
+	<meta name="robots" content="noindex, nofollow">
+	
+	<!-- Initialisation des variables globales -->
+		
+	<script>
+		window.APP_CONFIG = {
+			maxFileSize: 65536,
+			maxFilePj: 5,
+			scrollPOST: null		};
+		// Déclarations générales pour les tâches des zones Python
+		let taskCheck = false;
+		let taskText = null;
+		let	taskResult = null;
+		let nTask = 0;
+		let currentTask = 0;
+	</script>
+
+	<!-- Scripts tiers -->
+	<script src="../js/jquery.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt-stdlib.js" type="text/javascript"></script> 
+	<script src="../js/prism/prism.js" type="text/javascript"></script> 
+	
+	<!-- Scripts du site -->
+	<script src="../js/personnal.js" type="text/javascript"></script> 
+	<script src="../js/run_sk_python.js" type="text/javascript"></script> 
+	<script src="../js/admin.js" type="text/javascript"></script> 
+    <!-- <script src="../js/debug.js" type="text/javascript" defer></script>-->
+    <script src="../js/app-events.js" type="text/javascript" defer=""></script>
+	
+</head>
+
+<body style="zoom: 1;">
+
+<header>
+	<!--  Formulaire de navigation -->
+	<form id="nav_form" method="post">
+		<input type="hidden" name="nav[action]" id="nav_action">
+	</form>	
+</header>
+
+
+
+	
+
+	<nav id="headernav">
+		<img src="../img/logo.svg" alt="Logo NSI" width="70px">
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class="chosen"><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+<section id="hamburger">
+	<nav id="sidenav">
+		<a id="closeBtn" href="#closeBtn" class="close">×</a>
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class=""><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class="chosen"><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+	<a href="#openBtn" id="openBtn">
+		<span id="burger-icon">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</a>
+	<script>
+		var sidenav = document.getElementById("sidenav");
+		var openBtn = document.getElementById("openBtn");
+		var closeBtn = document.getElementById("closeBtn");
+		openBtn.onclick = openNav;
+		closeBtn.onclick = closeNav;
+		function openNav() {
+	  		sidenav.classList.add("active");
+		}
+		function closeNav() {
+	  		sidenav.classList.remove("active");
+		}
+	</script>
+</section> <!-- Fin hamburger -->
+
+<form id="mainform" enctype="multipart/form-data" method="post"></form>
+
+<div id="layout"><section id="corps">
+<main>
+	<h2>Activités de programmation en Python</h2>
+	<h3>Thème: Langages et programmation</h3>
+	<div class="Act">
+		<button id="Base" class="activite opened Prem" name="nav" value="activity.open:27" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Entrées, sortie et nombres </button>
+		<p class="description">Cette activité permet de se familiariser avec les entrées d'un programme (la fonction <code>input()</code>), les sorties (la fonction <code>print()</code>) et la manipulation simple des nombres, en particulier les opérateurs.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="Nombres" class="activite opened Prem" name="nav" value="activity.open:28" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Nombres entiers et nombres à virgule flottante </button>
+		<p class="description">Dans cette activité nous apprenons à manipuler les nombres entiers à l'aide de plusieurs opérateurs arithmétiques, ainsi que les nombres réels, dits nombres à virgule flottante.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="if" class="activite opened Prem" name="nav" value="activity.open:29" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Structures conditionnelles (if, elif, else) </button>
+		<p class="description">Cette activité présente les différentes formes de structures conditionnelles, indispensables dans la plupart des algorithmes, à l'aide des mots clés <code>if</code>, <code>elif</code> et <code>else</code>.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="for" class="activite opened Prem" name="nav" value="activity.open:30" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Boucle POUR (for) avec la fonction range() </button>
+		<p class="description">Etude de la boucle itérative POUR (mot clé <code>for</code>), et son utilisation avec la fonction <code>range()</code>.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="str" class="activite opened Prem" name="nav" value="activity.open:31" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Chaînes de caractères (strings) </button>
+		<p class="description">Cette activité présente l'étude des chaînes de caractères, c'est-à-dire les listes de caractères. Les principales fonctions de manipulation de chaînes sont présentées.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="while" class="activite opened Prem" name="nav" value="activity.open:32" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Boucle TANT QUE (while) </button>
+		<p class="description">Etude de la boucle itérative TANT QUE (mot clé <code>while</code>).
+		</p>
+	</div>
+	<div class="Act">
+		<button id="list" class="activite opened Prem" name="nav" value="activity.open:33" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Listes </button>
+		<p class="description">Cette activité permet de se familiariser avec les tableaux à une dimension, appelés listes en python.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="tup" class="activite opened Prem" name="nav" value="activity.open:50" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Tuples </button>
+		<p class="description">Activités de découverte et de programmation du type tuple en langage Python.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="list2D" class="activite opened Prem" name="nav" value="activity.open:35" style="background-image: linear-gradient(to right, var(--done-color) 25%, var(--bilan-color) 25%);" form="nav_form" percent="25"> Tableaux à deux dimensions (arrays) </button>
+		<p class="description">Dans cette activité, c'est la manipulation des tableaux à deux dimensions (des listes de listes) qui sera étudiée.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="def" class="activite opened Prem" name="nav" value="activity.open:34" style="background-image: linear-gradient(to right, var(--done-color) 100%, var(--bilan-color) 100%);" form="nav_form" percent="100"> Fonctions et récursivité </button>
+		<p class="description">Cette activité importante permet de se familiariser avec les fonctions, un concept fondamental en programmation. Le principe de la récursivité est également présenté.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="dict" class="activite opened Prem" name="nav" value="activity.open:37" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Dictionnaires </button>
+		<p class="description">Dans cette activité, nous étudions les dictionnaires, une structure de données complexes, très utile pour la manipulation de jeux de données.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="set" class="activite locked allegement Prem" disabled="" name="nav" value="activity.open:36" style="background-image: linear-gradient(to right, var(--done-color) 0%, var(--bilan-color) 0%);" form="nav_form" percent="0"> Ensembles (sets) </button>
+		<p class="description">Une activité permettant de se familiariser avec les ensembles.
+		</p>
+	</div>
+	<div class="Act">
+		<button id="Poo" class="activite opened Term" name="nav" value="activity.open:54" style="background-image: linear-gradient(to right, var(--done-color) 28%, var(--bilan-color) 28%);" form="nav_form" percent="28"> Programmation orientée objet </button>
+		<p class="description">Dans cette activité, on explore un paradigme de programmation particulier: la programmation orientée objet
+		</p>
+	</div>
+</main>
+</section></div>
+
+	<div id="at_big">
+		<img src="" id="grandeImage" onclick="mouseOutImg();">
+	</div>
+
+	<footer>
+
+		<div id="footer-left">
+			<a href="https://saint-alyre.net/"><img src="../img/Logo_Saint-Alyre_2025.png" alt="Saint-Alyre"></a>
+		</div>
+		
+		<div id="footer-center">
+			<p>Ce site a été conçu à partir des ressources publiées sur <a href="https://pixees.fr/informatiquelycee/">Pixees</a>
+			   par David ROCHE, et modifié par Géraud LAVEISSIERE (glaveissiere@ac-clermont.fr).</p>
+			<p>Le contenu de ce site est sous licence CC BY SA (sauf mention contraire)</p>
+			<p>Remerciements aux élèves suivants pour leur implication dans le contenu et la conception du site: Baptiste Champion (feuilles de style), Nicholas Saintvil (traductions), Louis Colbert (programmes).</p>
+		</div>
+		
+		<div id="footer-right">
+			<a href="https://creativecommons.fr/"><img src="../img/cc.png" alt="Creative Commons"></a>
+		</div>
+		
+	</footer>
+		
+<div id="unsavedModal">
+    <div class="modal-box">
+        <p>Des modifications non enregistrées ont été détectées.</p>
+
+        <div class="modal-actions">
+            <button id="saveAndLeave">Enregistrer et quitter</button>
+            <button id="leaveWithoutSave">Quitter sans enregistrer</button>
+            <button id="cancelLeave">Annuler</button>
+        </div>
+    </div>
+</div>
+
+
+	
+
+
+ 
+
+</body></html>

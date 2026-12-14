@@ -1,0 +1,97 @@
+/***********************************************************************/
+/* Mise en forme de l'ecran de connexion */
+/***********************************************************************/
+
+.box {
+  border: 1px solid var(--font-color);
+  border-radius: 5px;
+  padding: 30px 25px 10px 25px;
+  background: var(--hover-color);
+  margin: 30px auto;
+  width: 360px;
+}
+.box-button {
+  border-radius: 5px;
+  background: var(--second-color);
+  text-align: center;
+  cursor: pointer;
+  font-size: 1em;
+  width: 360px;
+  height: 50px;
+  padding: 0;
+  color: var(--font-color);
+  border: 0;
+  outline:0;
+}
+.box-register {
+  text-align:center;
+  margin-bottom:0px;
+}
+.box-register a {
+  text-decoration:none;
+  font-size: 1em;
+  color:#666;
+}
+p.register {
+	width: 360px;
+	margin: 10px auto 10px auto;
+	text-align: center;
+}
+input.box-input {
+  font-size: 1em;
+  background-color: var(--input-color);
+  color: var(--font-color);
+  border: 1px solid var(--second-color);
+  margin-bottom: 25px;
+  padding-left: 10px;
+  border-radius: 5px;
+  width: 346px;
+  height: 50px;
+}
+input.box-input:focus {
+    outline: none;
+    border-color: var(--font-color);
+}
+:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 30px var(--input-color) inset;
+	-webkit-text-fill-color: var(--font-color);
+    font-family: "DM sans", sans-serif !important;
+}
+select.box-choice {
+	font-size: 1em;
+	background-color: var(--input-color);
+	color: grey;
+	border: 1px solid var(--second-color);
+	margin-bottom: 25px;
+	padding-left: 10px;
+	border-radius: 5px;
+	width: 360px;
+	height: 50px;
+}
+select.box-choice:valid {
+	color: var(--font-color);
+}
+input.box-input::placeholder select.box-choice::placeholder {
+	color: grey;
+}
+select.box-choice option {
+  color: var(--font-color);
+}
+select.box-choice option.optdefault {
+	color: grey;
+}
+p.errorMessage {
+    background-color: red;
+    border: 1px solid red;
+    padding: 5px 10px;
+    color: var(--font-color);
+    border-radius: 5px;
+}
+p.successMessage {
+    background-color: lightgreen;
+    border: 1px solid lightgreen;
+    padding: 5px 10px;
+    color: var(--font-color);
+    border-radius: 5px;
+}
+

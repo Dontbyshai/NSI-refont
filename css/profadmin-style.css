@@ -1,0 +1,761 @@
+/***********************************************************************/
+/* Mise en forme de la partie prof */
+/***********************************************************************/
+
+/* Feuille de style pour le site NSI @ Al Khawarizmi */
+/* Présentation des pages prof et admin */
+
+table.prof-table {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+
+table.prof-table td {
+	text-align: left;
+}
+
+table.prof-table th.eval {
+	text-align: center;
+	width: 200px;
+	white-space: nowrap;
+}
+
+thead.prof-table {
+	background-color: lightgreen;
+}
+
+table.item-text {
+	width: 100%;
+	margin-left: auto;
+    margin-right: auto;
+	margin-bottom: 5px;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+
+table.item-text td {
+	text-align: left;
+}
+
+/***********************************************************************/
+/* Mise en forme selon le niveau et le lycée */
+/***********************************************************************/
+.Première {
+	background-color: var(--premiere-color);
+}
+.Terminale {
+	background-color: var(--terminale-color);
+}
+.Enseignant {
+	background-color: var(--input-color);
+}
+.Invité {
+	background-color: var(--invite-color);
+}
+.Saint-Alyre {
+	color: var(--font-color);
+}
+.Sevigne, .Sévigné {
+	color: lightblue;
+}
+.Sainte-Thecle, .Sainte-Thècle {
+	color: lightgreen;
+}
+
+/***********************************************************************/
+/* Mise en forme du récapitulatif d'évaluation */
+/***********************************************************************/
+
+table#prof-recap-table {
+	table-layout: fixed;
+    margin-left: auto;
+    margin-right: auto;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+    padding: 0;
+}
+
+table#prof-recap-table th.legend {
+	height: auto;
+	padding: 0;
+}
+	table#prof-recap-table th.legend > img {
+		height: 2em;
+		display: inline;
+		margin: 0 5px 0 10px;
+	}
+
+table#prof-recap-table th.column1 {
+	width: 40px;
+}
+
+table#prof-recap-table th {
+	table-layout: fixed;
+	min-width: 30px;
+	max-width: 30px;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	padding-left: 0px;
+	padding-right: 0px;
+	margin: 0;
+	height: 120px;
+    vertical-align: bottom;
+}
+
+table#prof-recap-table div.rotate90 {
+    display: block;
+	/*transform-origin: center;
+    -webkit-transform: rotate(-90deg);
+    -moz-transform: rotate(-90deg);
+    transform: rotate(-90deg);*/
+    margin: 0;
+	text-align: left;
+	white-space: nowrap;
+	z-index: 0;
+}
+
+table#prof-recap-table th.photo {
+    vertical-align: top;
+	height: auto;
+	padding: 0;
+}
+table#prof-recap-table th.photo > img {
+	height: auto;
+	width: 28px;
+	border: thin black solid;
+	margin: 0;
+}
+
+table#prof-recap-table td {
+    padding: 0;
+    height: 30px;
+    max-width: 30px;
+	color: var(--font-color);
+	text-align: center;
+	font-weight: bold;
+}
+	table#prof-recap-table td.eval {
+		--note: 0;
+		background: linear-gradient(to right top, var(--done-color) 0 calc(var(--note) * 20%), var(--input-color) calc(var(--note) * 20%) 100%);
+	}
+	table#prof-recap-table td.eval_ai {
+	  --note: 0;
+		background: linear-gradient(to right top, var(--ai-color) 0 calc(var(--note) * 20%), var(--bilan-color) calc(var(--note) * 20%) 100%);
+	}
+	table#prof-recap-table td.no_eval {
+		background-color: var(--bilan-color);
+	}
+	table#prof-recap-table td.noanswer {
+		background-color: var(--input-color);
+	}
+
+table.prof-table button.bouton-appreciation {
+	background-color: var(--prof-color);
+	margin-left: 5px;
+}
+
+table.prof-table p.comment {
+	color: red;
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+
+/***********************************************************************/
+/* Mise en forme du récapitulatif d'évaluation Python */
+/***********************************************************************/
+h3.python-recap-title {
+	display: block;
+}
+table.python-recap-table {
+	table-layout: fixed;
+	display: block;
+    margin-left: auto;
+    margin-right: auto;
+	font: 0.7em "Trebuchet MS",Arial,sans-serif ;
+    padding: 0;
+}
+table.python-recap-table th, table.python-recap-table td {
+    padding: 0;
+    height: auto;
+	width: auto;
+}
+table.python-recap-table th.photo > img {
+	float: none;
+	height: 30px;
+	margin: auto;
+}
+table.python-recap-table th.vertical_legend {
+	white-space: nowrap;
+	min-width: 25px;
+	max-width: 25px;
+	height: 150px;
+	font-size: 0.7em;
+	vertical-align: bottom;
+	padding: 0 0 10px 0;
+}
+
+
+/************************************************************************/
+/* Mise en forme des consoles de verrouillage et de progressions python */
+/* Ainsi que de gestion des utilisateurs                                */
+/************************************************************************/
+p.message {
+	font-size: 0.7em;
+	border: 1px solid var(--prof-color);
+	border-radius: 3px;
+	background-color: var(--input-color);
+	padding: 10px;
+	margin: 10px auto 10px 0;
+	width: max-content;
+}
+
+div.console_prof, div.console_admin {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+	div.console_prof label, div.console_admin label {
+		color: var(--prof-color);
+		font-size: 0.6em;
+	}
+	div.console_prof button, div.console_prof select, div.console_admin textarea, div.console_admin select {
+		padding: 1px 3px;
+		border-radius: 3px;
+		border: 1px solid var(--prof-color);
+		background: var(--input-color);
+		font-size: 0.6em;
+		color: var(--font-color);
+		margin: 0;
+		height: 17px;
+	}
+	div.console_admin textarea {
+		width: 200px;
+		font-size: 0.9em;
+		height: 17px;
+	}
+
+	div.console_prof div.console_prof_select, div.console_admin div.console_admin_select  {
+		flex: 0 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+		div.console_prof div.console_prof_select div.console_prof_group_buttons {
+			flex: 0 0 auto;
+			display: flex;
+			flex-direction: row;
+			gap: 2px;
+		}
+		
+	option.us_group {
+		color: var(--second-color);
+	}
+
+/****************************************************************************************/
+/* Table récapitulative des équipes et projets */
+/****************************************************************************************/
+div.project_teams {
+	display: flex;
+	flex-flow: column nowrap;
+	padding: 5px;
+}
+	div.project_teams.Première {
+		background-color: var(--premiere-color);
+	}
+	div.project_teams.Terminale {
+		background-color: var(--terminale-color);
+	}
+
+div.header {
+	display: flex;
+	flex-flow: row nowrap;
+	justify-content: flex-start;
+	align-items: center;
+	background-color: var(--main-color);
+	padding: 5px;
+}
+div.header:hover {
+	filter: brightness(1.3);
+}
+
+div.teamlist {
+	padding: 10px;
+}
+	div.teamlist.hidden {
+		display: none;
+	}
+	
+	/* Triangle cliquable pour développer les détails */
+	div.develop {
+		width: 40px;
+		display: flex;
+		justify-content: center;
+	}
+		div.triangle {
+			width: 0;
+			height: 0;
+			border-style: solid;
+			border-width: 10px 0 10px 10px;
+			border-color: transparent transparent transparent var(--font-color);
+		}
+			div.triangle.open {
+				border-width: 10px 10px 0 10px;
+				border-color: var(--font-color) transparent transparent transparent;		
+			}
+			div.triangle:hover {
+				cursor: pointer;
+			}
+	div.prof-team {
+		display: flex;
+		flex-flow: column nowrap;
+		justify-content: flex-start;
+		border: 1px solid var(--font-color);
+		margin: 2px;
+		background-color: var(--main-color);
+	}
+		div.prof-team div.header div.te_letter {
+			padding: 5px;
+			width: 50px;
+			font-size: 2em;
+			align-items: center;
+			vertical-align: middle;
+			margin: auto 10px;
+			border-radius: 4px;
+			background-color: var(--input-color);
+			text-align: center;
+		}
+		div.prof-team div.header div.te_names {
+			display: flex;
+			flex-flow: column nowrap;
+			justify-content: center;
+			margin: auto 10px;
+			width: 100px;
+		}
+			div.prof-team div.header div.te_names div {
+				font-size: 0.6em;
+			}
+		div.prof-team div.header div.te_photos {
+			padding: 1px;
+			margin: auto 10px;
+			display: flex;
+			flex-flow: row nowrap;
+			justify-content: flex-start;
+			align-items: center;
+			width: 240px;
+		}
+			div.prof-team div.header div.te_photos img {
+				height: 50px;
+				margin: auto 5px;
+			}
+		div.prof-team div.header div.te_description {
+			font-size: 0.7em;
+			margin: auto 10px;
+			width: stretch;
+		}
+		div.prof-team div.header button {
+			margin: auto 5px;
+			font-size: 0.7em;
+		}
+	div.prof-team div.details {
+		display: block;
+	}
+		div.prof-team div.details p.small {
+			font-size: 0.7em;
+		}
+	div.prof-team div.details.hidden {
+		display: none;
+	}
+	
+
+/****************************************************************************************/
+/* Table récapitulative des verrouillages */
+/****************************************************************************************/
+table.prof-lock-table {
+	table-layout: fixed;
+	font: "Trebuchet MS",Arial,sans-serif ;
+	background-color: var(--input-color);
+	color: var(--font-color);
+	margin: 10px;
+}
+	table.prof-lock-table > thead.prof-lock-table {
+		background-color: var(--input-color);
+		font-size: 0.8em;
+	}
+	table.prof-lock-table th.prof-lock-table {
+		padding: 0;
+	}
+	table.prof-lock-table td.prof-lock-table {
+		padding: 0;
+		font-size: 0.7em;
+	}
+	
+.rotate90 {
+ 	transform-origin: center;
+   -webkit-transform: rotate(-90deg);
+    -moz-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+}
+
+.empty {
+	width: 5px;
+	background-color: var(--main-color);
+}
+
+table.prof-lock-table th.vertical_legend {
+	white-space: nowrap;
+	min-width: 25px;
+	max-width: 25px;
+	height: 200px;
+	font-size: 0.7em;
+	vertical-align: bottom;
+	padding: 0 0 10px 0;
+}
+
+table.prof-lock-table img {
+	float: none;
+	height: 20px;
+	margin: auto;
+}
+
+table.prof-lock-table td.st_authorization.auth, td.st_authorization.auth0 {
+	background-color: var(--input-color);		/* locked */
+	color: var(--input-color);
+}
+table.prof-lock-table td.st_authorization.auth1 {
+	background-color: lightblue;	/* opened */
+}
+table.prof-lock-table td.st_authorization.auth2 {
+	background-color: lightgreen;		/* closed */
+}
+table.prof-lock-table td.st_authorization.auth3 {
+	background-color: var(--second-color);		/* checked */
+}
+
+
+
+/***********************************************************************/
+/* Mise en forme de la partie modifications */
+/***********************************************************************/
+/* Mise en forme de la console de choix des items */
+/***********************************************************************/
+div#console_modif {
+	flex: 1 1 auto;
+	display: flex;
+	flex-flow: column nowrap;
+	padding: 5px;
+	width: 190px;
+}
+div#console_modif label {
+	color: var(--admin-color);
+	font-size: 0.8em;
+	flex: 0 0 30px;
+	margin: 0 0 5px 0;
+}
+div#console_modif select {
+	flex: 1 1 auto;
+	background-color: var(--input-color);
+	margin: 0 0 5px 0;
+}
+div#console_modif select optgroup {
+	font-size: 0.9em;
+	color: var(--admin-color);
+}
+div#console_modif select option {
+	font-size: 0.8em;
+	color: var(--font-color);
+}
+	div#console_modif select option:hover {
+		background-color: var(--font-color);
+		color: var(--admin-color);
+	}
+	div#console_modif select option.newitem {
+		font-style: italic;
+	}
+	div#console_modif select option.disabled {
+		color: red;
+	}
+	
+	
+/***********************************************************************/
+/* Mise en forme de la zone de modification des items */
+/***********************************************************************/
+section.console div#console_head {
+	column-gap: 3px;
+}
+
+div#it_modif {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	margin: 0 20px 0 0;
+    min-width: 0;	/* Permet la réduction */
+}
+	div#it_modif div#visual {
+		flex: 1 1 auto;
+		border: 2px solid var(--admin-color);
+		border-radius: 5px;
+		padding: 10px;
+		margin-bottom: 10px;
+	}
+	div#it_modif label {
+		font-size: 0.8em;
+		color: var(--admin-color);
+	}
+	div#it_modif div.modif { /* Un bloc de modification pour un item */
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		margin: 0 0 5px 0;
+	}
+	div#it_modif > div.integer { /* Ligne de modification des paramètres entiers */
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		min-width: 0;	/* Permet la réduction */
+		gap: 10px;
+	}
+	div#it_modif > div.integer > div.param,	div#it_modif > div.integer > div.delete {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-width: 0;	/* Permet la réduction */
+	}
+		div#it_modif div.integer div.param input[disabled] {
+			filter: brightness(0.5);
+		}
+		div#it_modif div.integer div.param input[type="number"] {
+			width: 100%;
+			min-width: 0;
+			box-sizing: border-box;
+		}
+	div#it_modif input, div#it_modif select {
+		background-color: var(--input-color);
+		color: var(--font-color);
+		border-radius: 5px;
+	}
+	div#it_modif div.text { /* Paramètre textuel */
+		flex: 1 1 auto;
+	}
+		div#it_modif div.text div.param {
+			flex: 1 1 auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+			div#editionBar {
+				flex: 1 0 max-content;
+				/*display: none;*/
+				flex-flow: row wrap;
+				justify-content: flex-start;
+				gap: 2px;
+				z-index: 1;
+				padding: 0 20px;
+			}
+				div#editionBar button {
+					flex: 1 0 max-content;
+					padding: 1px 5px;
+					margin: 0 0 -5.6px 0;
+					border: 1px solid var(--admin-color);
+					border-radius: 5px;
+					background: var(--input-color);
+					font-size: 0.7em;
+				}
+		div#it_modif div.text div textarea {
+			max-height: 2000px;
+			overflow-y: hidden;
+		}
+		
+	div#it_modif div.task {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		column-gap: 10px;
+	}
+		div#it_modif div.task div.param {
+			flex: 1 1 auto;
+			display: flex;
+			flex-direction: column;
+		}
+		div#it_modif div.task div.param input[disabled] {
+			filter: brightness(0.5);
+		}
+		div#it_modif div.task div.param.integer {
+			flex: 0 0 15%;
+		}
+		div#it_modif div.task img {
+			height: 50px;
+			margin: auto 0;
+		}
+		div#it_modif div.task button {
+			margin: auto 0;
+		}
+		
+
+/***********************************************************************/
+/* Mise en forme de la partie gestion des utilisateurs */
+/***********************************************************************/
+table.users-table {
+    margin-left: auto;
+    margin-right: auto;
+	font-size: 0.8em;
+}
+	table.users-table thead.users-table {
+		background-color: mediumseagreen;
+	}
+	table.users-table img {
+		height: 50px;
+	}
+	table.users-table button {
+		padding: 2px 5px;
+		font-size: 0.8em;
+	}
+	table.users-table select {
+		padding: 2px 5px;
+		margin: 2px 5px;
+		font-size: 0.8em;
+		color: var(--font-color);
+		background-color: var(--second-color);
+		border: 2px solid var(--second-color);
+		border-radius: 10px;
+		transition: filter 0.2s, transform 0.2s;
+	}
+	
+
+/***********************************************************************/
+/* Mise en forme de la partie sauvegarde bdd */
+/***********************************************************************/
+/* PANEL */
+.backup-panel {
+	display: flex;
+	gap: 40px;
+	padding: 20px;
+	background: #1e1e1e;
+	border-radius: 10px;
+}
+
+/* COLONNES */
+.backup-column {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* TITRES */
+.backup-column h3 {
+	margin-bottom: 10px;
+	font-size: 1.1em;
+	color: #ddd;
+}
+
+/* BOUTONS */
+.backup-btn {
+	padding: 8px 12px;
+	border: none;
+	border-radius: 6px;
+	background: #444;
+	color: white;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.backup-btn:hover {
+	background: #666;
+}
+
+.backup-btn.primary {
+	background: #2e7d32;
+}
+
+.backup-btn.primary:hover {
+	background: #3fa046;
+}
+
+/* INPUTS */
+.backup-column input,
+.backup-column select {
+	padding: 6px;
+	border-radius: 5px;
+	border: none;
+	background: #2a2a2a;
+	color: white;
+}
+
+/* SWITCH ROW */
+.backup-switch-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+/* SWITCH */
+.backup-switch {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 22px;
+}
+
+.backup-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+/* SLIDER */
+.backup-slider {
+	position: absolute;
+	inset: 0;
+	background: #555;
+	border-radius: 22px;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+/* CURSEUR */
+.backup-slider::before {
+	content: "";
+	position: absolute;
+	height: 18px;
+	width: 18px;
+	left: 2px;
+	bottom: 2px;
+	background: white;
+	border-radius: 50%;
+	transition: 0.3s;
+}
+
+/* ON */
+.backup-switch input:checked + .backup-slider {
+	background: #4caf50;
+}
+
+.backup-switch input:checked + .backup-slider::before {
+	transform: translateX(22px);
+}
+
+/* LABEL */
+.backup-label {
+	font-size: 0.9em;
+	color: #ccc;
+}
+
+/* ⚠️ WARNING MODE */
+.backup-warning .backup-slider {
+	background: #5a2a2a;
+}
+
+.backup-warning input:checked + .backup-slider {
+	background: #e53935;
+}
+
+.backup-warning .backup-label {
+	color: #ffb3b3;
+	font-weight: bold;
+}
+

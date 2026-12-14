@@ -1,0 +1,34 @@
+/****************************************************************
+FOOTER 
+****************************************************************/
+footer{
+	background-color: var(--black-color);
+	padding: 15px;
+	margin-left: var(--admin-offset);
+	margin-bottom: 0;
+	text-align: center;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+    transition: margin-left 0.25s ease;
+}
+
+footer div#footer-center{
+	opacity: .7;
+	flex: 1 1 auto;
+	margin: 0 10px;
+}
+#footer-center a{
+	color: var(--font-color);
+}
+footer div#footer-left, footer div#footer-right{
+	flex: 1 1 15%;
+}
+footer img {
+	margin: auto;
+	height: 60px;
+}
+footer p {
+	font-size: 0.7em;
+}
+

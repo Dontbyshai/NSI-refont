@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <title>NSI avec Al Khwarizmi</title>
+
+	<!-- CSS tiers -->
+    <link rel="stylesheet" href="../css/prism/prism.css">
+
+    <!-- CSS du site -->
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/console_python.css">
+    <link rel="stylesheet" href="../css/profadmin-style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/code.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/fieldset.css">
+    <link rel="stylesheet" href="../css/activite.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/compte.css">
+    <link rel="stylesheet" href="../css/projet.css">
+    <link rel="stylesheet" href="../css/admin-reglages.css">
+    <link rel="stylesheet" href="../css/copy-button.css">
+	<link rel="stylesheet" href="../css/debug.css">
+	<link rel="stylesheet" href="../css/team.css">
+	
+	<!-- Icone de la barre du navigateur -->
+	<link rel="icon" href="../img/logo_icon.svg">
+	
+	<!-- Desindexation du site par des robots: utile? -->
+	<meta name="robots" content="noindex, nofollow">
+	
+	<!-- Initialisation des variables globales -->
+		
+	<script>
+		window.APP_CONFIG = {
+			maxFileSize: 65536,
+			maxFilePj: 5,
+			scrollPOST: null		};
+		// Déclarations générales pour les tâches des zones Python
+		let taskCheck = false;
+		let taskText = null;
+		let	taskResult = null;
+		let nTask = 0;
+		let currentTask = 0;
+	</script>
+
+	<!-- Scripts tiers -->
+	<script src="../js/jquery.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt.min.js" type="text/javascript"></script> 
+	<script src="../js/skulpt-stdlib.js" type="text/javascript"></script> 
+	<script src="../js/prism/prism.js" type="text/javascript"></script> 
+	
+	<!-- Scripts du site -->
+	<script src="../js/personnal.js" type="text/javascript"></script> 
+	<script src="../js/run_sk_python.js" type="text/javascript"></script> 
+	<script src="../js/admin.js" type="text/javascript"></script> 
+    <!-- <script src="../js/debug.js" type="text/javascript" defer></script>-->
+    <script src="../js/app-events.js" type="text/javascript" defer=""></script>
+	
+</head>
+
+<body style="zoom: 1;">
+
+<header>
+	<!--  Formulaire de navigation -->
+	<form id="nav_form" method="post">
+		<input type="hidden" name="nav[action]" id="nav_action">
+	</form>	
+</header>
+
+
+
+	
+
+	<nav id="headernav">
+		<img src="../img/logo.svg" alt="Logo NSI" width="70px">
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class="chosen"><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+<section id="hamburger">
+	<nav id="sidenav">
+		<a id="closeBtn" href="#closeBtn" class="close">×</a>
+		<ul>
+			<li class=""><button type="submit" title="aller à l'accueil" name="nav" value="menu.home" form="nav_form" class="menu_general_button">Accueil</button></li>
+			<li class=""><button title="Infos et documentation" name="nav" value="menu.ressources" form="nav_form" class="menu_general_button">Ressources</button></li>
+			<li class="chosen"><button title="Activités" name="nav" value="menu.activities:normal" form="nav_form" class="menu_general_button">Activités</button></li>
+			<li class=""><button title="Python" name="nav" value="menu.activities:python" form="nav_form" class="menu_general_button">Python</button></li>
+			<li class=""><button title="Projets" name="nav" value="menu.activities:projet" form="nav_form" class="menu_general_button">Projets</button></li>
+			<li class=""><button title="Mur à idées" name="nav" value="menu.wall" form="nav_form" class="menu_general_button">Idées</button></li>
+		</ul>
+		<ul id="shortmenu">
+			<li class=""><button title="Accéder à votre compte" name="nav" value="menu.account" form="nav_form" class="menu_general_button"><img class="avatar" src="../img/photos/Utilisateurs/avatar.png"></button></li>
+			<li><a href="/logout.php" title="Déconnexion" id="deconnexion" class="menu_general_button"><img src="../img/deconnexion.png"></a></li>
+		</ul>
+	</nav>
+
+	<a href="#openBtn" id="openBtn">
+		<span id="burger-icon">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</a>
+	<script>
+		var sidenav = document.getElementById("sidenav");
+		var openBtn = document.getElementById("openBtn");
+		var closeBtn = document.getElementById("closeBtn");
+		openBtn.onclick = openNav;
+		closeBtn.onclick = closeNav;
+		function openNav() {
+	  		sidenav.classList.add("active");
+		}
+		function closeNav() {
+	  		sidenav.classList.remove("active");
+		}
+	</script>
+</section> <!-- Fin hamburger -->
+
+<section id="menu_progression" class="menu">
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:286" class="progress start done no_eval" style="--note: " form="nav_form">Récursivité 1</button>
+		<button type="submit" name="nav" value="activity.goto:287" class="progress done no_eval" style="--note: " form="nav_form">2</button>
+		<button type="submit" name="nav" value="activity.goto:288" class="progress done no_eval" style="--note: " form="nav_form">3</button>
+		<button type="submit" name="nav" value="activity.goto:289" class="progress done no_eval" style="--note: " form="nav_form">4</button>
+		<button type="submit" name="nav" value="activity.goto:290" class="progress done no_eval" style="--note: " form="nav_form">5</button>
+		<button type="submit" name="nav" value="activity.goto:291" class="progress done no_eval" style="--note: " form="nav_form">6</button>
+		<button type="submit" name="nav" value="activity.goto:292" class="progress done no_eval" style="--note: " form="nav_form">7</button>
+		<button type="submit" name="nav" value="activity.goto:293" class="progress done no_eval" style="--note: " form="nav_form">8</button>
+		<button type="submit" name="nav" value="activity.goto:294" class="progress done no_eval end" style="--note: " form="nav_form">9</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:296" class="progress start end chosen" style="--note: " form="nav_form"> E1</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:4003" class="progress start end" style="--note: " form="nav_form"> E2</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:295" class="progress start end" style="--note: " form="nav_form"> E3</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:4235" class="progress start end" style="--note: " form="nav_form"> E4</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:4236" class="progress start end interactive" style="--note: " form="nav_form"> E5</button>
+	</div>
+	<div class="part">
+		<button type="submit" name="nav" value="activity.goto:4237" class="progress start bilan end" style="--note: " form="nav_form">B</button>
+	</div>
+</section>
+
+<form id="mainform" enctype="multipart/form-data" method="post"></form>
+
+<div id="layout"><section id="corps">
+<section id="console">
+	<div id="console_title">
+		<p>Récursivité</p>
+	</div>
+	<div id="console_head">
+    			<button type="button" id="save_button" onclick="triggerSaveWithFeedback(this);" form="mainform" disabled="">
+								Sauvegarder
+						</button>
+	</div>
+		<div id="console_remark">
+			<label for="remark">Mes commentaires: <br></label>
+			<textarea rows="30" placeholder="Entrez vos commentaires ici" id="remark" class="rawdata" name="remark" wrap="soft" oninput="freeSave();" form="mainform"></textarea>
+		</div></section>
+
+<main>
+<fieldset id="fieldset296">
+	<legend>Exercice: Longueur d'une chaine de caractères</legend>
+	<p>Soit une chaine de caractères, écrire un algorithme récursif permettant de déterminer sa longueur.</p>
+	<p>
+		<label for="item296">Réponse: <br></label>
+		<textarea id="item296" class="rawdata" name="item296" rows="8" cols="80" placeholder="Entrez votre texte ici" oninput="freeSave();" form="mainform"></textarea>
+	</p>
+	<div>
+	<label for="file_console_296">Insérer des pièces jointes:</label>
+	<div class="file_console" id="file_console_296">
+		<div class="fileinput">
+			<button type="button" class="catch_clipboard" onclick="catchClipBoard(296, 210);" title="Copier le presse-papier"><img src="../img/presse-papier.png"></button>
+			<input class="filechoice" type="file" id="file296" name="file296" accept=".jpg, .jpeg, .png, .fls, .pdf" form="mainform" onchange="checkNewAttachment(296, 0);">
+			<p id="alert296"></p>
+		</div>
+Aucune pièce jointe
+	<button id="cancel296" class="filecancel" onclick="cancel(296);">Annuler les modifications</button>
+	</div>
+	</div>
+	<script>var cor296=0;</script>
+	<button type="button" class="correction" id="corbtn296" onclick="if (cor296==0) {cor296=1; document.getElementById('cor296').removeAttribute('hidden'); this.innerText = 'Masquer la correction'; } else {cor296=0; document.getElementById('cor296').setAttribute('hidden', true); this.innerText = 'Afficher la correction'}">Afficher la correction</button>
+	<div class="correction" id="cor296" hidden=""><pre class="language-python code-container" tabindex="0"><div class="code-logo"><img src="../img/logo_python.png" alt="logo python" title="Python"></div><code class="Python block language-python"><span class="token keyword">def</span> <span class="token function">longueur</span><span class="token punctuation">(</span>ch<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> <span class="token keyword">not</span> ch<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token number">0</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token number">1</span><span class="token operator">+</span>longueur<span class="token punctuation">(</span>ch<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token punctuation">]</span><span class="token punctuation">)</span></code><div class="copy-btn">
+	  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="icon-copy">
+		<rect x="9" y="9" width="12" height="12" rx="2" ry="2"></rect>
+		<path d="M5 15H4a2 2 0 0 1-2-2V4
+				 a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+	  </svg><span>Copier le code</span></div></pre>	</div>
+</fieldset>
+
+	<div id="endPage">
+		<button id="previousButton" title="retour" name="nav" value="activity.prev" form="nav_form"> <img src="../img/previous-next.png"> </button>
+		<button id="nextButton" title="suite" name="nav" value="activity.next" form="nav_form"> <img src="../img/previous-next.png"> </button>
+	</div>
+</main>
+</section></div>
+
+	<div id="at_big">
+		<img src="" id="grandeImage" onclick="mouseOutImg();">
+	</div>
+
+	<footer>
+
+		<div id="footer-left">
+			<a href="https://saint-alyre.net/"><img src="../img/Logo_Saint-Alyre_2025.png" alt="Saint-Alyre"></a>
+		</div>
+		
+		<div id="footer-center">
+			<p>Ce site a été conçu à partir des ressources publiées sur <a href="https://pixees.fr/informatiquelycee/">Pixees</a>
+			   par David ROCHE, et modifié par Géraud LAVEISSIERE (glaveissiere@ac-clermont.fr).</p>
+			<p>Le contenu de ce site est sous licence CC BY SA (sauf mention contraire)</p>
+			<p>Remerciements aux élèves suivants pour leur implication dans le contenu et la conception du site: Baptiste Champion (feuilles de style), Nicholas Saintvil (traductions), Louis Colbert (programmes).</p>
+		</div>
+		
+		<div id="footer-right">
+			<a href="https://creativecommons.fr/"><img src="../img/cc.png" alt="Creative Commons"></a>
+		</div>
+		
+	</footer>
+		
+<div id="unsavedModal">
+    <div class="modal-box">
+        <p>Des modifications non enregistrées ont été détectées.</p>
+
+        <div class="modal-actions">
+            <button id="saveAndLeave">Enregistrer et quitter</button>
+            <button id="leaveWithoutSave">Quitter sans enregistrer</button>
+            <button id="cancelLeave">Annuler</button>
+        </div>
+    </div>
+</div>
+
+
+	
+
+
+ 
+
+</body></html>

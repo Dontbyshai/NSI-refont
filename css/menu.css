@@ -1,0 +1,763 @@
+/*********************************************************************/
+/** MENU GENERAL DE NAVIGATION ***************************************/
+/*********************************************************************/
+/* ============================= */
+/* HEADER NAVIGATION */
+/* ============================= */
+
+nav#headernav{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+
+	padding:20px 35px;
+	background-color:var(--font-color);
+
+	box-shadow:0 0 20px rgba(0,0,0,0.1);
+
+	position:relative;
+	z-index:50;
+}
+
+
+/* ============================= */
+/* MENU PRINCIPAL */
+/* ============================= */
+
+nav#headernav > ul{
+	display:flex;
+	flex:0 0 60%;
+
+	align-items:center;
+	justify-content:space-between;
+	flex-wrap:wrap;
+
+	list-style:none;
+	margin:0;
+	padding:0;
+}
+
+
+/* éléments du menu */
+
+nav#headernav > ul > li{
+	position:relative;
+	margin:0 5px;
+}
+
+
+/* élément actif */
+
+nav#headernav > ul > li.chosen{
+	border-bottom:0.5px solid black;
+}
+
+
+/* ============================= */
+/* BOUTONS DU MENU */
+/* ============================= */
+
+.menu_general_button{
+	background:none;
+	border:none;
+
+	padding:0;
+	margin:0;
+
+	color:black;
+	font-family:"DM Sans", sans-serif;
+	font-size:1em;
+
+	text-decoration:none;
+	text-shadow:none;
+
+	cursor:pointer;
+	transition:0.25s;
+}
+
+
+/* hover */
+
+.menu_general_button:hover{
+	color:var(--hover-color);
+}
+
+
+/* boutons spéciaux */
+
+button.menu_general_button.prof{
+	color:var(--prof-color);
+}
+
+button.menu_general_button.admin{
+	color:var(--admin-color);
+}
+
+
+/* ============================= */
+/* SHORT MENU (COMPTE / LOGOUT) */
+/* ============================= */
+
+nav#headernav ul#shortmenu{
+	display:flex;
+	flex-flow:row nowrap;
+
+	align-items:center;
+	justify-content:space-between;
+
+	flex:0 0 80px;
+
+	height:20px;
+
+	list-style:none;
+	margin:0;
+	padding:0;
+}
+
+nav#headernav ul#shortmenu li{
+	height:20px;
+}
+
+nav#headernav ul#shortmenu img{
+	height:20px;
+}
+	img.avatar{
+		height: 18px;
+		width: 18px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 2px solid var(--main-color);
+		transition: transform 0.3s ease;
+		transform-origin: center center;
+	}
+	img.avatar:hover {
+		transform: scale(2);
+		border-width: 1px;
+	}
+
+/* ============================= */
+/* DROPDOWN MENU */
+/* ============================= */
+
+nav#headernav li.dropdown ul.dropdown_menu{
+
+	display:none;
+	position:absolute;
+
+	top:100%;
+	left:0;
+
+	min-width:190px;
+
+	background:white;
+	border:1px solid rgba(0,0,0,0.08);
+	border-radius:6px;
+
+	box-shadow:0 8px 18px rgba(0,0,0,0.12);
+
+	list-style:none;
+
+	padding:6px 0;
+	margin-top:0;   /* IMPORTANT */
+
+	z-index:1000;
+}
+
+nav#headernav li.dropdown::after{
+	content:"";
+	position:absolute;
+	left:0;
+	right:0;
+	top:100%;
+	height:10px;
+}
+
+nav#headernav li.dropdown > button{
+	cursor:context-menu;
+}
+
+/* reset complet des boutons */
+
+nav#headernav li.dropdown ul.dropdown_menu button{
+
+	all:unset;              /* reset total du style */
+
+	display:block;
+	width:100%;
+
+	padding:10px 16px;
+
+	font-family:"DM Sans", sans-serif;
+	font-size:0.95em;
+
+	color:#333;
+
+	cursor:pointer;
+	box-sizing:border-box;
+}
+
+
+/* hover */
+
+nav#headernav li.dropdown ul.dropdown_menu button:hover{
+
+	background-color:rgba(0,0,0,0.06);
+	color:black;
+}
+
+
+/* séparation optionnelle */
+
+nav#headernav li.dropdown ul.dropdown_menu li + li{
+	border-top:1px solid rgba(0,0,0,0.05);
+}
+
+
+/* apparition */
+
+nav#headernav li.dropdown:hover ul.dropdown_menu{
+	display:block;
+}
+
+/* Effet d'apparition douce */
+nav#headernav li.dropdown ul.dropdown_menu{
+	animation: dropdownFade 0.15s ease-out;
+}
+
+@keyframes dropdownFade{
+	from{
+		opacity:0;
+		transform:translateY(-6px);
+	}
+	to{
+		opacity:1;
+		transform:translateY(0);
+	}
+}
+
+nav#headernav li.dropdown > button::after{
+	content:" ▾";
+	font-size:0.8em;
+	margin-left:4px;
+}
+
+/*********************************************************************/
+/** MENU LATERAL "HAMBURGER" DE NAVIGATION ***************************/
+/*********************************************************************/
+
+section#hamburger{
+	position:fixed;
+	top:20px;
+	width:100%;
+	z-index:20;
+}
+
+
+/* ============================= */
+/* SIDENAV */
+/* ============================= */
+
+nav#sidenav{
+
+	position:fixed;
+	top:0;
+	right:-220px;
+
+	width:220px;
+	height:100%;
+
+	background-color:var(--sidenav-color);
+
+	padding-top:60px;
+
+	transition:right 0.4s ease;
+
+	z-index:50;
+}
+
+
+/* ouverture */
+
+nav#sidenav.active{
+	right:0;
+}
+
+
+/* ============================= */
+/* LISTES */
+/* ============================= */
+
+nav#sidenav ul{
+
+	list-style:none;
+
+	display:flex;
+	flex-direction:column;
+
+	padding:0;
+	margin:0;
+}
+
+
+/* items */
+
+nav#sidenav li{
+	width:100%;
+}
+
+
+/* ============================= */
+/* BOUTONS */
+/* ============================= */
+
+/* reset spécifique aux boutons du sidenav */
+nav#sidenav button.menu_general_button{
+	background:none;
+	border:none;
+	outline:none;
+	box-shadow:none;
+
+	border-radius:0;
+
+	font-family:"DM Sans", sans-serif;
+
+	width:100%;
+	display:block;
+
+	text-align:left;
+
+	cursor:pointer;
+}
+
+nav#sidenav .menu_general_button{
+
+	padding:10px 20px;
+
+	font-size:1em;
+
+	color:black;
+
+	transition:background 0.2s;
+}
+
+nav#sidenav .menu_general_button:hover{
+	background:rgba(0,0,0,0.08);
+}
+
+
+/* hover */
+
+nav#sidenav .menu_general_button:hover{
+	background:rgba(0,0,0,0.08);
+}
+
+
+/* ============================= */
+/* DROPDOWN (version verticale) */
+/* ============================= */
+
+nav#sidenav li.dropdown > button::after{
+	content:" ▾";
+	font-size:0.8em;
+	float:right;
+}
+
+
+/* sous menu */
+
+nav#sidenav li.dropdown ul.dropdown_menu{
+
+	position:static;
+
+	display:block;
+
+	background:rgba(0,0,0,0.04);
+
+	padding:4px 0;
+
+	border:none;
+	box-shadow:none;
+}
+
+nav#sidenav li.dropdown ul.dropdown_menu button{
+
+	font-size:0.8em;
+	background: none;
+	padding:2px 5px 2px 5px;
+	border: none;
+	color:#333;
+}
+
+nav#sidenav li.dropdown ul.dropdown_menu button::before{
+	content:"– ";
+	color:#888;
+}
+
+nav#sidenav li.dropdown ul.dropdown_menu button:hover{
+	background:rgba(0,0,0,0.08);
+}
+
+/* items du sous menu */
+
+nav#sidenav li.dropdown ul.dropdown_menu button{
+
+	padding-left:40px;
+	font-size:0.95em;
+}
+
+
+/* ============================= */
+/* SHORTMENU */
+/* ============================= */
+
+nav#sidenav ul#shortmenu{
+
+	display:flex;
+	flex-direction:row;
+
+	justify-content:space-between;
+	align-items: center;
+	padding:15px 20px;
+}
+
+
+nav#sidenav ul#shortmenu img{
+	height:20px;
+}
+
+
+/* ============================= */
+/* BOUTON FERMETURE */
+/* ============================= */
+
+a#closeBtn{
+
+	position:absolute;
+	top:0;
+	right:20px;
+
+	font-size:36px;
+
+	text-decoration:none;
+	color:black;
+}
+
+
+/* ============================= */
+/* BOUTON OUVERTURE */
+/* ============================= */
+
+a#openBtn{
+
+	position:fixed;
+	top:0;
+	right:0;
+
+	margin:20px;
+
+	padding:4px 10px;
+
+	border-radius:10px;
+	border:2px solid var(--second-color);
+
+	background:var(--input-color);
+
+	opacity:0.8;
+
+	z-index:40;
+}
+
+
+a#openBtn:hover{
+	background:var(--hover-color);
+}
+
+
+/* icône burger */
+
+a#openBtn span#burger-icon span{
+
+	display:block;
+
+	width:35px;
+	height:5px;
+
+	background-color:var(--second-color);
+
+	margin:6px 0;
+
+	border-radius:3px;
+}
+
+
+/*********************************************************************/
+/** BARRES de PROGRESSION et de MENU *********************************/
+/*********************************************************************/
+section.menu {
+  	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: center;
+	align-items: center;	/* vertical */
+	margin: 0;
+	padding: 5px 0 5px 0;
+	z-index: 15;
+	background-color: var(--main-color);
+	margin-left: var(--admin-offset);
+}
+
+	/* BARRES DE MENU PROF ET ADMIN */
+	section.menu.prof, section.menu.admin {
+		padding: 2px 0 2px 0;
+		filter: brightness(1.5);
+	}
+
+	/* Barres de sous-menu (prof et admin) */
+	section.menu.submenu {
+		top: 0px;
+		filter: brightness(1.7);
+	}
+
+		/* BOUTONS PROF ET ADMIN */
+		section.menu.prof button, section.menu.admin button, section.menu.prof select, section.menu.admin select, section.menu.admin span.slider, section.menu.admin input.switch {
+			background-color: var(--main-color);
+			filter: brightness(80%);
+			border: 1px solid var(--input-color);
+			border-radius: 10px;
+			color: var(--font-color);
+			padding: 2px 12px;
+			font-size: .7em;
+		}
+		/************************ Boutons prof et admin survolés */
+		section.menu.prof button:hover, section.menu.admin button:hover, section.menu.prof select:hover, section.menu.admin span.slider:hover {
+			filter: brightness(1.5);
+		}
+		
+		/************************ Bouton et select du sous-menu prof */
+		section.menu.submenu button, section.menu.submenu select, section.menu.submenu input {
+			padding: 1.5px 7px ;
+			margin: 2px 5px;
+			font-size: .6em;
+		}
+		section.menu.submenu select:disabled {
+			filter: brightness(50%);
+		}
+		section.menu.submenu select.blink:enabled {
+		    animation-duration: 0.8s;
+		    animation-name: clignoter;
+		    animation-iteration-count: infinite;
+		    transition: none;
+		}
+		section.menu.submenu select:focus-visible {
+			outline: -webkit-focus-ring-color auto 0px;
+		}
+			/** Design des options des select **/
+			section.menu.submenu select option {
+				background: none;
+			}
+			
+		/************************ Design des boutons en barre liée */
+		section.menu.submenu button.start, section.menu.submenu select.start {
+			border-radius: 10px 0 0 10px;
+			border-left-width: 2px;
+			margin: 2px 0 2px 5px;
+		}
+		section.menu.submenu button.middle, section.menu.submenu select.middle {
+			border-radius: 0px;
+			margin: 2px 0;
+		}
+		section.menu.submenu button.end, section.menu.submenu select.end {
+			border-radius: 0 10px 10px 0;
+			margin: 2px 5px 2px 0; 
+		}
+		
+		/************************ Bouton prof et admin sélectionné */
+		section.menu.prof button.chosen {
+			border-color: var(--prof-color);	
+		}
+		section.menu.admin button.chosen {
+			border-color: var(--admin-color);	
+		}
+			
+		/************************ Design des textarea du sous-menu admin users */
+		section.menu.submenu textarea {
+			background-color: var(--main-color);
+			filter: brightness(80%);
+			border: 1px solid var(--input-color);
+			color: var(--font-color);
+			padding: 1px 3px;
+			border-radius: 10px;
+			margin: 2px 5px 2px 5px; 
+			width: 200px;
+			font-size: 0.8em;
+			height: 13px;
+			box-sizing: content-box;
+		}
+		
+		/************************ Design des switch dans la barre admin de sauvegarde */
+		section.menu.submenu.admin {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+			section.menu.submenu.admin label.field {
+			}
+			section.menu.submenu.admin label.switch {
+				display: inline-flex;
+				flex-flow: row nowrap;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				background-color: var(--main-color);
+				filter: brightness(80%);
+				border: 1px solid var(--input-color);
+				border-radius: 7px;
+				color: var(--font-color);
+				padding: 1.5px 7px;
+				font-size: 0.6em;
+				cursor: pointer;
+				transition: filter 0.3s;
+				margin: 2px 5px;
+				line-height: 1;
+			}
+				section.menu.submenu.admin label.switch:hover {
+					filter: brightness(1.1);
+				}
+
+				/* input masqué */
+				section.menu.submenu.admin label.switch input {
+					display: none;
+				}
+
+				/* slider (le switch lui-même) */
+				section.menu.submenu.admin label.switch span.slider {
+					position: relative;
+					width: 0px;
+					height: 5px;
+					background-color: var(--input-color);
+					border-radius: 7px;
+					cursor: pointer;
+					transition: background-color 0.3s;
+					flex-shrink: 0;
+				}
+					section.menu.submenu.admin label.switch span.slider::before {
+						content: "";
+						position: absolute;
+						width: 7px;
+						height: 7px;
+						left: 1px;
+						top: 1px;
+						border-radius: 50%;
+						background-color: var(--font-color);
+						transition: transform 0.3s;
+					}
+
+				/* état activé */
+				section.menu.submenu.admin label.switch input:checked + span.slider {
+					background-color: var(--admin-color);
+				}
+					section.menu.submenu.admin label.switch input:checked + span.slider::before {
+						transform: translateX(14px);
+					}
+
+
+/* BOUTONS DE CONTROLE JAVASCRIPT */
+section#menu_prof button.prof.js, section#menu_prof_activites button.prof.js {
+	display: flex;
+	align-items: center;
+	background-color: var(--input-color);
+}
+	section#menu_prof button.prof.js input, section#menu_prof_activites button.prof.js input {
+		margin: 0 2px 0 0;
+	}
+
+/* BOUTON DE SAUVEGARDE */
+section.menu button#save_button {
+	background-color: var(--second-color);
+	padding: 2px 12px;
+	border: 1px solid var(--second-color);
+	font-size: .6em;
+	/*margin: 2px 5px 2px 5px;*/
+	margin: auto 5px;	
+}
+	section.menu.submenu button#save_button {
+		padding: 1px 7px;
+		height: 15px;
+	}
+	
+
+
+/* Bouton d'application de l'IA */
+#IA_batch {
+	background-color: var(--ai-color);
+}
+
+
+
+#menu_progression div.part {
+	display: flex;
+	flex-flow: row nowrap;
+	justify-content: center;
+}
+#menu_progression button.progress {
+	font-size: .6em;
+	border-radius: 0px;
+	margin: 5px 0;
+	border-style: solid;
+	border-width: 2px 0;
+	background-color: var(--input-color);
+	border-color: var(--progress-color);
+	filter: brightness(0.8);
+}
+	#menu_progression button.progress.start {
+		border-top-left-radius: 10px;
+		border-bottom-left-radius: 10px;
+		border-left-width: 2px;
+		margin-left: 5px;
+	}
+	#menu_progression button.progress.end {
+		border-top-right-radius: 10px;
+		border-bottom-right-radius: 10px;
+		border-right-width: 2px;
+		margin-right: 5px;
+	}
+	#menu_progression button.progress.tp {
+		background-color: var(--tp-color);
+		border-color: var(--tp-color);
+		color: var(--font-color);
+	}
+	#menu_progression button.progress.pyLesson {
+		border-radius: 10px;
+		margin: 5px 5px;
+	}
+	#menu_progression button.progress.bilan {
+		background-color: var(--bilan-color);
+		border-color: var(--bilan-color);
+		color: black;
+	}
+	#menu_progression button.progress.done {
+		background-color: var(--second-color);
+		border-color: var(--second-color);
+		color: black;
+	}
+		#menu_progression button.progress.done.eval, #menu_progression button.progress.done.eval_ai {
+			--note: 0;
+			background: linear-gradient(to right top, var(--done-color) 0 calc(var(--note) * 20%), var(--input-color) calc(var(--note) * 20%) 100%);
+			border-color: var(--done-color);
+			color: black;
+		}
+	#menu_progression button.progress.chosen {
+		border-color: var(--font-color);
+		border-style: inset;
+		filter: brightness(1);
+	}
+	#menu_progression button.progress.allegement {
+		background-color: var(--allegement-color);
+	}
+	#menu_progression button.progress:hover {
+		background-color: var(--hover-color);
+		border-color: var(--hover-color);
+	}
+

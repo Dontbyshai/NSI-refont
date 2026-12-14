@@ -1,0 +1,598 @@
+/*********************************************************************/
+/** COMMANDES CSS GENERALES ******************************************/
+/*********************************************************************/
+
+/** FONTS ************************************************************/
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans&display=swap');
+@import url('https://fonts.cdnfonts.com/css/a-big-deal');
+
+/** PALETTE DE COULEURS **********************************************/
+/** Lien: https://coolors.co/palette/0d3b66-faf0ca-f4d35e-ee964b-f95738
+/*********************************************************************/
+
+:root {
+    --main-color: #282b30;		/* ou #16212B; */
+    --second-color: #7289da;	/* Boutons */
+    --third-color: #EE964B;
+    --font-color: #F1F1F1;
+    --input-color: #424549;
+    --black-color: #1e2124;
+	--admin-color: #577399;		/* Couleur d'admin */
+	--progress-color: #5ad795;	/* Boutons de progression */
+	--sidenav-color: #e8e8e8;	/* Couleur de fond de la navigation hamburger */
+	--menu-color: #818181;
+	--deconnexion-color: #F71C1C;	/* Bouton de déconnexion */
+	--hover-color: #A9A9A9;		/* Survol des boutons et des liens */
+	--link-color: lightgrey;	/* Liens */
+	--done-color: lightgreen;	/* Items parcourus */
+	--tp-color: darkslategray;	/* Couleur des boutons de progression tp */
+	--bilan-color: lightblue;	/* Couleur des boutons de progression bilan */
+	--allegement-color: var(--input-color);	/* Boutons d'activité allégée*/
+	--premiere-color: #26474E;	/* Couleur de fond pour les élèves de première */
+	--terminale-color: #226D68;	/* Couleur de fond pour les élèves de terminale */
+	--prof-color: chartreuse;	/* Couleur de prof  */
+	--invite-color: grey;		/* Couleur des invités  */
+	--ai-color: #4C3296;		/* Couleur de Gemini */
+	--ai-color-gradient: linear-gradient(135deg, #ff4b1f 0%, #ddff4b 40%, #4c3296 100%);
+}
+
+:root {
+	--admin-offset:0px;
+}
+
+:root {
+    --code-font-family: "Fira Code", Consolas, Monaco, monospace;
+    --code-font-size: 12px;
+    --code-line-height: 1.4;
+}
+
+/** ANIMATIONS *******************************************************/
+@keyframes clignoter {
+	0%   { opacity:1; }
+	40%  { opacity:0; }
+	100% { opacity:1; }
+}
+
+/*********************************************************************/
+/** BODY *************************************************************/
+/*********************************************************************/
+body {
+    font-family: "DM sans", sans-serif;
+    background-color: var(--main-color);
+    color: var(--font-color);
+    margin: 0;
+	width: 100%;
+}
+
+/*********************************************************************/
+/** LAYOUT PRINCIPAL *************************************************/
+/*********************************************************************/
+div#layout {
+	display: flex;
+	margin-left: var(--admin-offset);
+    transition: margin-left 0.25s ease;
+}
+
+/*********************************************************************/
+/** CORPS (LEFT CONSOLE + RIGHT MAIN) ********************************/
+/*********************************************************************/
+section#corps {
+	flex: 1;		/* Prend l'espace restant */
+	min-width: 0;	/* CRUCIAL pour éviter les débordements */
+    display: flex;
+    position: relative;
+	align-items: flex-start;	/* Alignement de la console et du main en haut de page */
+	padding: 0;
+}
+
+
+/*********************************************************************/
+/** MAIN RIGHT PART **************************************************/
+/*********************************************************************/
+main {
+	display: flex;
+	flex-direction: column;
+	padding: 10px;
+	flex: 1 1 100%;
+    min-width: 0;	/* Permet la réduction */
+}
+
+/*********************************************************************/
+/** CONSOLE LEFT PART ************************************************/
+/*********************************************************************/
+section#console {
+	margin: 36px 24px 0 10px;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 63px;
+	align-self: flex-start;
+	z-index: 1;
+	max-width: 250px;
+}
+section#console.eval, section#console.modif {
+	top: 10px;
+	z-index: 3;
+}
+	/** Titre de la console **/
+	section#console div#console_title {
+		margin: 20px 0 20px 0;
+	}
+		section#console div#console_title p {
+			word-break: normal;
+		}
+		/** Message de sauvegarde **/
+		section#console div#console_title div#console_message {
+			font-size: 0.7em;
+			opacity: 0.8;
+		}
+	/** Header de la console **/
+	section#console div#console_head {
+	}
+
+	/** Arborescence de la console de modification **/
+	section#console.modif ul#arborescence {
+		--spacing: 1.5rem;
+		--radius: 7px;
+		--marker-bg-default: var(--font-color);
+		/*--marker-bg-haschild: #6b9abb;*/
+		line-height: 1.2rem;
+		font-size: 0.7em;
+		padding: 0;
+	}
+		section#console.modif ul#arborescence li {
+			display: block;
+			position: relative;
+			padding-left: calc(2 * var(--spacing) - var(--radius) - 2px);
+		}
+			section#console.modif ul#arborescence li button {
+				font-size: 0.8em;
+				color: var(--font-color);
+				border: 0px;
+				border-radius: 0;
+				background-color: transparent;
+				padding: 0;
+				margin: 0;
+			}
+				section#console.modif ul#arborescence li button.delete_item:hover,
+				section#console.modif ul#arborescence li button.move_item:hover {
+					filter: brightness(300%);
+				}
+			section#console.modif ul#arborescence li button.chosen {
+				color: var(--prof-color);
+				font-size: 1em;
+			}
+			/* Taille des images des boutons move et delete */
+			section#console.modif ul#arborescence li button img {
+				height: 1.2em;
+			}
+			section#console.modif ul#arborescence li button.organize_act {
+				background-color: var(--second-color);
+				border-radius: 4px;
+				padding: 1px 4px;
+			}
+		section#console.modif ul#arborescence ul {
+			margin-left: calc(var(--radius) - var(--spacing));
+			padding-left: 0;
+		}
+			section#console.modif ul#arborescence ul div.new_item {
+				margin-left: 5px;
+			}
+				section#console.modif ul#arborescence ul div.new_item span {
+					font-size: 1.5em;
+				}
+				section#console.modif ul#arborescence ul div.new_item button.new_item_btn {
+					background-color: var(--second-color);
+					font-size: 0.8em;
+					border-radius: 4px;
+					padding: 1px 4px;
+					cursor: pointer;
+				}
+			section#console.modif ul#arborescence ul button.item_destination {
+				width: 100%;
+				display: block;
+				height: 1px;
+				background-color: var(--main-color);
+			}
+				section#console.modif ul#arborescence ul button.item_destination.focus {
+					height: 5px;
+					background-color: var(--second-color);
+				}
+			section#console.modif ul#arborescence ul li {
+				border-left: 2px solid var(--font-color);
+			}
+			section#console.modif ul#arborescence ul li div#item-toolbox{
+				display: inline;
+			}
+			section#console.modif ul#arborescence ul li:last-child {
+				border-color: transparent;
+			}		
+			section#console.modif ul#arborescence ul li::before {
+				content: "";
+				display: block;
+				position: absolute;
+				top: calc(var(--spacing) / -2 - 3px);
+				left: -1.5px;
+				width: calc(var(--spacing) + 2px);
+				height: calc(var(--spacing) + 1px);
+				border: solid var(--font-color);
+				border-width: 0 0 2px 2px;
+			}
+				section#console.modif ul#arborescence ul li.focus::before {
+					top: calc(var(--spacing) / -2 - 10px);
+					height: calc(var(--spacing) + 8px);
+				}
+		section#console.modif ul#arborescence summary {
+			display: block;
+			cursor: pointer;
+		}
+		section#console.modif ul#arborescence summary.chosen {
+			color: var(--prof-color);
+		}
+		section#console.modif ul#arborescence summary::marker,
+		section#console.modif ul#arborescence summary::-webkit-details-marker {
+			display: none;
+		}
+		section#console.modif ul#arborescence summary:focus {
+			outline: none;
+		}
+		section#console.modif ul#arborescence summary:focus-visible {
+			outline: 1px dotted #000;
+		}
+		section#console.modif ul#arborescence li::after,
+		section#console.modif ul#arborescence summary::before {
+			content: "";
+			display: block;
+			position: absolute;
+			top: calc(var(--spacing) / 2 - var(--radius) - 1.5px);
+			left: calc(var(--spacing) - var(--radius) - 1px);
+			width: calc(2 * var(--radius));
+			height: calc(2 * var(--radius));
+			border-radius: 3px;
+			background: var(--font-color);
+			font-size: 1.5em;
+		}
+		section#console.modif ul#arborescence li.items::after {
+			line-height: calc(2 * var(--radius));
+			text-align: center;
+			font-size: 1.2em;
+		}
+		section#console.modif ul#arborescence li.items.section::after,
+		section#console.modif ul#arborescence li.items.subsection::after,
+		section#console.modif ul#arborescence li.items.bilan::after,
+		section#console.modif ul#arborescence li.items.tp::after		{
+			background-color: var(--prof-color);
+			color: var(--main-color);
+		}
+		section#console.modif ul#arborescence li.items.section::after { content: "S"; }
+		section#console.modif ul#arborescence li.items.bilan::after { content: "B"; }
+		section#console.modif ul#arborescence li.items.tp::after { content: "tp"; }
+		section#console.modif ul#arborescence li.items.subsection::after { content: "s"; }
+		
+		section#console.modif ul#arborescence li.items.paragraph::after, 
+		section#console.modif ul#arborescence li.items.ul::after,
+		section#console.modif ul#arborescence li.items.ol::after,
+		section#console.modif ul#arborescence li.items.figure::after, 
+		section#console.modif ul#arborescence li.items.video::after, 
+		section#console.modif ul#arborescence li.items.table::after,
+		section#console.modif ul#arborescence li.items.teamrecap::after		{
+			background-color: var(--input-color);
+		}
+			section#console.modif ul#arborescence li.items.paragraph::after { content: "P"; }
+			section#console.modif ul#arborescence li.items.ul::after, section#console.modif ul#arborescence li.items.ol::after { content: "L"; }
+			section#console.modif ul#arborescence li.items.figure::after { content: "I"; }
+			section#console.modif ul#arborescence li.items.video::after { content: "V"; }
+			section#console.modif ul#arborescence li.items.table::after { content: "T"; }
+			section#console.modif ul#arborescence li.items.teamrecap::after { content: "R"; }
+			section#console.modif ul#arborescence li.items.short_description::after, section#console.modif ul#arborescence li.items.long_description::after, section#console.modif ul#arborescence li.items.distribution::after, section#console.modif ul#arborescence li.items.specification::after, section#console.modif ul#arborescence li.items.report::after { content: "Te"; }
+		
+		section#console.modif ul#arborescence li.items.code::after {
+			background-color: lightgray;
+			color: var(--main-color);
+		}
+			section#console.modif ul#arborescence li.items.code::after { content: "C"; }
+
+		section#console.modif ul#arborescence li.items.step::after {
+			background-color: lightgreen;
+			color: var(--main-color);
+		}
+			section#console.modif ul#arborescence li.items.step::after { content: "S"; }
+			
+		section#console.modif ul#arborescence li.items.problem::after {
+			background-color: green;
+			color: var(--font-color);
+		}
+			section#console.modif ul#arborescence li.items.problem::after { content: "P"; }
+
+		section#console.modif ul#arborescence li.items.textarea::after,
+		section#console.modif ul#arborescence li.items.textfile::after,
+		section#console.modif ul#arborescence li.items.fileonly::after,
+		section#console.modif ul#arborescence li.items.exercice::after,
+		section#console.modif ul#arborescence li.items.short_description::after,
+		section#console.modif ul#arborescence li.items.long_description::after,
+		section#console.modif ul#arborescence li.items.distribution::after,
+		section#console.modif ul#arborescence li.items.specification::after,
+		section#console.modif ul#arborescence li.items.report::after {
+			background-color: var(--second-color);
+			color: var(--font-color);
+		}
+			section#console.modif ul#arborescence li.items.textarea::after { content: "T"; }
+			section#console.modif ul#arborescence li.items.textfile::after { content: "tf"; }
+			section#console.modif ul#arborescence li.items.fileonly::after { content: "F"; }
+			section#console.modif ul#arborescence li.items.exercice::after { content: "E"; }
+		
+		section#console.modif ul#arborescence li.items.pythonZone::after {
+			background-color: var(--main-color);
+			background-image: url("/img/logo_python.png");
+			background-size: contain;
+			color: var(--main-color);
+			border: 1px solid var(--font-color);
+		}
+		
+		section#console.modif ul#arborescence li.items.final::after {
+			display: none;
+		}
+			section#console.modif ul#arborescence li.items.final button {
+				background-color: var(--second-color);
+				font-size: 0.8em;
+				border-radius: 4px;
+				padding: 1px 4px;
+				color: var(--font-color);
+			}
+
+		section#console.modif ul#arborescence summary::before {
+			content: "+";
+			z-index: 1;
+			background: var(--second-color);
+			color: var(--font-color);
+			line-height: calc(2 * var(--radius));
+			text-align: center;
+		}
+			section#console.modif ul#arborescence details[open] > summary::before {
+				content: "−";
+			}
+
+	/** Zone de saisie des commentaires **/
+	section#console div#console_remark{
+		margin: 15px 0 0 0;
+	}
+
+/*********************************************************************/
+/** SCROLL BAR *******************************************************/
+/*********************************************************************/
+/* width */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+/* Track */
+::-webkit-scrollbar-track {
+	background-color: var(--main-color);
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+	background: #0C1117; 
+	border-radius: 10px;
+}
+
+/*********************************************************************/
+/** GENERIC HTML *****************************************************/
+/*********************************************************************/
+
+/** Titres d'arrivée sur les pages ***********************************/
+h2 {
+    text-align: left;
+}
+h2.login {
+	text-align: center;
+}
+img#logo_nsi {
+	position: absolute;
+}
+
+/** Liens hypertext **/
+a {
+	color: var(--link-color);
+}
+	a:hover, a:active {
+		color: var(--hover-color);
+	}
+	
+/** Listes **/
+p.p_ul, p.p_ol {
+	margin-block-end: 0;
+	margin-bottom: 0;
+}
+ul, ol {
+	margin-top: auto;
+	margin-bottom: auto;
+}
+	
+/** Tables **/
+p.table {
+	margin-bottom: 10px;
+}
+table {
+	max-width: 100%;
+	border-collapse: collapse;
+	margin: 0 auto;
+	background-color: var(--input-color);
+}
+	thead {
+		background-color: silver;
+	}
+		th, td {
+			text-align: center;
+			border: 1px solid black;
+			padding-left: 5px;
+		}
+
+
+/*********************************************************************/
+/** SPECIFIC *********************************************************/
+/*********************************************************************/
+.important {
+	font-weight: 500;
+	color: lightblue;
+}
+.underlined {
+	text-decoration: underline;
+}
+.italic {
+	font-style: italic;
+}
+
+/* Corrigé des items */
+.correction {
+	color: var(--done-color);
+	font: 0.8em "Trebuchet MS",Arial,sans-serif;
+}
+
+/* Evaluation IA */
+.correction_ai {
+	color: var(--font-color);
+	background-color: var(--ai-color);
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+/* Appréciations du prof */
+.appreciation {
+	color: var(--prof-color);
+	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+}
+
+/*********************************************************************/
+/** BOUTONS & SELECTEURS DE FICHIERS *********************************/
+/*********************************************************************/
+button, input::file-selector-button {
+	padding: 6px 12px;
+	background-color: var(--second-color);
+	color: var(--font-color);
+	border: 3px solid var(--second-color);
+	border-radius: 10px;
+	cursor: pointer;
+	margin: 2px 5px;
+	transition: filter 0.2s, transform 0.2s;
+}
+	button:hover, input::file-selector-button:hover {
+		filter: brightness(0.7);
+	}
+	button:disabled{
+		filter: brightness(0.5);
+		cursor: not-allowed !important;
+	}
+	input[type="file"]::file-selector-button:disabled {
+		filter: brightness(0.5);
+		cursor: not-allowed !important;
+	}
+
+	/* Animation du bouton de sauvegarde */
+	@keyframes savePulse {
+		0% { box-shadow: 0 0 0 0 rgba(114, 137, 218, 0);	}
+		50% { box-shadow: 0 0 0 8px rgba(114, 137, 218, 0.35); }
+		100% { box-shadow: 0 0 0 0 rgba(114, 137, 218, 0); }
+	}
+	button#save_button.save-pulse {
+		animation: savePulse 0.8s ease-out;
+		filter: none !important;
+	}
+
+/******************************************/
+/** A ETUDIER SERIEUSEMENT **/
+
+.bottom {
+	display: flex;
+}
+
+
+
+
+/************************************************/
+/** pop up d'avertissement de sauvegarde non faite
+/************************************************/
+
+/* Overlay */
+#unsavedModal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 99999;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* Boîte centrale */
+#unsavedModal .modal-box {
+    background: var(--black-color);
+    color: var(--font-color);
+
+    padding: 24px;
+    border-radius: 8px;
+
+    width: 90%;
+    max-width: 420px;
+
+    border: 1px solid var(--input-color);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+
+    font-size: 14px;
+}
+
+/* Texte */
+#unsavedModal .modal-box p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    text-align: left;
+    opacity: 0.9;
+}
+
+/* Boutons */
+#unsavedModal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Reset + style */
+#unsavedModal button {
+    all: unset;
+    cursor: pointer;
+
+    padding: 8px 14px;
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    border: 1px solid var(--input-color);
+    background: transparent;
+    color: var(--font-color);
+
+    transition: all 0.15s ease;
+}
+
+/* Hover léger */
+#unsavedModal button:hover {
+    border-color: var(--second-color);
+    color: var(--second-color);
+}
+
+/* Bouton principal (enregistrer) */
+#unsavedModal #saveAndLeave {
+    border-color: var(--second-color);
+}
+
+/* Focus (accessibilité propre) */
+#unsavedModal button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(114, 137, 218, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    #unsavedModal .modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
