@@ -85,4 +85,4 @@ C'est tout. Il n'y a rien d'autre à changer.
 - `preview/index.html` : la page « Ancien site / Nouveau site » de l'aperçu.
 - `pages/` et `pages-publiques/` : copies HTML anonymisées des pages, pour les essais.
 - `img/photos/Utilisateurs/avatar.png` : avatar neutre pour les copies.
-- `docs/logo/` : les 3 propositions de logo (A est utilisé).
+- `docs/logo/` : les 3 propositions de logo (C « Silhouette » est utilisé, choix de Shaï).
