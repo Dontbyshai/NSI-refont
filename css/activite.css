@@ -15,11 +15,12 @@ div.Act {
 	background-color: var(--card);
 	border: 1px solid var(--line);
 	border-radius: var(--r-card);
-	transition: border-color .15s, background-color .15s;
+	transition: border-color var(--t-fast), box-shadow var(--t-med) var(--ease);
 }
 div.Act:hover {
 	background: var(--card);
 	border-color: var(--line-strong);
+	box-shadow: var(--shadow-sm);
 }
 	div.Act > button.activite {
 		background-color: var(--bilan-color);
@@ -34,7 +35,10 @@ div.Act:hover {
 		text-align: left;
 		flex: 0 0 220px;
 		color: var(--text);
-		transition: border-color .15s, box-shadow .15s;
+		transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast) var(--ease);
+	}
+	div.Act > button.activite:not(:disabled):active {
+		transform: scale(.97);
 	}
 	div.Act > button.activite:hover {
 		background-color: var(--bilan-color);
@@ -51,7 +55,7 @@ div.Act:hover {
 			border-left-color: var(--accent);
 		}
 		div.Act > button.activite.Term {
-			border-left-color: var(--admin-color);
+			border-left-color: var(--brand-red);
 		}
 		div.Act > button.activite.opened {
 			background-color: var(--bilan-color);
@@ -120,11 +124,18 @@ div#endPage {
 			background-color: var(--bg);
 			opacity: .55;
 		}
+		/* La flèche previous-next.png est remplacée par un chevron au trait,
+		   de la couleur du thème (le bouton "suite" est retourné en miroir) */
 		div#endPage > button > img {
-			height: 26px;
-			width: 26px;
-			/* la flèche d'origine est bleu-violet : on la ramène vers le vert-bleu du site */
-			filter: hue-rotate(-52deg) saturate(1.2) brightness(.78);
+			display: none;
+		}
+		div#endPage > button::before {
+			content: "";
+			width: 30px;
+			height: 30px;
+			background-color: var(--accent);
+			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14.5 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14.5 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
 		}
 	div#endPage > h3 {
 		flex: 1 0 auto;

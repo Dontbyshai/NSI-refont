@@ -17,15 +17,20 @@ nav#headernav {
 	height: 64px;
 	padding: 0 24px;
 	background-color: var(--side-bg);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	backdrop-filter: saturate(180%) blur(20px);	/* matériau translucide */
 	border-bottom: 1px solid var(--line);
 	position: relative;
 	z-index: 50;
 }
+/* Logo (img/logo.svg, une seule couleur) : inversé en mode sombre */
 nav#headernav > img {
-	height: 34px;
+	height: 32px;
 	width: auto;
 	flex: none;
 	filter: var(--icon-filter);
+	object-fit: cover;
+	object-position: left center;
 }
 nav#headernav ul {
 	list-style: none;
@@ -63,7 +68,10 @@ nav#headernav li {
 	text-shadow: none;
 	white-space: nowrap;
 	cursor: pointer;
-	transition: background-color .15s, color .15s;
+	transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.menu_general_button:active {
+	transform: scale(.97);
 }
 .menu_general_button:hover {
 	background-color: var(--raised);
@@ -87,14 +95,28 @@ nav li.chosen > .menu_general_button {
 	-webkit-mask: var(--ico) center / contain no-repeat;
 	mask: var(--ico) center / contain no-repeat;
 }
-.menu_general_button[value="menu.home"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
-.menu_general_button[value="menu.ressources"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E"); }
-.menu_general_button[value="menu.activities:normal"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 13l2 2 4-4'/%3E%3C/svg%3E"); }
-.menu_general_button[value="menu.activities:python"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E"); }
-.menu_general_button[value="menu.activities:projet"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 8l10 5 10-5z'/%3E%3Cpath d='m2 13 10 5 10-5'/%3E%3C/svg%3E"); }
-.menu_general_button[value="menu.wall"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+/* Jeu d'icônes au trait, dans l'esprit des SF Symbols (dessinées pour ce site) */
+:root {
+	--ico-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5H5.5A1.5 1.5 0 0 1 4 19z'/%3E%3C/svg%3E");
+	--ico-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.6C10.2 5.3 7.6 4.7 4 4.9v13.2c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.9c-3.6-.2-6.2.4-8 1.7zM12 6.6v13.2'/%3E%3C/svg%3E");
+	--ico-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.2 12 4.8l9.5 4.4-9.5 4.4zM6.5 11.1v4.6c0 1.5 2.5 3.1 5.5 3.1s5.5-1.6 5.5-3.1v-4.6M21.5 9.2v5.3'/%3E%3C/svg%3E");
+	--ico-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5M13.4 5.5l-2.8 13'/%3E%3C/svg%3E");
+	--ico-cube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2 19.8 7.6v8.8L12 20.8l-7.8-4.4V7.6zM4.2 7.6 12 12l7.8-4.4M12 12v8.8'/%3E%3C/svg%3E");
+	--ico-bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.6 17.8h4.8M10.4 20.6h3.2M12 3.4a5.8 5.8 0 0 0-3.4 10.5c.6.5 1 1.3 1 2.1v.2h4.8V16c0-.8.4-1.6 1-2.1A5.8 5.8 0 0 0 12 3.4z'/%3E%3C/svg%3E");
+	--ico-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.4c0-1.1.9-2 2-2h3.8l2 2.2h7.2c1.1 0 2 .9 2 2v7.8c0 1.1-.9 2-2 2h-13c-1.1 0-2-.9-2-2z'/%3E%3C/svg%3E");
+	--ico-logout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 4.5h-7A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5h7M10 12h10.5M17.2 8.6 20.6 12l-3.4 3.4'/%3E%3C/svg%3E");
+	--ico-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 6 6 6-6 6'/%3E%3C/svg%3E");
+	--ico-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z'/%3E%3C/svg%3E");
+	--ico-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'/%3E%3C/svg%3E");
+}
+.menu_general_button[value="menu.home"] { --ico: var(--ico-home); }
+.menu_general_button[value="menu.ressources"] { --ico: var(--ico-book); }
+.menu_general_button[value="menu.activities:normal"] { --ico: var(--ico-cap); }
+.menu_general_button[value="menu.activities:python"] { --ico: var(--ico-code); }
+.menu_general_button[value="menu.activities:projet"] { --ico: var(--ico-cube); }
+.menu_general_button[value="menu.wall"] { --ico: var(--ico-bulb); }
 .menu_general_button[value="menu.account"]::before { display: none; }
-.nsi-folder-btn { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
+.nsi-folder-btn { --ico: var(--ico-folder); }
 
 /* ============================= */
 /* COMPTE / DECONNEXION */
@@ -117,9 +139,18 @@ nav ul#shortmenu img {
 	height: 20px;
 	display: block;
 }
-nav ul#shortmenu a#deconnexion img {
-	filter: var(--icon-filter);
-	opacity: .85;
+/* deconnexion.png est remplacée par une icône au trait (même dessin que les autres) */
+nav a#deconnexion img {
+	display: none;
+}
+nav a#deconnexion::before {
+	content: "";
+	flex: none;
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask: var(--ico-logout) center / contain no-repeat;
+	mask: var(--ico-logout) center / contain no-repeat;
 }
 nav ul#shortmenu a#deconnexion:hover {
 	background-color: var(--neg-wash);
@@ -168,8 +199,8 @@ nav li.nsi-folder {
 	width: 14px;
 	height: 14px;
 	background-color: var(--text-3);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: var(--ico-chevron) center / contain no-repeat;
+	mask: var(--ico-chevron) center / contain no-repeat;
 	transform: rotate(90deg);
 	transition: transform .2s;
 }
@@ -235,22 +266,17 @@ button.nsi-theme-toggle:hover {
 }
 button.nsi-theme-toggle::before {
 	content: "";
-	width: 16px;
-	height: 16px;
+	width: 18px;
+	height: 18px;
 	flex: none;
 	background-color: currentColor;
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: var(--ico-theme, var(--ico-moon)) center / contain no-repeat;
+	mask: var(--ico-theme, var(--ico-moon)) center / contain no-repeat;
 }
-:root[data-theme="dark"] button.nsi-theme-toggle::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
-}
+/* En mode sombre, le bouton propose le soleil (revenir au clair) */
+:root[data-theme="dark"] { --ico-theme: var(--ico-sun); }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) button.nsi-theme-toggle::before {
-		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
-		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
-	}
+	:root:not([data-theme="light"]) { --ico-theme: var(--ico-sun); }
 }
 /* Sur la page de connexion : en haut à droite */
 body > button.nsi-theme-toggle {
@@ -839,8 +865,8 @@ section.menu button#save_button {
 	}
 	nav#headernav > img {
 		align-self: flex-start;
-		height: 30px;
-		margin: 0 10px 24px;
+		height: 34px;
+		margin: 2px 8px 24px;
 	}
 	nav#headernav > ul:not(#shortmenu) {
 		flex-direction: column;
@@ -888,11 +914,6 @@ section.menu button#save_button {
 	nav#headernav ul#shortmenu a#deconnexion::after {
 		content: "Déconnexion";
 	}
-	nav#headernav ul#shortmenu a#deconnexion img {
-		height: 18px;
-		width: 28px;
-		object-fit: contain;
-	}
 	nav#headernav > .nsi-theme-toggle {
 		margin: 8px 0 0 0;
 		justify-content: flex-start;
@@ -920,10 +941,11 @@ section.menu button#save_button {
 		width: var(--rail);
 		padding: 16px 10px;
 	}
+	/* Rail : on ne garde que le portrait (partie gauche du logo) */
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > img {
-		width: 44px;
-		height: auto;
-		margin: 0 0 20px 0;
+		width: 34px;
+		height: 34px;
+		margin: 2px 0 24px 0;
 		align-self: center;
 	}
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav > ul:not(#shortmenu)::before {
@@ -974,7 +996,8 @@ section.menu button#save_button {
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover > img,
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within > img {
 		align-self: flex-start;
-		margin: 0 10px 20px;
+		width: auto;
+		margin: 2px 8px 24px;
 	}
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:hover .menu_general_button,
 	:is(body.nsi-activite, body:has(#menu_progression)) nav#headernav:focus-within .menu_general_button,

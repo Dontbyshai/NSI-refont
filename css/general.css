@@ -1,78 +1,97 @@
 /*********************************************************************/
-/** SITE NSI ALKHWARIZMIQUE : STYLE GENERAL (version moderne, clair) **/
-/** Palette et typo inspirées de HQ / NotiaNote : un seul accent      **/
-/** vert-bleu, cartes blanches sur fond gris froid, rayons 8 / 12 px. **/
+/** SITE NSI ALKHWARIZMIQUE : STYLE GÉNÉRAL (refonte v3)             **/
+/** Esprit Apple (Human Interface Guidelines) : police du système,    **/
+/** surfaces claires, coins arrondis, matériaux translucides.         **/
+/** Couleurs : bleu et rouge de l'Institution Saint-Alyre.            **/
 /** Seul le CSS change : mêmes noms de classes, d'id et de variables. **/
 /*********************************************************************/
 
-/** POLICES (Google Fonts via @import ; sinon polices du système) ****/
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
-
-/** PALETTE ***********************************************************/
+/** JETONS DE DESIGN *************************************************/
 /* Thème clair par défaut. Thème sombre : automatique si l'appareil est
    en mode sombre (prefers-color-scheme), ou forcé par l'attribut
-   data-theme="dark" / "light" sur <html> (posé par js/refonte.js). */
+   data-theme="dark" / "light" sur <html> (posé par js/refonte.js).
+   Le bloc sombre est écrit deux fois (media query + attribut) : le CSS
+   ne permet pas de partager un même bloc entre les deux. */
 :root {
-	--bg: #f5f7fa;
+	/* Surfaces et texte */
+	--bg: #f5f5f7;
 	--card: #ffffff;
-	--raised: #eceff4;
-	--side-bg: #fbfcfd;
-	--text: #111827;
-	--text-2: #4b5565;
-	--text-3: #626b7f;
-	--line: rgba(17, 24, 39, .09);
-	--line-strong: rgba(17, 24, 39, .18);
-	--accent: #0f766e;
-	--accent-ink: #0b5a54;
-	--accent-wash: #e7f1f0;
+	--raised: #efeff4;			/* remplissage des champs et boutons neutres */
+	--side-bg: rgba(251, 251, 253, .8);	/* matériau translucide du menu */
+	--text: #1d1d1f;
+	--text-2: #515154;
+	--text-3: #6e6e73;
+	--line: rgba(0, 0, 0, .08);
+	--line-strong: rgba(0, 0, 0, .16);
+
+	/* Couleurs Saint-Alyre */
+	--accent: #1f48c5;			/* bleu : actions, sélection, progression */
+	--accent-ink: #163a9f;
+	--accent-wash: #ebf0fc;
 	--on-accent: #ffffff;
-	--pos: #16794a;
-	--pos-ink: #0f5a2a;
-	--pos-wash: #e8f5ee;
-	--pos-line: #9fd2b5;
-	--neg: #c42b2b;
-	--neg-ink: #8c1f1f;
-	--neg-wash: #fbeaea;
-	--neg-line: #e5a3a3;
-	--warn: #9a5b06;
+	--brand-red: #d70f1e;		/* rouge : marque, alertes, détails */
+
+	/* Sens (pas de vert : "réussi" = bleu, "erreur" = rouge) */
+	--pos: #1f48c5;
+	--pos-ink: #163a9f;
+	--pos-wash: #ebf0fc;
+	--pos-line: #a9bff0;
+	--neg: #c8102e;
+	--neg-ink: #9a0c23;
+	--neg-wash: #fcebee;
+	--neg-line: #f0a9b5;
+	--warn: #a05a00;
 	--ai-wash: #fbf3e6;
 	--admin-wash: #e9eef6;
 	--admin-ink: #2a4468;
-	--prof-wash: #eef4ea;
-	--code-bg: #f8fafc;
-	--term-bg: #111827;
-	--term-text: #e5e7eb;
-	--switch-off: #c3cad6;
-	--scroll-thumb: #c3cad6;
-	--shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 8px 24px rgba(17, 24, 39, .06);
-	--scrim: rgba(17, 24, 39, .45);
+	--prof-wash: #fcebee;
+
+	/* Code, terminal, détails */
+	--code-bg: #fafafc;
+	--term-bg: #1d1d1f;
+	--term-text: #f5f5f7;
+	--switch-off: #d1d1d6;
+	--scroll-thumb: #c7c7cc;
+	--shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+	--scrim: rgba(0, 0, 0, .4);
+	--plate: #10203f;				/* fond sous le logo Saint-Alyre (texte clair) */
 	--icon-filter: none;			/* icônes noires d'origine (png) */
-	--lvl-a: #f1f5f9; --lvl-b: #dde4ec; --lvl-c: #c3cdd9; --lvl-d: #9aa8b8;
-	--tok-base: #1f2937; --tok-comment: #5f6877; --tok-punct: #475569; --tok-tag: #be123c;
-	--tok-number: #b45309; --tok-string: #15803d; --tok-func: #0f766e; --tok-keyword: #1d4ed8;
+	--lvl-a: #f2f4fa; --lvl-b: #dfe6f7; --lvl-c: #c3d1f2; --lvl-d: #96aee8;
+	/* Coloration du code façon Xcode */
+	--tok-base: #1d1d1f; --tok-comment: #5d6c79; --tok-punct: #515154; --tok-tag: #9b2393;
+	--tok-number: #1c00cf; --tok-string: #c41a16; --tok-func: #326d74; --tok-keyword: #9b2393;
 
 	/* Variables historiques du site (mêmes noms, nouvelles valeurs) */
-	--done-color: #8fd3ad;				/* Items parcourus (remplissage vert doux) */
-	--tp-color: #475569;				/* Boutons de progression tp */
-	--bilan-color: #dce6f2;				/* Boutons de progression bilan */
-	--premiere-color: #dcefe9;			/* Fond pour les élèves de première */
-	--terminale-color: #dde8f6;			/* Fond pour les élèves de terminale */
-	--prof-color: #15803d;				/* Couleur de prof */
-	--invite-color: #e2e8f0;			/* Couleur des invités */
+	--done-color: #c4d3f6;				/* Items parcourus */
+	--tp-color: #515154;				/* Boutons de progression tp */
+	--bilan-color: #e5e5ea;				/* Boutons de progression bilan */
+	--premiere-color: #e8eefb;			/* Fond pour les élèves de première */
+	--terminale-color: #fbe9eb;			/* Fond pour les élèves de terminale */
+	--prof-color: #c8102e;				/* Couleur de prof */
+	--invite-color: #e5e5ea;			/* Couleur des invités */
 	--ai-color: #8a5a12;				/* Couleur de l'évaluation IA */
 	--admin-color: #3b5b8a;				/* Couleur d'admin */
 	color-scheme: light;
-	--r-ctl: 8px;
-	--r-card: 12px;
-	--side: 248px;			/* largeur du menu de gauche */
+
+	/* Formes, mise en page, typographie */
+	--r-ctl: 10px;
+	--r-card: 16px;
+	--side: 252px;			/* largeur du menu de gauche */
 	--rail: 64px;			/* largeur du menu replié (pages d'activité) */
-	--steps: 236px;			/* largeur du panneau des étapes */
-	--sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--steps: 240px;			/* largeur du panneau des étapes */
+	--sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Mouvement */
+	--ease: cubic-bezier(.2, .8, .2, 1);
+	--t-fast: .15s;
+	--t-med: .3s;
 
 	--main-color: var(--bg);			/* Fond de page */
 	--second-color: var(--accent);		/* Boutons */
-	--third-color: #b45309;
+	--third-color: var(--brand-red);
 	--font-color: var(--text);			/* Texte */
 	--input-color: var(--raised);		/* Champs, zones grisées */
 	--black-color: var(--card);			/* Fenêtres */
@@ -87,103 +106,109 @@
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-	--bg: #0e1116;
-	--card: #161a21;
-	--raised: #222831;
-	--side-bg: #12161c;
-	--text: #e6e8ec;
-	--text-2: #aeb5c1;
-	--text-3: #8f97a5;
-	--line: rgba(255, 255, 255, .08);
-	--line-strong: rgba(255, 255, 255, .17);
-	--accent: #2fb3a3;
-	--accent-ink: #5fd0c2;
-	--accent-wash: #15302d;
-	--on-accent: #06201d;
-	--pos: #4cc38a;
-	--pos-ink: #8fe0b6;
-	--pos-wash: #12291f;
-	--pos-line: #2c6b4c;
-	--neg: #f07a7a;
-	--neg-ink: #ffb4b4;
-	--neg-wash: #321a1c;
-	--neg-line: #7a3434;
-	--warn: #e0a43a;
-	--ai-wash: #2b2214;
-	--admin-wash: #1b2433;
+	--bg: #000000;
+	--card: #1c1c1e;
+	--raised: #2c2c2e;
+	--side-bg: rgba(28, 28, 30, .78);
+	--text: #f5f5f7;
+	--text-2: #aeaeb2;
+	--text-3: #8e8e93;
+	--line: rgba(255, 255, 255, .10);
+	--line-strong: rgba(255, 255, 255, .20);
+	--accent: #6e98ff;
+	--accent-ink: #a3bfff;
+	--accent-wash: #16264a;
+	--on-accent: #04112e;
+	--brand-red: #ff4d5a;
+	--pos: #6e98ff;
+	--pos-ink: #a3bfff;
+	--pos-wash: #142446;
+	--pos-line: #2f4f8f;
+	--neg: #ff6b75;
+	--neg-ink: #ffa3a9;
+	--neg-wash: #3a1519;
+	--neg-line: #7d2a33;
+	--warn: #ffb340;
+	--ai-wash: #2e2414;
+	--admin-wash: #1a2333;
 	--admin-ink: #b9cbe6;
-	--prof-wash: #18261b;
-	--code-bg: #11151b;
-	--term-bg: #07090c;
-	--term-text: #e5e7eb;
-	--switch-off: #3a414d;
-	--scroll-thumb: #3a414d;
-	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+	--prof-wash: #331a1d;
+	--code-bg: #141416;
+	--term-bg: #0b0b0d;
+	--term-text: #e5e5ea;
+	--switch-off: #48484a;
+	--scroll-thumb: #48484a;
+	--shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .5);
+	--shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05);
 	--scrim: rgba(0, 0, 0, .6);
+	--plate: transparent;
 	--icon-filter: invert(1);
-	--lvl-a: #1c222b; --lvl-b: #27303b; --lvl-c: #34404e; --lvl-d: #465566;
-	--tok-base: #e6e8ec; --tok-comment: #8f97a5; --tok-punct: #aeb5c1; --tok-tag: #ff8fa3;
-	--tok-number: #f2b26b; --tok-string: #7fd6a0; --tok-func: #5fd0c2; --tok-keyword: #8ab4ff;
+	--lvl-a: #1c1c1e; --lvl-b: #2a2d35; --lvl-c: #36405a; --lvl-d: #4a5b85;
+	--tok-base: #dfdfe0; --tok-comment: #7f8c98; --tok-punct: #aeaeb2; --tok-tag: #fc5fa3;
+	--tok-number: #d0bf69; --tok-string: #fc6a5d; --tok-func: #67b7a4; --tok-keyword: #fc5fa3;
 
-	--done-color: #1f6b48;
-	--tp-color: #94a3b8;
-	--bilan-color: #243246;
-	--premiere-color: #17322c;
-	--terminale-color: #1b2740;
-	--prof-color: #4cc38a;
-	--invite-color: #2a3140;
-	--ai-color: #d9a54a;
+	--done-color: #24427f;
+	--tp-color: #8e8e93;
+	--bilan-color: #2c2c2e;
+	--premiere-color: #172340;
+	--terminale-color: #3a171c;
+	--prof-color: #ff6b75;
+	--invite-color: #2c2c2e;
+	--ai-color: #e0ad55;
 	--admin-color: #8fb0dc;
 	color-scheme: dark;
 	}
 }
 :root[data-theme="dark"] {
-	--bg: #0e1116;
-	--card: #161a21;
-	--raised: #222831;
-	--side-bg: #12161c;
-	--text: #e6e8ec;
-	--text-2: #aeb5c1;
-	--text-3: #8f97a5;
-	--line: rgba(255, 255, 255, .08);
-	--line-strong: rgba(255, 255, 255, .17);
-	--accent: #2fb3a3;
-	--accent-ink: #5fd0c2;
-	--accent-wash: #15302d;
-	--on-accent: #06201d;
-	--pos: #4cc38a;
-	--pos-ink: #8fe0b6;
-	--pos-wash: #12291f;
-	--pos-line: #2c6b4c;
-	--neg: #f07a7a;
-	--neg-ink: #ffb4b4;
-	--neg-wash: #321a1c;
-	--neg-line: #7a3434;
-	--warn: #e0a43a;
-	--ai-wash: #2b2214;
-	--admin-wash: #1b2433;
+	--bg: #000000;
+	--card: #1c1c1e;
+	--raised: #2c2c2e;
+	--side-bg: rgba(28, 28, 30, .78);
+	--text: #f5f5f7;
+	--text-2: #aeaeb2;
+	--text-3: #8e8e93;
+	--line: rgba(255, 255, 255, .10);
+	--line-strong: rgba(255, 255, 255, .20);
+	--accent: #6e98ff;
+	--accent-ink: #a3bfff;
+	--accent-wash: #16264a;
+	--on-accent: #04112e;
+	--brand-red: #ff4d5a;
+	--pos: #6e98ff;
+	--pos-ink: #a3bfff;
+	--pos-wash: #142446;
+	--pos-line: #2f4f8f;
+	--neg: #ff6b75;
+	--neg-ink: #ffa3a9;
+	--neg-wash: #3a1519;
+	--neg-line: #7d2a33;
+	--warn: #ffb340;
+	--ai-wash: #2e2414;
+	--admin-wash: #1a2333;
 	--admin-ink: #b9cbe6;
-	--prof-wash: #18261b;
-	--code-bg: #11151b;
-	--term-bg: #07090c;
-	--term-text: #e5e7eb;
-	--switch-off: #3a414d;
-	--scroll-thumb: #3a414d;
-	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+	--prof-wash: #331a1d;
+	--code-bg: #141416;
+	--term-bg: #0b0b0d;
+	--term-text: #e5e5ea;
+	--switch-off: #48484a;
+	--scroll-thumb: #48484a;
+	--shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .5);
+	--shadow-sm: 0 0 0 1px rgba(255, 255, 255, .05);
 	--scrim: rgba(0, 0, 0, .6);
+	--plate: transparent;
 	--icon-filter: invert(1);
-	--lvl-a: #1c222b; --lvl-b: #27303b; --lvl-c: #34404e; --lvl-d: #465566;
-	--tok-base: #e6e8ec; --tok-comment: #8f97a5; --tok-punct: #aeb5c1; --tok-tag: #ff8fa3;
-	--tok-number: #f2b26b; --tok-string: #7fd6a0; --tok-func: #5fd0c2; --tok-keyword: #8ab4ff;
+	--lvl-a: #1c1c1e; --lvl-b: #2a2d35; --lvl-c: #36405a; --lvl-d: #4a5b85;
+	--tok-base: #dfdfe0; --tok-comment: #7f8c98; --tok-punct: #aeaeb2; --tok-tag: #fc5fa3;
+	--tok-number: #d0bf69; --tok-string: #fc6a5d; --tok-func: #67b7a4; --tok-keyword: #fc5fa3;
 
-	--done-color: #1f6b48;
-	--tp-color: #94a3b8;
-	--bilan-color: #243246;
-	--premiere-color: #17322c;
-	--terminale-color: #1b2740;
-	--prof-color: #4cc38a;
-	--invite-color: #2a3140;
-	--ai-color: #d9a54a;
+	--done-color: #24427f;
+	--tp-color: #8e8e93;
+	--bilan-color: #2c2c2e;
+	--premiere-color: #172340;
+	--terminale-color: #3a171c;
+	--prof-color: #ff6b75;
+	--invite-color: #2c2c2e;
+	--ai-color: #e0ad55;
 	--admin-color: #8fb0dc;
 	color-scheme: dark;
 }
@@ -603,11 +628,6 @@ h4 {
 	font-size: 1rem;
 	font-weight: 600;
 }
-img#logo_nsi {
-	position: absolute;
-	top: 20px;
-	left: 24px;
-}
 
 /** Paragraphes ******************************************************/
 p {
@@ -797,9 +817,9 @@ input[type="file"] {
 
 	/* Animation du bouton de sauvegarde (retour visuel après clic) */
 	@keyframes savePulse {
-		0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
-		40% { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.30); }
-		100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+		0% { box-shadow: 0 0 0 0 transparent; }
+		40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+		100% { box-shadow: 0 0 0 0 transparent; }
 	}
 	button#save_button.save-pulse {
 		animation: savePulse 0.8s ease-out;
@@ -1053,4 +1073,81 @@ section.nsi-progress {
 	.nsi-item .nsi-bar {
 		display: none;
 	}
+}
+
+
+/*********************************************************************/
+/** MOUVEMENT : entrée de page, appui, chargement, confettis         **/
+/** (désactivé si l'appareil demande moins d'animations, voir        **/
+/** responsive.css)                                                  **/
+/*********************************************************************/
+@keyframes nsi-rise {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: none; }
+}
+/* Entrée douce du contenu ("backwards" : aucune transformation ne reste
+   après l'animation, les éléments fixes du contenu ne sont pas gênés) */
+main {
+	animation: nsi-rise .4s var(--ease) backwards;
+}
+
+/* Appui sur les boutons d'action */
+button.progress,
+button#save_button,
+div#endPage button {
+	transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
+}
+button.progress:not(:disabled):active,
+button#save_button:not(:disabled):active,
+div#endPage button:not(:disabled):active {
+	transform: scale(.96);
+}
+div#endPage button#nextButton:not(:disabled):active {
+	transform: scale(-.96, .96);	/* garde le miroir de la flèche "suite" */
+}
+
+/* Barre de chargement pendant le changement de page (js/refonte.js) */
+@keyframes nsi-loading {
+	from { transform: translateX(-100%); }
+	to   { transform: translateX(250%); }
+}
+.nsi-loader {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 10000;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--t-fast);
+}
+.nsi-loader::before {
+	content: "";
+	display: block;
+	width: 40%;
+	height: 100%;
+	border-radius: 0 3px 3px 0;
+	background: var(--accent);
+	animation: nsi-loading 1.1s var(--ease) infinite;
+}
+html.nsi-loading .nsi-loader {
+	opacity: 1;
+}
+html.nsi-loading {
+	cursor: progress;
+}
+.nsi-pending {
+	opacity: .6;
+}
+
+/* Confettis (canevas posé par js/refonte.js, ne bloque aucun clic) */
+canvas.nsi-confetti {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 10001;
+	pointer-events: none;
 }

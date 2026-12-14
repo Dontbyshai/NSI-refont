@@ -1,7 +1,8 @@
 /* =====================================================================
    refonte.js : petites améliorations d'affichage pour le site NSI
    (thème clair/sombre, dossier "Activités" dans le menu, étapes
-   numérotées des activités, bloc "Ma progression" sur l'accueil).
+   numérotées des activités, bloc "Ma progression" sur l'accueil,
+   barre de chargement et confettis).
 
    - Facultatif : sans ce fichier, le site marche et reste propre.
    - Ne touche à aucun formulaire, ni au formulaire caché nav_form,
@@ -9,7 +10,7 @@
      attributs ; on ajoute seulement des attributs d'affichage).
    - À charger dans le <head> SANS defer, pour éviter un flash
      de couleur au changement de thème :
-       <script src="/js/refonte.js"><\/script>
+       <script src="/js/refonte.js"></script>
    ===================================================================== */
 (function () {
 	"use strict";
@@ -186,6 +187,94 @@
 		if (after && after.nextSibling) main.insertBefore(sec, after.nextSibling); else main.insertBefore(sec, main.firstChild);
 	}
 
+	/* ---------- 5. Barre de chargement pendant un changement de page ----------
+	   On observe les envois de formulaires sans jamais les modifier. Si le
+	   site annule l'envoi (fenêtre "modifications non enregistrées"), on
+	   n'affiche rien. */
+	function loader() {
+		var bar = document.createElement("div");
+		bar.className = "nsi-loader";
+		bar.setAttribute("aria-hidden", "true");
+		document.body.appendChild(bar);
+		var pending = null, timer = 0;
+		function stop() {
+			root.classList.remove("nsi-loading");
+			if (pending) pending.classList.remove("nsi-pending");
+			pending = null;
+			clearTimeout(timer);
+		}
+		document.addEventListener("submit", function (e) {
+			setTimeout(function () {
+				var modal = document.getElementById("unsavedModal");
+				if (e.defaultPrevented || (modal && getComputedStyle(modal).display !== "none")) return;
+				root.classList.add("nsi-loading");
+				pending = e.submitter || null;
+				if (pending) pending.classList.add("nsi-pending");
+				timer = setTimeout(stop, 10000);	// sécurité si la page ne change pas
+			}, 0);
+		});
+		window.addEventListener("pageshow", stop);	// retour arrière (cache du navigateur)
+	}
+
+	/* ---------- 6. Confettis pour les moments qui comptent ----------
+	   - en ouvrant une activité déjà terminée (clic sur son badge à 100 %) ;
+	   - la première fois qu'on voit toutes les étapes d'une activité faites.
+	   Le clic change de page : on note l'envie de fêter et on la joue sur
+	   la page suivante. Rien si l'appareil demande moins d'animations. */
+	var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	function confetti(x, y) {
+		if (calm) return;
+		var cs = getComputedStyle(root);
+		var colors = [cs.getPropertyValue("--accent"), cs.getPropertyValue("--brand-red"), "#ffd60a", cs.getPropertyValue("--done-color")]
+			.map(function (c) { return c.trim() || "#1f48c5"; });
+		var cv = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
+		cv.className = "nsi-confetti";
+		cv.width = innerWidth * dpr;
+		cv.height = innerHeight * dpr;
+		document.body.appendChild(cv);
+		var ctx = cv.getContext("2d"), parts = [];
+		ctx.scale(dpr, dpr);
+		for (var i = 0; i < 80; i++) {
+			var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 6 + Math.random() * 7;
+			parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.3,
+				vr: (Math.random() - 0.5) * 0.4, w: 5 + Math.random() * 5, h: 3 + Math.random() * 3,
+				c: colors[i % colors.length] });
+		}
+		var t0 = performance.now(), life = 1600;
+		(function frame(now) {
+			var k = (now - t0) / life;
+			ctx.clearRect(0, 0, innerWidth, innerHeight);
+			if (k >= 1) { cv.remove(); return; }
+			ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+			parts.forEach(function (q) {
+				q.vy += 0.28; q.vx *= 0.985; q.x += q.vx; q.y += q.vy; q.r += q.vr;
+				ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r);
+				ctx.fillStyle = q.c; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h);
+				ctx.restore();
+			});
+			requestAnimationFrame(frame);
+		})(t0);
+	}
+	function celebrations(menu) {
+		document.addEventListener("click", function (e) {
+			var b = e.target.closest && e.target.closest("div.Act > button.activite");
+			if (b && !b.disabled && parseFloat(b.getAttribute("percent")) >= 100) {
+				try { sessionStorage.setItem("nsi-celebrate", "1"); } catch (err) {}
+			}
+		});
+		if (!menu) return;
+		var btns = menu.querySelectorAll("button.progress"), done = menu.querySelectorAll("button.progress.done");
+		var title = document.querySelector("#console_title p"), key = "nsi-done:" + (title ? txt(title) : "");
+		var asked = false;
+		try { asked = sessionStorage.getItem("nsi-celebrate") === "1"; sessionStorage.removeItem("nsi-celebrate"); } catch (err) {}
+		var allDone = btns.length > 0 && done.length === btns.length;
+		if (asked || (allDone && !store.get(key))) {
+			if (allDone) store.set(key, "1");
+			var main = document.querySelector("main"), r = main ? main.getBoundingClientRect() : { left: 0, width: innerWidth };
+			setTimeout(function () { confetti(r.left + r.width / 2, innerHeight * 0.45); }, 350);
+		}
+	}
+
 	/* ---------- Lancement ---------- */
 	function init() {
 		try {
@@ -201,6 +290,8 @@
 			saveList();
 			var main = document.querySelector("main");
 			if (main && navValue() === "menu.home") accueil(main);
+			loader();
+			celebrations(menu);
 		} catch (e) {
 			if (window.console) console.warn("refonte.js :", e);
 		}

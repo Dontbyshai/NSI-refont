@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alkhwarizmique · aperçu de la refonte</title>
+<link rel="icon" href="/nouveau/img/logo_icon.svg">
+<style>
+	:root {
+		color-scheme: light dark;
+		--bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --text-2: #6e6e73; --line: #e3e3e8;
+		--accent: #2350c8; --accent-ink: #1a3e9e; --red: #d70f1e; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --text-2: #a1a1a6; --line: #2c2c2e;
+			--accent: #6b93ff; --accent-ink: #9db7ff; --red: #ff4d57; --shadow: none; }
+	}
+	* { box-sizing: border-box; }
+	body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+		font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+		-webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+	main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 72px 24px 48px; }
+	.eyebrow { font-size: 14px; font-weight: 600; color: var(--red); margin: 0 0 8px; }
+	h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; }
+	.lead { font-size: 19px; color: var(--text-2); max-width: 620px; margin: 0 0 40px; }
+	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+	.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+		overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--shadow);
+		transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+	.card:hover { transform: translateY(-3px); }
+	.card:active { transform: scale(.985); }
+	.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+	.thumb { aspect-ratio: 16 / 10; background: var(--line) center top / cover no-repeat; border-bottom: 1px solid var(--line); }
+	.body { padding: 20px 22px 22px; }
+	.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+		background: color-mix(in srgb, var(--text-2) 14%, transparent); color: var(--text-2); }
+	.card.new .tag { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
+	h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+	.body p { margin: 0 0 16px; color: var(--text-2); font-size: 15px; }
+	.cta { font-size: 15px; font-weight: 600; color: var(--accent); }
+	.cta::after { content: " ›"; }
+	.links { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+	.links a { color: var(--accent); text-decoration: none; }
+	.note { margin-top: 36px; padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+		font-size: 14px; color: var(--text-2); }
+	footer { text-align: center; font-size: 12px; color: var(--text-2); padding: 24px; }
+	@media (max-width: 700px) { main { padding-top: 40px; } .grid { grid-template-columns: 1fr; } }
+	@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+	<p class="eyebrow">NSI · Lycée Saint-Alyre</p>
+	<h1>Refonte du site Alkhwarizmique</h1>
+	<p class="lead">Deux versions du même site, avec les mêmes pages. Choisissez-en une pour naviguer dedans comme un élève : les menus et les activités fonctionnent.</p>
+
+	<div class="grid">
+		<a class="card old" href="/ancien/pages-publiques/login.html">
+			<div class="thumb" style="background-image:url(/thumbs/ancien.png)"></div>
+			<div class="body">
+				<span class="tag">Actuel</span>
+				<h2>Ancien site</h2>
+				<p>Le style d'origine, sans aucune modification.</p>
+				<span class="cta">Ouvrir l'ancien site</span>
+			</div>
+		</a>
+		<a class="card new" href="/nouveau/pages-publiques/login.html">
+			<div class="thumb" style="background-image:url(/thumbs/nouveau.png)"></div>
+			<div class="body">
+				<span class="tag">Refonte</span>
+				<h2>Nouveau site</h2>
+				<p>Menu à gauche, progression sur l'accueil, étapes numérotées et mode sombre.</p>
+				<span class="cta">Ouvrir le nouveau site</span>
+			</div>
+		</a>
+	</div>
+	<p class="links">Aller directement à l'accueil : <a href="/ancien/pages/01-accueil.html">ancien</a> · <a href="/nouveau/pages/01-accueil.html">nouveau</a></p>
+
+	<p class="note">Ceci est une copie de démonstration : aucun compte réel, rien n'est enregistré. Sur la page de connexion, n'importe quel identifiant fait entrer.</p>
+</main>
+<footer>Aperçu non référencé · contenu du site © ses auteurs, licence CC BY-SA</footer>
+</body>
+</html>

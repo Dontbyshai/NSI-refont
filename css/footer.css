@@ -1,59 +1,63 @@
 /****************************************************************
-FOOTER (bandeau sombre : le logo Saint-Alyre a un texte blanc)
+PIED DE PAGE
+Suit le thème (clair / sombre). Le logo Saint-Alyre a un texte
+clair : en mode clair il est posé sur une plaque bleu nuit.
 ****************************************************************/
 footer {
-	background-color: var(--term-bg);
-	border-top: 0;
-	padding: 28px 32px;
-	margin-left: var(--admin-offset);
-	margin-bottom: 0;
-	text-align: center;
-	display: flex;
-	flex-direction: row;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 24px;
-	color: #cbd5e1;
-	transition: margin-left 0.25s ease;
-}
-
-footer div#footer-center {
-	flex: 1 1 auto;
-	margin: 0;
-}
-#footer-center a {
-	color: #e2e8f0;
-	text-decoration-color: rgba(226, 232, 240, .4);
-}
-#footer-center a:hover {
-	color: #fff;
-}
-footer div#footer-left, footer div#footer-right {
-	flex: 0 0 160px;
-}
-footer div#footer-center {
-	min-width: 0;
-}
-footer img {
-	margin: auto;
-	height: 48px;
-	width: auto;
-	max-width: 100%;
-	display: block;
+	gap: 28px;
+	margin: 48px 0 0 var(--admin-offset);
+	padding: 28px 32px 32px;
+	border-top: 1px solid var(--line);
+	background: var(--bg);
+	color: var(--text-3);
+	text-align: left;
+	transition: margin-left var(--t-med) var(--ease);
 }
 footer p {
-	font-size: 0.8rem;
+	margin: 0 0 4px 0;
+	font-size: 0.78rem;
 	line-height: 1.5;
-	margin: 0 0 6px 0;
+}
+#footer-center a {
+	color: var(--text-2);
+	text-decoration-color: var(--line-strong);
+}
+#footer-center a:hover {
+	color: var(--accent);
+}
+footer img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+}
+footer div#footer-left a {
+	display: block;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--plate);
+	transition: transform var(--t-fast) var(--ease);
+}
+footer div#footer-left img {
+	height: 34px;
+}
+footer div#footer-right img {
+	height: 30px;
+	border-radius: 6px;
+}
+footer a:active {
+	transform: scale(.97);
 }
 
 @media (max-width: 860px) {
 	footer {
-		flex-direction: column;
-		padding: 24px 16px;
+		grid-template-columns: 1fr;
+		justify-items: center;
 		gap: 16px;
-	}
-	footer div#footer-left, footer div#footer-right {
-		flex: none;
+		padding: 24px 16px 32px;
+		text-align: center;
 	}
 	footer div#footer-center {
 		order: 3;
