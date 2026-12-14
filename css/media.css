@@ -5,6 +5,9 @@
 iframe {
 	width: 100%;
 	height: 700px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-card);
+	background: var(--card);
 }
 
 /***********************************************************************/
@@ -13,10 +16,13 @@ iframe {
 
 figure {
 	text-align: center;
-	font-style: italic;
-	font-size: smaller;
+	font-style: normal;
+	font-size: 0.85rem;
+	color: var(--text-2);
 	text-indent: 0;
-	border: thin silver solid;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-card);
+	background: var(--card);
 	margin: 0.5em;
 	padding: 0.5em;
 }
@@ -33,10 +39,12 @@ figure.photoID {
 }
 
 img.intext {
-	max-height: 1em;
+	max-height: 1.1em;
+	vertical-align: text-bottom;
 }
 img.onheader {
-	background-color: var(--font-color);
+	background-color: var(--card);
+	border-radius: 4px;
 }
 
 img.inpara {
@@ -53,6 +61,7 @@ img.full {
 	display: block;
 	margin: 0 auto 0 auto;
 	background-color: white;
+	border-radius: var(--r-ctl);
 }
 
 img.miniature {
@@ -64,7 +73,8 @@ img.miniminiature {
 	height: 2em;
 	float: left;
 	width: auto;
-	border: thin black solid;
+	border: 1px solid var(--line-strong);
+	border-radius: 4px;
 	margin-right: 4px;
 }
 img.at_mini {
@@ -75,9 +85,10 @@ img.at_mini {
 }
 
 img.piece_jointe {
-    width: 500px;
-    height: auto;
-    float: center;
+	width: 500px;
+	max-width: 100%;
+	height: auto;
+	float: center;
 }
 
 img.logo {
@@ -88,15 +99,18 @@ img.logo {
 }
 
 div.legend {
-	background-color: silver;
+	background-color: var(--raised);
+	color: var(--text-2);
 	text-align: left;
-	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+	font: 0.85rem var(--sans);
+	padding: 4px 8px;
 }
 
 /* Symbole s'affichant quand une tâche est réalisée */
 img.task {
 	height: 1em;
 	margin-left: 5px;
+	vertical-align: text-bottom;
 }
 
 
@@ -104,23 +118,27 @@ img.task {
 VISUALISATION DES MINIATURES
 *******************************************************/
 div#at_big {
-	z-index: 50;
+	z-index: 70;
 	width: 100%;
 	position: fixed;
-	top: 150px;
+	top: 120px;
 	margin: auto;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	visibility: hidden;
+	pointer-events: none;
 }
 
 img#grandeImage {
-	background: black;
-	border: 5px solid var(--second-color);
-	padding: 5px;
-	max-width: 600px;
+	background: var(--card);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-card);
+	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.2);
+	padding: 8px;
+	max-width: min(600px, 92vw);
 	max-height: 500px;
+	pointer-events: auto;
 }
 
 /***********************************************************************/
@@ -128,10 +146,23 @@ img#grandeImage {
 /***********************************************************************/
 table.galerie td {
 	padding: 5px 5px 0 5px;
-	font-weight: normal; 
+	font-weight: normal;
 }
 table.galerie img.miniature {
 	height: 8em;
+}
+
+/* Tableau de logiciels (page Ressources) */
+td.leftcol {
+	vertical-align: middle;
+	padding: 14px 16px;
+	font-size: 0.9rem;
+}
+td.leftcol img.miniature {
+	height: 3.6em;
+	max-width: 100%;
+	object-fit: contain;
+	margin-bottom: 6px;
 }
 
 /***********************************************************************/
@@ -141,12 +172,19 @@ div.iframecontainer {
 	position: relative;
 	overflow: hidden;
 	padding-top: 56.25%;
+	border-radius: var(--r-card);
 }
 div.iframecontainer iframe {
-	position: absolute; 
-	top: 0; 
-	left: 0; 
+	position: absolute;
+	top: 0;
+	left: 0;
 	width: 100%;
 	height: 100%;
+	border: 0;
+	border-radius: 0;
 }
 
+/* Icône blanche d'origine (logo Windows), pensée pour l'ancien fond sombre */
+img[src$="Windows.png"] {
+	filter: invert(1);
+}

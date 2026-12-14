@@ -1,34 +1,58 @@
 /****************************************************************
-FOOTER 
+FOOTER (bandeau sombre : le logo Saint-Alyre a un texte blanc)
 ****************************************************************/
-footer{
-	background-color: var(--black-color);
-	padding: 15px;
+footer {
+	background-color: #111827;
+	border-top: 0;
+	padding: 28px 32px;
 	margin-left: var(--admin-offset);
 	margin-bottom: 0;
 	text-align: center;
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-    transition: margin-left 0.25s ease;
+	gap: 24px;
+	color: #cbd5e1;
+	transition: margin-left 0.25s ease;
 }
 
-footer div#footer-center{
-	opacity: .7;
+footer div#footer-center {
 	flex: 1 1 auto;
-	margin: 0 10px;
+	margin: 0;
 }
-#footer-center a{
-	color: var(--font-color);
+#footer-center a {
+	color: #e2e8f0;
+	text-decoration-color: rgba(226, 232, 240, .4);
 }
-footer div#footer-left, footer div#footer-right{
-	flex: 1 1 15%;
+#footer-center a:hover {
+	color: #fff;
+}
+footer div#footer-left, footer div#footer-right {
+	flex: 0 1 180px;
 }
 footer img {
 	margin: auto;
-	height: 60px;
+	height: 48px;
+	width: auto;
+	max-width: 100%;
+	display: block;
 }
 footer p {
-	font-size: 0.7em;
+	font-size: 0.8rem;
+	line-height: 1.5;
+	margin: 0 0 6px 0;
 }
 
+@media (max-width: 860px) {
+	footer {
+		flex-direction: column;
+		padding: 24px 16px;
+		gap: 16px;
+	}
+	footer div#footer-left, footer div#footer-right {
+		flex: none;
+	}
+	footer div#footer-center {
+		order: 3;
+	}
+}

@@ -2,8 +2,8 @@ table.eval {
 	margin: 0 0 10px 0;
 }
 table.eval thead {
-	background-color: var(--progress-color);
-	color: black;
+	background-color: #dcefe3;
+	color: var(--text);
 }
 table.eval th.item, table.eval th.skill {
 	width: 20%;
@@ -12,21 +12,21 @@ table.eval li {
 	text-align: left;
 }
 table.eval th.level {
-	width: 30px;
+	width: 34px;
 }
 table.eval td.A {
-	background-color: #EEEEEE;
-	color: black;
+	background-color: #f1f5f9;
+	color: var(--text);
 }
 table.eval td.B {
-	background-color: #CCCCCC;
-	color: black;
+	background-color: #dde4ec;
+	color: var(--text);
 }
 table.eval td.C {
-	background-color: #AAAAAA;
-	color: black;
+	background-color: #c3cdd9;
+	color: var(--text);
 }
 table.eval td.D {
-	background-color: #777777;
-	color: black;
+	background-color: #9aa8b8;
+	color: var(--text);
 }

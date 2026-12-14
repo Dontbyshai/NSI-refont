@@ -6,36 +6,47 @@
 ZONES DE TEXTE A REMPLIR
 ********************************************************/
 textarea {
-	background-color: var(--input-color);
-	border-radius: 15px;
-	padding: 15px 5px;
-	border: none;
-	resize: none;
-	color: var(--font-color);
+	background-color: var(--bg);
+	border-radius: var(--r-ctl);
+	padding: 12px 14px;
+	border: 1px solid var(--line-strong);
+	resize: vertical;
+	color: var(--text);
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
+	line-height: 1.5;
+}
+textarea:focus {
+	background-color: var(--card);
 }
 textarea.hidden {
 	display: none;
 }
 
 fieldset {	/* zones des items ou exercices */
-	margin: 20px 0 20px 0;
-	border-radius: 15px;
-	border: 4px solid var(--second-color);
-	background-color: #333333;
-	padding: 10px 20px 10px 20px;
+	margin: 16px 0 24px 0;
+	border-radius: var(--r-card);
+	border: 1px solid var(--line-strong);
+	background-color: var(--card);
+	padding: 8px 24px 20px 24px;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	row-gap: 10px;
+	row-gap: 12px;
 	align-items: flex-start;
 	width: auto;
 }
 
 fieldset legend {	/* Légende des items ou exercices */
-	color: yellow;
-    text-shadow: #000 0 0 .2em;
+	color: var(--accent-ink);
+	background-color: var(--accent-wash);
+	border-radius: 6px;
+	padding: 3px 10px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-shadow: none;
+	max-width: 100%;
 }
 
 fieldset p {	/* Textes et énoncés */
@@ -44,18 +55,19 @@ fieldset p {	/* Textes et énoncés */
 }
 
 fieldset label {	/* légendes des zones de saisie */
-	color: var(--second-color);
-	font-size: 0.7em;
+	color: var(--text-2);
+	font-size: 0.8rem;
+	font-weight: 500;
 }
 
 fieldset input {
 	display: block;
-	border-radius: 4px;
+	border-radius: 6px;
 	margin: 0 0 10px 0;
 }
 
 fieldset[id^="fieldset"] {
-    scroll-margin-top: 50px; /* hauteur de ta barre de progression */
+	scroll-margin-top: 90px; /* hauteur de la barre de progression */
 }
 
 
@@ -67,14 +79,15 @@ fieldset div {
 }
 	fieldset div.file_console {
 		width: 100%;
-		background-color: var(--input-color);
-		border-radius: 15px;
-		padding: 15px 5px;
+		background-color: var(--bg);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: 12px;
 		margin: 0;
-		border: none;
 		box-sizing: border-box;
 		display: flex;
-		flex-direction: row ;
+		flex-direction: row;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 10px;
@@ -82,48 +95,57 @@ fieldset div {
 		fieldset div.file_console div.fileinput {
 			flex: 1 0 30%;
 			display: grid;
-			grid-template-columns: 35px;
+			grid-template-columns: 38px minmax(0, 1fr);
+			column-gap: 8px;
+			align-items: center;
 		}
 			fieldset div.file_console div.fileinput button.catch_clipboard {
 				padding: 0;
-				height: 34px;
-				width: 34px;
-				border-radius: 10px;
-				border: 1px solid grey;
-				margin: 2px 0;
+				height: 36px;
+				width: 36px;
+				border-radius: var(--r-ctl);
+				border: 1px solid var(--accent);
+				background-color: var(--accent);
+				margin: 0;
 				grid-column: 1;
 				grid-row: 1;
 				display: flex;
 				justify-content: center;
 				align-items: center;
 			}
+			fieldset div.file_console div.fileinput button.catch_clipboard:hover {
+				background-color: var(--accent-ink);
+				border-color: var(--accent-ink);
+			}
 				fieldset div.file_console div.fileinput button.catch_clipboard img {
-					width: 26px;
-					height: 26px;
+					width: 22px;
+					height: 22px;
 				}
 			fieldset div.file_console div.fileinput input.filechoice {
 				margin: 0;
 				flex: 1 1 250px;
 				grid-column: 2;
 				grid-row: 1;
+				min-width: 0;
 			}
 			fieldset div.file_console div.fileinput p {
 				grid-column: 1 / span 2;
 				grid-row: 2;
-				font-size: 0.7em;
+				font-size: 0.8rem;
+				color: var(--text-2);
 			}
 		fieldset div.file_console div.piecesjointes {
 			flex: 1 0 30%;
-			background-color: var(--input-color);
-			filter: brightness(1.2);
+			background-color: var(--card);
+			border: 1px dashed var(--line-strong);
 			border-radius: 10px;
-			padding: 5px;
+			padding: 8px 10px;
 			display: flex;
-			flex-flow: row nowrap;
+			flex-flow: row wrap;
 			justify-content: center;
 			align-items: flex-start;
-			color: var(--font-color);
-			font-size: 0.7em;
+			color: var(--text-2);
+			font-size: 0.85rem;
 		}
 			fieldset div.file_console div.piecesjointes div.piecejointe {
 				opacity: 1;
@@ -133,18 +155,33 @@ fieldset div {
 				}
 				fieldset div.file_console div.piecesjointes div.piecejointe img {
 					margin-left: 10px;
-					border: solid 1pt var(--font-color);
-					border-radius: 5px;
-					padding: 5px;
+					border: solid 1px var(--line-strong);
+					border-radius: 6px;
+					padding: 4px;
+					background: #fff;
 				}
 				fieldset div.file_console div.piecesjointes div.piecejointe button.filedelete {
 					margin: auto 0 0 10px;
-					font-size: 1em;
-					padding: 2px;
+					font-size: 0.85rem;
+					padding: 3px 6px;
+					background-color: var(--card);
+					color: var(--neg);
+					border-color: var(--line-strong);
+				}
+				fieldset div.file_console div.piecesjointes div.piecejointe button.filedelete:hover {
+					background-color: #fbeaea;
+					border-color: var(--neg);
 				}
 		fieldset div.file_console button.filecancel {
 			margin: 0 0 0 10px;
 			flex: 0 1 auto;
+			background-color: var(--card);
+			color: var(--text);
+			border-color: var(--line-strong);
+		}
+		fieldset div.file_console button.filecancel:hover {
+			background-color: var(--raised);
+			border-color: var(--text-3);
 		}
 
 /*************************************************************
@@ -154,26 +191,35 @@ fieldset div.correction {
 	box-sizing: border-box;
 	border-radius: 10px;
 	border: solid 1px;
-	border-color: var(--done-color);
-	padding: 5px;
+	border-color: var(--pos);
+	background-color: #eef7f1;
+	color: var(--text);
+	padding: 10px 12px;
 	width: 100%;
 	margin: 0 0 5px 0;
 }
 
 button.correction {
-	font-size: 0.7em;
-	padding: 2px 5px;
-	background-color: var(--done-color);
-	border-color: var(--done-color);
-	color: var(--input-color);
+	font-size: 0.8rem;
+	padding: 3px 10px;
+	background-color: #e3f1e7;
+	border-color: var(--pos);
+	color: #0f5a2a;
+}
+button.correction:hover {
+	background-color: var(--pos);
+	border-color: var(--pos);
+	color: #fff;
 }
 
 fieldset div.correction_ai {
 	box-sizing: border-box;
 	border-radius: 10px;
 	border: solid 1px;
-	border-color: var(--font-color);
-	padding: 5px;
+	border-color: var(--ai-color);
+	background-color: #fbf3e6;
+	color: var(--text);
+	padding: 8px 10px;
 	width: 100%;
 	margin: 0 0 5px 0;
 	display: none;
@@ -181,99 +227,102 @@ fieldset div.correction_ai {
 	align-items: center;
 }
 	fieldset div.correction_ai img.logo_ai {
-		height: 15px;
-		width: 15px;
+		height: 16px;
+		width: 16px;
 		margin: auto 10px;
 	}
 	fieldset div.correction_ai p {
 		margin: 5px;
 	}
 button.correction_ai {
-	font-size: 0.7em;
-	padding: 2px 5px;
+	font-size: 0.8rem;
+	padding: 3px 10px;
 	background-color: var(--ai-color);
 	border-color: var(--ai-color);
-	color: var(--font-color);
+	color: #fff;
 }
 
 
 
 /*************************************************************
 COLORATION SYNTAXIQUE DES TEXTAREA PYTHON (+ PRISM)
+Le textarea (transparent) est posé exactement sur le pre coloré :
+ne pas changer l'un sans l'autre (mêmes marges, bordures, polices).
 *************************************************************/
 .code-editor {
-    position: relative;
-    width: 100%;
+	position: relative;
+	width: 100%;
 }
 
 /* Base commune */
 .code-editor textarea,
 .code-editor pre {
-    box-sizing: border-box;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    padding: 15px 5px;
-    border-radius: 15px;
+	box-sizing: border-box;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	padding: 14px 14px;
+	border-radius: var(--r-ctl);
 }
 
 /* TEXTAREA (au-dessus, invisible) */
 .code-editor textarea {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
+	position: relative;
+	z-index: 2;
+	width: 100%;
 	min-height: 83px;
-    resize: none;
-    border: 1px solid;
-
-    background: transparent;
-    color: transparent;
-    caret-color: var(--font-color);
-    white-space: pre;	/* Désactive le wrap */
+	resize: none;
+	border: 1px solid var(--line-strong);
+	background: transparent;
+	color: transparent;
+	caret-color: var(--text);
+	white-space: pre;	/* Désactive le wrap */
 }
-
+.code-editor textarea:focus {
+	background: transparent;
+	border-color: var(--accent);
+	box-shadow: none;
+}
 
 /* PRE Prism (en dessous) */
-.code-editor pre {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-
-    width: 100%;
-    margin: 0;
-
-    pointer-events: none;
-
-    background-color: var(--input-color);
-
-    display: block;
+div.code-editor pre {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	margin: 0;
+	pointer-events: none;
+	background-color: #f8fafc;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	display: block;
 }
 .code-editor pre code {
-    display: block;
-    padding: 0;
-    background: transparent;
-    filter: brightness(1.5);
-    font-size: inherit !important;
-    line-height: inherit !important;
+	display: block;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	filter: none;
+	font-size: inherit !important;
+	line-height: inherit !important;
 }
 .code-editor pre span {
-    font-style: normal;
-    font-weight: inherit;
-    font-size: inherit !important;
-    line-height: inherit !important;
+	font-style: normal;
+	font-weight: inherit;
+	font-size: inherit !important;
+	line-height: inherit !important;
 }
 .code-editor textarea,
 .code-editor pre,
 .code-editor pre code,
 .code-editor pre span {
-    font-family: var(--code-font-family) !important;
-    font-size: var(--code-font-size) !important;
-    line-height: var(--code-line-height) !important;
-    white-space: pre;	/* Désactive le wrap */
+	font-family: var(--code-font-family) !important;
+	font-size: var(--code-font-size) !important;
+	line-height: var(--code-line-height) !important;
+	white-space: pre;	/* Désactive le wrap */
 }
 
 .code-editor textarea,
 .code-editor pre {
-    overflow-x: auto;
-    overflow-y: hidden;
+	overflow-x: auto;
+	overflow-y: hidden;
 }

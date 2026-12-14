@@ -1,67 +1,101 @@
 /*********************************************************************/
-/** COMMANDES CSS GENERALES ******************************************/
+/** SITE NSI ALKHWARIZMIQUE : STYLE GENERAL (version moderne, clair) **/
+/** Palette et typo inspirées de HQ / NotiaNote : un seul accent      **/
+/** vert-bleu, cartes blanches sur fond gris froid, rayons 8 / 12 px. **/
+/** Seul le CSS change : mêmes noms de classes, d'id et de variables. **/
 /*********************************************************************/
 
-/** FONTS ************************************************************/
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans&display=swap');
-@import url('https://fonts.cdnfonts.com/css/a-big-deal');
+/** POLICES (Google Fonts via @import ; sinon polices du système) ****/
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
 
-/** PALETTE DE COULEURS **********************************************/
-/** Lien: https://coolors.co/palette/0d3b66-faf0ca-f4d35e-ee964b-f95738
-/*********************************************************************/
-
+/** PALETTE ***********************************************************/
 :root {
-    --main-color: #282b30;		/* ou #16212B; */
-    --second-color: #7289da;	/* Boutons */
-    --third-color: #EE964B;
-    --font-color: #F1F1F1;
-    --input-color: #424549;
-    --black-color: #1e2124;
-	--admin-color: #577399;		/* Couleur d'admin */
-	--progress-color: #5ad795;	/* Boutons de progression */
-	--sidenav-color: #e8e8e8;	/* Couleur de fond de la navigation hamburger */
-	--menu-color: #818181;
-	--deconnexion-color: #F71C1C;	/* Bouton de déconnexion */
-	--hover-color: #A9A9A9;		/* Survol des boutons et des liens */
-	--link-color: lightgrey;	/* Liens */
-	--done-color: lightgreen;	/* Items parcourus */
-	--tp-color: darkslategray;	/* Couleur des boutons de progression tp */
-	--bilan-color: lightblue;	/* Couleur des boutons de progression bilan */
-	--allegement-color: var(--input-color);	/* Boutons d'activité allégée*/
-	--premiere-color: #26474E;	/* Couleur de fond pour les élèves de première */
-	--terminale-color: #226D68;	/* Couleur de fond pour les élèves de terminale */
-	--prof-color: chartreuse;	/* Couleur de prof  */
-	--invite-color: grey;		/* Couleur des invités  */
-	--ai-color: #4C3296;		/* Couleur de Gemini */
-	--ai-color-gradient: linear-gradient(135deg, #ff4b1f 0%, #ddff4b 40%, #4c3296 100%);
+	/* Nouvelles variables */
+	--bg: #f5f7fa;
+	--card: #ffffff;
+	--raised: #eceff4;
+	--text: #111827;
+	--text-2: #4b5565;
+	--text-3: #626b7f;
+	--line: rgba(17, 24, 39, .09);
+	--line-strong: rgba(17, 24, 39, .18);
+	--accent: #0f766e;
+	--accent-ink: #0b5a54;
+	--accent-wash: #e7f1f0;
+	--pos: #16794a;
+	--neg: #c42b2b;
+	--warn: #9a5b06;
+	--r-ctl: 8px;
+	--r-card: 12px;
+	--sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Variables historiques du site (mêmes noms, nouvelles valeurs) */
+	--main-color: var(--bg);			/* Fond de page */
+	--second-color: var(--accent);		/* Boutons */
+	--third-color: #b45309;
+	--font-color: var(--text);			/* Texte */
+	--input-color: var(--raised);		/* Champs, zones grisées */
+	--black-color: var(--card);			/* Pied de page, fenêtres */
+	--admin-color: #3b5b8a;				/* Couleur d'admin */
+	--progress-color: var(--pos);		/* Boutons de progression */
+	--sidenav-color: var(--card);		/* Fond du menu mobile */
+	--menu-color: var(--text-3);
+	--deconnexion-color: var(--neg);	/* Bouton de déconnexion */
+	--hover-color: var(--accent-ink);	/* Survol des boutons et des liens */
+	--link-color: var(--accent);		/* Liens */
+	--done-color: #8fd3ad;				/* Items parcourus (remplissage vert doux) */
+	--tp-color: #475569;				/* Boutons de progression tp */
+	--bilan-color: #dce6f2;				/* Boutons de progression bilan */
+	--allegement-color: var(--raised);	/* Boutons d'activité allégée */
+	--premiere-color: #dcefe9;			/* Fond pour les élèves de première */
+	--terminale-color: #dde8f6;			/* Fond pour les élèves de terminale */
+	--prof-color: #15803d;				/* Couleur de prof */
+	--invite-color: #e2e8f0;			/* Couleur des invités */
+	--ai-color: #8a5a12;				/* Couleur de l'évaluation IA */
+	--ai-color-gradient: linear-gradient(var(--ai-color), var(--ai-color));
 }
 
 :root {
-	--admin-offset:0px;
+	--admin-offset: 0px;
 }
 
 :root {
-    --code-font-family: "Fira Code", Consolas, Monaco, monospace;
-    --code-font-size: 12px;
-    --code-line-height: 1.4;
+	--code-font-family: var(--mono);
+	--code-font-size: 13px;
+	--code-line-height: 1.5;
 }
 
 /** ANIMATIONS *******************************************************/
 @keyframes clignoter {
-	0%   { opacity:1; }
-	40%  { opacity:0; }
-	100% { opacity:1; }
+	0%   { opacity: 1; }
+	40%  { opacity: .25; }
+	100% { opacity: 1; }
 }
 
 /*********************************************************************/
 /** BODY *************************************************************/
 /*********************************************************************/
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
 body {
-    font-family: "DM sans", sans-serif;
-    background-color: var(--main-color);
-    color: var(--font-color);
-    margin: 0;
+	font-family: var(--sans);
+	font-size: 15px;
+	line-height: 1.6;
+	background-color: var(--bg);
+	color: var(--text);
+	margin: 0;
 	width: 100%;
+	-webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
 /*********************************************************************/
@@ -70,7 +104,7 @@ body {
 div#layout {
 	display: flex;
 	margin-left: var(--admin-offset);
-    transition: margin-left 0.25s ease;
+	transition: margin-left 0.25s ease;
 }
 
 /*********************************************************************/
@@ -79,12 +113,12 @@ div#layout {
 section#corps {
 	flex: 1;		/* Prend l'espace restant */
 	min-width: 0;	/* CRUCIAL pour éviter les débordements */
-    display: flex;
-    position: relative;
+	display: flex;
+	position: relative;
 	align-items: flex-start;	/* Alignement de la console et du main en haut de page */
 	padding: 0;
+	min-height: calc(100vh - 64px - 140px);
 }
-
 
 /*********************************************************************/
 /** MAIN RIGHT PART **************************************************/
@@ -92,19 +126,34 @@ section#corps {
 main {
 	display: flex;
 	flex-direction: column;
-	padding: 10px;
+	padding: 28px 32px 56px;
 	flex: 1 1 100%;
-    min-width: 0;	/* Permet la réduction */
+	min-width: 0;	/* Permet la réduction */
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+}
+main > p, main > ul, main > ol {
+	max-width: 80ch;
+}
+main > h2 + h3 {
+	margin-top: 0;
 }
 
 /*********************************************************************/
 /** CONSOLE LEFT PART ************************************************/
 /*********************************************************************/
 section#console {
-	margin: 36px 24px 0 10px;
+	flex: 0 0 240px;
+	width: 240px;
+	margin: 28px 0 0 24px;
+	padding: 16px;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
 	position: -webkit-sticky;
 	position: sticky;
-	top: 63px;
+	top: 72px;
 	align-self: flex-start;
 	z-index: 1;
 	max-width: 250px;
@@ -115,15 +164,19 @@ section#console.eval, section#console.modif {
 }
 	/** Titre de la console **/
 	section#console div#console_title {
-		margin: 20px 0 20px 0;
+		margin: 0 0 14px 0;
 	}
 		section#console div#console_title p {
 			word-break: normal;
+			margin: 0;
+			font-weight: 600;
+			font-size: 1rem;
+			line-height: 1.35;
 		}
 		/** Message de sauvegarde **/
 		section#console div#console_title div#console_message {
-			font-size: 0.7em;
-			opacity: 0.8;
+			font-size: 0.8rem;
+			color: var(--text-2);
 		}
 	/** Header de la console **/
 	section#console div#console_head {
@@ -167,6 +220,7 @@ section#console.eval, section#console.modif {
 			}
 			section#console.modif ul#arborescence li button.organize_act {
 				background-color: var(--second-color);
+				color: #fff;
 				border-radius: 4px;
 				padding: 1px 4px;
 			}
@@ -182,6 +236,7 @@ section#console.eval, section#console.modif {
 				}
 				section#console.modif ul#arborescence ul div.new_item button.new_item_btn {
 					background-color: var(--second-color);
+					color: #fff;
 					font-size: 0.8em;
 					border-radius: 4px;
 					padding: 1px 4px;
@@ -236,7 +291,7 @@ section#console.eval, section#console.modif {
 			outline: none;
 		}
 		section#console.modif ul#arborescence summary:focus-visible {
-			outline: 1px dotted #000;
+			outline: 2px solid var(--accent);
 		}
 		section#console.modif ul#arborescence li::after,
 		section#console.modif ul#arborescence summary::before {
@@ -261,7 +316,7 @@ section#console.eval, section#console.modif {
 		section#console.modif ul#arborescence li.items.bilan::after,
 		section#console.modif ul#arborescence li.items.tp::after		{
 			background-color: var(--prof-color);
-			color: var(--main-color);
+			color: #fff;
 		}
 		section#console.modif ul#arborescence li.items.section::after { content: "S"; }
 		section#console.modif ul#arborescence li.items.bilan::after { content: "B"; }
@@ -286,20 +341,20 @@ section#console.eval, section#console.modif {
 			section#console.modif ul#arborescence li.items.short_description::after, section#console.modif ul#arborescence li.items.long_description::after, section#console.modif ul#arborescence li.items.distribution::after, section#console.modif ul#arborescence li.items.specification::after, section#console.modif ul#arborescence li.items.report::after { content: "Te"; }
 		
 		section#console.modif ul#arborescence li.items.code::after {
-			background-color: lightgray;
-			color: var(--main-color);
+			background-color: #4b5565;
+			color: #fff;
 		}
 			section#console.modif ul#arborescence li.items.code::after { content: "C"; }
 
 		section#console.modif ul#arborescence li.items.step::after {
-			background-color: lightgreen;
-			color: var(--main-color);
+			background-color: #16794a;
+			color: #fff;
 		}
 			section#console.modif ul#arborescence li.items.step::after { content: "S"; }
 			
 		section#console.modif ul#arborescence li.items.problem::after {
-			background-color: green;
-			color: var(--font-color);
+			background-color: #0b5a54;
+			color: #fff;
 		}
 			section#console.modif ul#arborescence li.items.problem::after { content: "P"; }
 
@@ -313,7 +368,7 @@ section#console.eval, section#console.modif {
 		section#console.modif ul#arborescence li.items.specification::after,
 		section#console.modif ul#arborescence li.items.report::after {
 			background-color: var(--second-color);
-			color: var(--font-color);
+			color: #fff;
 		}
 			section#console.modif ul#arborescence li.items.textarea::after { content: "T"; }
 			section#console.modif ul#arborescence li.items.textfile::after { content: "tf"; }
@@ -336,14 +391,14 @@ section#console.eval, section#console.modif {
 				font-size: 0.8em;
 				border-radius: 4px;
 				padding: 1px 4px;
-				color: var(--font-color);
+				color: #fff;
 			}
 
 		section#console.modif ul#arborescence summary::before {
 			content: "+";
 			z-index: 1;
 			background: var(--second-color);
-			color: var(--font-color);
+			color: #fff;
 			line-height: calc(2 * var(--radius));
 			text-align: center;
 		}
@@ -353,77 +408,144 @@ section#console.eval, section#console.modif {
 
 	/** Zone de saisie des commentaires **/
 	section#console div#console_remark{
-		margin: 15px 0 0 0;
+		margin: 16px 0 0 0;
+	}
+	section#console div#console_remark label {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-2);
+	}
+	section#console div#console_remark textarea {
+		height: 200px;
+		margin-top: 6px;
+		resize: vertical;
+		font-size: 0.9rem;
 	}
 
 /*********************************************************************/
 /** SCROLL BAR *******************************************************/
 /*********************************************************************/
-/* width */
 ::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
+	width: 10px;
+	height: 10px;
 }
-/* Track */
 ::-webkit-scrollbar-track {
-	background-color: var(--main-color);
+	background-color: transparent;
 }
-/* Handle */
 ::-webkit-scrollbar-thumb {
-	background: #0C1117; 
+	background: #c3cad6;
 	border-radius: 10px;
+	border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #9aa3b2;
 }
 
 /*********************************************************************/
 /** GENERIC HTML *****************************************************/
 /*********************************************************************/
 
-/** Titres d'arrivée sur les pages ***********************************/
+/** Titres ***********************************************************/
+h2, h3, h4 {
+	font-family: var(--sans);
+	color: var(--text);
+	letter-spacing: -0.01em;
+}
 h2 {
-    text-align: left;
+	text-align: left;
+	font-size: 1.75rem;
+	line-height: 1.2;
+	font-weight: 600;
+	margin: 0 0 20px 0;
 }
 h2.login {
 	text-align: center;
 }
+h3 {
+	font-size: 1.1rem;
+	line-height: 1.35;
+	font-weight: 600;
+	margin: 28px 0 10px 0;
+}
+h4 {
+	font-size: 1rem;
+	font-weight: 600;
+}
 img#logo_nsi {
 	position: absolute;
+	top: 20px;
+	left: 24px;
+}
+
+/** Paragraphes ******************************************************/
+p {
+	margin-top: 0;
+	margin-bottom: 0.9em;
 }
 
 /** Liens hypertext **/
 a {
 	color: var(--link-color);
+	text-decoration: underline;
+	text-decoration-color: rgba(15, 118, 110, .35);
+	text-underline-offset: 3px;
+	transition: color .15s, text-decoration-color .15s;
 }
 	a:hover, a:active {
 		color: var(--hover-color);
+		text-decoration-color: currentColor;
 	}
-	
+
 /** Listes **/
 p.p_ul, p.p_ol {
 	margin-block-end: 0;
 	margin-bottom: 0;
 }
 ul, ol {
-	margin-top: auto;
-	margin-bottom: auto;
+	margin-top: 0;
+	margin-bottom: 1em;
+	padding-left: 1.4em;
 }
-	
+li {
+	margin-bottom: 0.35em;
+}
+li::marker {
+	color: var(--text-3);
+}
+
 /** Tables **/
 p.table {
 	margin-bottom: 10px;
 }
 table {
 	max-width: 100%;
-	border-collapse: collapse;
-	margin: 0 auto;
-	background-color: var(--input-color);
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 0 auto 1em auto;
+	background-color: var(--card);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	overflow: hidden;
+	font-size: 0.92rem;
 }
 	thead {
-		background-color: silver;
+		background-color: var(--raised);
+		color: var(--text);
 	}
 		th, td {
 			text-align: center;
-			border: 1px solid black;
-			padding-left: 5px;
+			border-bottom: 1px solid var(--line);
+			border-right: 1px solid var(--line);
+			padding: 8px 12px;
+		}
+		th {
+			font-weight: 600;
+		}
+		tr > :last-child {
+			border-right: 0;
+		}
+		tbody tr:last-child > td, table > tr:last-child > td {
+			border-bottom: 0;
 		}
 
 
@@ -431,8 +553,8 @@ table {
 /** SPECIFIC *********************************************************/
 /*********************************************************************/
 .important {
-	font-weight: 500;
-	color: lightblue;
+	font-weight: 600;
+	color: var(--accent-ink);
 }
 .underlined {
 	text-decoration: underline;
@@ -443,66 +565,117 @@ table {
 
 /* Corrigé des items */
 .correction {
-	color: var(--done-color);
-	font: 0.8em "Trebuchet MS",Arial,sans-serif;
+	color: var(--pos);
+	font: 0.85rem var(--sans);
 }
 
 /* Evaluation IA */
 .correction_ai {
-	color: var(--font-color);
+	color: #fff;
 	background-color: var(--ai-color);
-	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+	font: 0.85rem var(--sans);
 }
 /* Appréciations du prof */
 .appreciation {
 	color: var(--prof-color);
-	font: 0.8em "Trebuchet MS",Arial,sans-serif ;
+	font: 0.85rem var(--sans);
+}
+
+/*********************************************************************/
+/** FORMULAIRES ******************************************************/
+/*********************************************************************/
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]), select, textarea) {
+	font-family: var(--sans);
+	font-size: 0.95rem;
+	color: var(--text);
+	background-color: var(--card);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	padding: 8px 10px;
+	transition: border-color .15s, box-shadow .15s;
+}
+:where(input, select, textarea)::placeholder {
+	color: var(--text-3);
+	opacity: 1;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea):focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--accent-wash);
+}
+input[type="checkbox"], input[type="radio"] {
+	accent-color: var(--accent);
 }
 
 /*********************************************************************/
 /** BOUTONS & SELECTEURS DE FICHIERS *********************************/
 /*********************************************************************/
-button, input::file-selector-button {
-	padding: 6px 12px;
-	background-color: var(--second-color);
-	color: var(--font-color);
-	border: 3px solid var(--second-color);
-	border-radius: 10px;
+button {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-weight: 500;
+	line-height: 1.25;
+	padding: 8px 14px;
+	background-color: var(--accent);
+	color: #fff;
+	border: 1px solid var(--accent);
+	border-radius: var(--r-ctl);
 	cursor: pointer;
-	margin: 2px 5px;
-	transition: filter 0.2s, transform 0.2s;
+	margin: 2px 4px;
+	transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
 }
-	button:hover, input::file-selector-button:hover {
-		filter: brightness(0.7);
+	button:hover {
+		background-color: var(--accent-ink);
+		border-color: var(--accent-ink);
 	}
-	button:disabled{
-		filter: brightness(0.5);
+	button:disabled {
+		background-color: var(--raised);
+		border-color: var(--line);
+		color: var(--text-3);
 		cursor: not-allowed !important;
 	}
-	input[type="file"]::file-selector-button:disabled {
-		filter: brightness(0.5);
+input::file-selector-button {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-weight: 500;
+	padding: 6px 12px;
+	background-color: var(--card);
+	color: var(--text);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	cursor: pointer;
+	margin: 2px 10px 2px 0;
+	transition: background-color .15s, border-color .15s;
+}
+	input::file-selector-button:hover {
+		background-color: var(--raised);
+		border-color: var(--text-3);
+	}
+	input[type="file"]:disabled::file-selector-button {
+		color: var(--text-3);
+		background-color: var(--raised);
 		cursor: not-allowed !important;
 	}
+input[type="file"] {
+	font-family: var(--sans);
+	font-size: 0.85rem;
+	color: var(--text-2);
+	max-width: 100%;
+}
 
-	/* Animation du bouton de sauvegarde */
+	/* Animation du bouton de sauvegarde (retour visuel après clic) */
 	@keyframes savePulse {
-		0% { box-shadow: 0 0 0 0 rgba(114, 137, 218, 0);	}
-		50% { box-shadow: 0 0 0 8px rgba(114, 137, 218, 0.35); }
-		100% { box-shadow: 0 0 0 0 rgba(114, 137, 218, 0); }
+		0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+		40% { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.30); }
+		100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
 	}
 	button#save_button.save-pulse {
 		animation: savePulse 0.8s ease-out;
-		filter: none !important;
 	}
-
-/******************************************/
-/** A ETUDIER SERIEUSEMENT **/
 
 .bottom {
 	display: flex;
 }
-
-
 
 
 /************************************************/
@@ -511,88 +684,84 @@ button, input::file-selector-button {
 
 /* Overlay */
 #unsavedModal {
-    position: fixed;
-    inset: 0;
-    display: none;
-    z-index: 99999;
-
-    background: rgba(0, 0, 0, 0.7);
-
-    justify-content: center;
-    align-items: center;
+	position: fixed;
+	inset: 0;
+	display: none;
+	z-index: 99999;
+	background: rgba(17, 24, 39, 0.5);
+	justify-content: center;
+	align-items: center;
 }
 
 /* Boîte centrale */
 #unsavedModal .modal-box {
-    background: var(--black-color);
-    color: var(--font-color);
-
-    padding: 24px;
-    border-radius: 8px;
-
-    width: 90%;
-    max-width: 420px;
-
-    border: 1px solid var(--input-color);
-
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-
-    font-size: 14px;
+	background: var(--card);
+	color: var(--text);
+	padding: 24px;
+	border-radius: var(--r-card);
+	width: 90%;
+	max-width: 440px;
+	border: 1px solid var(--line-strong);
+	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.18);
+	font-size: 15px;
 }
 
 /* Texte */
 #unsavedModal .modal-box p {
-    margin-bottom: 20px;
-    line-height: 1.5;
-    text-align: left;
-    opacity: 0.9;
+	margin-bottom: 20px;
+	line-height: 1.5;
+	text-align: left;
 }
 
 /* Boutons */
 #unsavedModal .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
 }
 
 /* Reset + style */
 #unsavedModal button {
-    all: unset;
-    cursor: pointer;
-
-    padding: 8px 14px;
-    border-radius: 5px;
-
-    font-size: 13px;
-
-    border: 1px solid var(--input-color);
-    background: transparent;
-    color: var(--font-color);
-
-    transition: all 0.15s ease;
+	all: unset;
+	cursor: pointer;
+	padding: 8px 14px;
+	border-radius: var(--r-ctl);
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-weight: 500;
+	border: 1px solid var(--line-strong);
+	background: var(--card);
+	color: var(--text);
+	transition: background-color .15s, border-color .15s, color .15s;
 }
-
-/* Hover léger */
 #unsavedModal button:hover {
-    border-color: var(--second-color);
-    color: var(--second-color);
+	background: var(--raised);
 }
 
 /* Bouton principal (enregistrer) */
 #unsavedModal #saveAndLeave {
-    border-color: var(--second-color);
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+}
+#unsavedModal #saveAndLeave:hover {
+	background: var(--accent-ink);
+	border-color: var(--accent-ink);
 }
 
-/* Focus (accessibilité propre) */
-#unsavedModal button:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(114, 137, 218, 0.4);
+/* Focus (accessibilité) */
+#unsavedModal button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
 /* Responsive */
 @media (max-width: 480px) {
-    #unsavedModal .modal-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
+	#unsavedModal .modal-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	#unsavedModal button {
+		text-align: center;
+	}
 }

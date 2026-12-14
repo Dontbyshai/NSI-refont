@@ -9,44 +9,84 @@ div.Act {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 10px;
-	margin: 0;
-	border-radius: 10px;
+	gap: 16px;
+	padding: 12px 14px;
+	margin: 0 0 8px 0;
+	background-color: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	transition: border-color .15s, background-color .15s;
 }
 div.Act:hover {
-	background: var(--input-color);
+	background: var(--card);
+	border-color: var(--line-strong);
 }
 	div.Act > button.activite {
-		background-color: var(--input-color);
-		border: 3px solid var(--second-color);
-		border-radius: 10px;
+		background-color: var(--bilan-color);
+		border: 1px solid var(--line-strong);
+		border-left: 4px solid var(--accent);
+		border-radius: var(--r-ctl);
 		padding: 8px 14px;
-		margin: 0 10px 0 0;
-		font-size: 0.8em;
-		flex: 0 0 200px;
-		color: black;
+		margin: 0;
+		font-size: 0.9rem;
+		font-weight: 600;
+		line-height: 1.3;
+		text-align: left;
+		flex: 0 0 220px;
+		color: var(--text);
+		transition: border-color .15s, box-shadow .15s;
+	}
+	div.Act > button.activite:hover {
+		background-color: var(--bilan-color);
+		border-color: var(--accent);
+		border-left-color: var(--accent);
+		color: var(--text);
+		box-shadow: 0 1px 0 var(--accent);
 	}
 		/* Utilisé lors des allègement de programme du bac */
 		div.Act button.activite.allegement {
-			background-image: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,.5) 3px, rgba(255,255,255,.5) 6px);
+			background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,.65) 4px, rgba(255,255,255,.65) 8px);
 		}
 		div.Act > button.activite.Prem {
-			border-color: var(--premiere-color);
+			border-left-color: #0f766e;
 		}
 		div.Act > button.activite.Term {
-			border-color: var(--terminale-color);
+			border-left-color: #3b5b8a;
 		}
 		div.Act > button.activite.opened {
 			background-color: var(--bilan-color);
 		}
+		/* Activité verrouillée (non encore ouverte par l'enseignant) */
+		div.Act > button.activite.locked,
+		div.Act > button.activite:disabled {
+			background-color: var(--raised);
+			border-color: var(--line);
+			border-left-color: #9aa3b2;
+			color: var(--text-2);
+			font-weight: 500;
+			cursor: not-allowed;
+		}
+		div.Act > button.activite.locked:hover,
+		div.Act > button.activite:disabled:hover {
+			box-shadow: none;
+			background-color: var(--raised);
+			border-color: var(--line);
+			border-left-color: #9aa3b2;
+		}
 	div.Act p.description {
 		margin: 0;
 		flex: 5 5 auto;
+		font-size: 0.92rem;
+		color: var(--text-2);
 	}
 	div.Act span.BO {
-		color: var(--second-color);
-		font-size: 0.6em;
+		display: block;
+		color: var(--accent);
+		font-size: 0.8rem;
 		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		margin-top: 2px;
 	}
 
 
@@ -58,17 +98,33 @@ div#endPage {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	margin-top: 8px;
 }
 	div#endPage > button {
-		flex: 0 0 50px;
-		height: 50px;
-		background-color: transparent;
-		border-width: 0px;
+		flex: 0 0 52px;
+		height: 52px;
+		margin: 0;
+		background-color: var(--card);
+		border: 1px solid var(--line-strong);
+		border-radius: 50%;
 		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
+		div#endPage > button:hover {
+			background-color: var(--accent-wash);
+			border-color: var(--accent);
+		}
+		div#endPage > button:disabled {
+			background-color: var(--bg);
+			opacity: .55;
+		}
 		div#endPage > button > img {
-			height: 100%;
-			width: 100%;
+			height: 26px;
+			width: 26px;
+			/* la flèche d'origine est bleu-violet : on la ramène vers le vert-bleu du site */
+			filter: hue-rotate(-52deg) saturate(1.2) brightness(.78);
 		}
 	div#endPage > h3 {
 		flex: 1 0 auto;
@@ -84,10 +140,6 @@ div#endPage {
 		animation-name: clignoter;
 		animation-iteration-count: infinite;
 		transition: none;
+		border-color: var(--accent);
+		background-color: var(--accent-wash);
 	}
-	@keyframes clignoter {
-		0%   { opacity:1; }
-		40%  { opacity:0; }
-		100% { opacity:1; }
-	}
-	

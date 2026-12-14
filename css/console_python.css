@@ -2,18 +2,18 @@
 CONSOLES PYTHON
 ************************************************************************/
 fieldset.pyFieldset {
-	box-shadow: 0px 0px 20px #131416;
-	padding: 20px;
-	row-gap: 10px;
+	padding: 16px 24px 24px 24px;
+	row-gap: 14px;
 }
 fieldset.pyFieldset pre {
-	border-radius: 15px;
+	border-radius: var(--r-ctl);
 }
 fieldset.pyFieldset label {
-	font-size: 0.7em;
-	letter-spacing: 1px;
-	color: var(--second-color);
-	flex: 0 0 15px;   /* Hauteur des labels */
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	color: var(--text-2);
+	flex: 0 0 18px;   /* Hauteur des labels */
 }
 
 
@@ -30,76 +30,82 @@ fieldset.pyFieldset > div.top {
 	/* Statement = paragraph + tasks */
 	fieldset.pyFieldset > div.top > div.statement {
 		flex-grow: 1;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		row-gap: 5px;
+		row-gap: 8px;
 	}
 		fieldset.pyFieldset > div.top > div.statement > div.tasks {
-			font-size: 0.9em;
+			font-size: 0.92rem;
+			color: var(--text);
+			background: var(--accent-wash);
+			border-radius: var(--r-ctl);
+			padding: 8px 12px;
+		}
+		fieldset.pyFieldset > div.top > div.statement > div.tasks p {
+			margin: 2px 0;
 		}
 
 	/* Button bar = exécution, aide, assertions, suivant */
-	fieldset.pyFieldset > div.top > div.buttonBar{
-		flex: 0 0 100px;
+	fieldset.pyFieldset > div.top > div.buttonBar {
+		flex: 0 0 110px;
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
-		row-gap: 5px;
+		row-gap: 6px;
 		margin: 0;
 	}
 		fieldset.pyFieldset > div.top > div.buttonBar > button {
-			width: 100px;
-			font-size: 0.7em;
+			width: 110px;
+			font-size: 0.85rem;
 			margin: 0;
 		}
 
 
 /*********************************************************/
 /* Parties correspondant au code: inputs, code, résultat */
-/*********************************************************/ 
+/*********************************************************/
 fieldset.pyFieldset > div.middle {
 	display: flex;
 	justify-content: space-between;
-	column-gap: 10px;
+	column-gap: 12px;
 	width: 100%;
 	min-height: 100px;
 }
 	fieldset.pyFieldset > div.middle > div {
 		display: flex;
 		flex-direction: column;
-		row-gap: 3px;
+		row-gap: 4px;
+		min-width: 0;
 	}
-	
+
 	/* INPUTS */
-	fieldset.pyFieldset > div.middle > div.mainInputField{
+	fieldset.pyFieldset > div.middle > div.mainInputField {
 		flex: 1 1 15%;
 	}
 		fieldset.pyFieldset > div.middle > div.mainInputField textarea {
 			flex: 10 0 auto;
-			font-size: 0.9em;
+			font-size: 0.9rem;
+			font-family: var(--mono);
 		}
 	/* CODE */
 	fieldset.pyFieldset > div.middle > div.mainCodeField {
 		flex: 4 1 65%;
 	}
-		/*fieldset.pyFieldset > div.middle > div.mainCodeField > textarea {
-			width: 100%;
-			white-space: pre;
-			flex: 10 0 auto;
-			overflow-y: hidden;
-		}*/
 	/* OUTPUT */
-	fieldset.pyFieldset > div.middle > div.mainOutputField{
+	fieldset.pyFieldset > div.middle > div.mainOutputField {
 		flex: 1 1 15%;
 	}
 		fieldset.pyFieldset > div.middle > div.mainOutputField pre {
 			width: 100%;
-			padding: 15px 5px;
+			padding: 14px 12px;
 			flex: 10 0 auto;
 			white-space: pre-wrap;
-			background-color: darkgrey;
-			color: var(--main-color);
+			background-color: #111827;
+			border-color: #111827;
+			color: #e5e7eb;
 			margin: 0;
+			font-size: 0.85rem;
 		}
 
 
@@ -108,8 +114,8 @@ fieldset.pyFieldset > div.middle {
 /* Titre des assertions                          */
 /*************************************************/
 fieldset.pyFieldset > p.assertionTitle {
-	font-size: 16px;
-	font-weight: bold;
+	font-size: 1rem;
+	font-weight: 600;
 	margin: 0;
 }
 
@@ -117,32 +123,33 @@ fieldset.pyFieldset > p.assertionTitle {
 
 /********************************************************************************/
 /* Partie correspondant aux assertions: inputs output expected check et message */
-/********************************************************************************/ 
+/********************************************************************************/
 fieldset.pyFieldset > div.bottom {
 	width: 100%;
 	display: flex;
 	justify-content: space-between;
-	column-gap: 10px;
+	column-gap: 12px;
 }
 	fieldset.pyFieldset > div.bottom pre {
-		background-color: var(--input-color);
-		padding: 15px 10px;
-		border: none;
-		color: var(--font-color);
+		background-color: var(--bg);
+		padding: 12px 10px;
+		border: 1px solid var(--line-strong);
+		color: var(--text);
 		width: -webkit-fill-available;
 		min-height: 50px;
 		margin: 0;
 	}
 	fieldset.pyFieldset > div.bottom textarea {
-		padding: 15px 10px;
+		padding: 12px 10px;
 	}
 
 /* Partie correspondant aux assertions */
 fieldset.pyFieldset > div.bottom > div#assertionCol {
 	flex: 1 1 80%;
+	min-width: 0;
 	display: grid;
 	grid-template-columns: 3fr 3fr 3fr 1fr;
-	gap: 5px;
+	gap: 6px;
 }
 		fieldset.pyFieldset > div.bottom > div#assertionCol > .input {
 			grid-column: 1;
@@ -162,8 +169,8 @@ fieldset.pyFieldset > div.bottom > div#assertionCol {
 		/* Checks */
 		fieldset.pyFieldset > div.bottom > div#assertionCol > div.check > img {
 			margin-left: 10px;
-			width: 30px;
-			height: 30px;
+			width: 28px;
+			height: 28px;
 		}
 
 
@@ -172,29 +179,61 @@ fieldset.pyFieldset > div.bottom > div#assertionCol {
 fieldset.pyFieldset > div.bottom > #messageCol {
 	flex: 1 1 20%;
 	max-width: 300px;
-	border-left: 4px solid;
-	border-top: 4px solid;
-	border-bottom: 4px solid;
-	border-color: var(--second-color);
-	border-radius: 10px 0 0 10px;
-	padding: 10px;
-	box-shadow: -5px 0px 10px #00000059;
+	border: 1px solid var(--line-strong);
+	border-left: 4px solid var(--accent);
+	border-radius: 0 var(--r-card) var(--r-card) 0;
+	background: var(--bg);
+	padding: 12px;
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-start;
 }
 fieldset.pyFieldset > div.bottom > #messageCol label {	/* "Messages" */
-	font-size: 16px;
-	font-weight: bold;
-	margin: 1rem;
-	text-align: center;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text);
+	margin: 0 0 8px 0;
+	text-align: left;
 }
 fieldset.pyFieldset > div.bottom > #messageCol > div {	/* zone à remplir en cas de message */
 	flex: 20 1 auto;
 	display: flex;
 	flex-direction: column;
-	row-gap: 5px;
+	row-gap: 6px;
 }
 
-
-
+/* Petits écrans : tout s'empile */
+@media (max-width: 900px) {
+	fieldset.pyFieldset > div.top {
+		flex-direction: column;
+		row-gap: 10px;
+	}
+	fieldset.pyFieldset > div.top > div.buttonBar {
+		flex: none;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	fieldset.pyFieldset > div.top > div.buttonBar > button {
+		width: auto;
+	}
+	fieldset.pyFieldset > div.middle,
+	fieldset.pyFieldset > div.bottom {
+		flex-direction: column;
+		row-gap: 12px;
+	}
+	fieldset.pyFieldset > div.middle > div,
+	fieldset.pyFieldset > div.bottom > div {
+		flex: none;
+		width: 100%;
+	}
+	fieldset.pyFieldset > div.bottom > #messageCol {
+		max-width: none;
+		border-radius: var(--r-card);
+		border-left-width: 1px;
+		border-top: 4px solid var(--accent);
+	}
+	fieldset.pyFieldset > div.bottom > div#assertionCol {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) 40px;
+	}
+}

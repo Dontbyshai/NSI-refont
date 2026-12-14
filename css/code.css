@@ -2,77 +2,87 @@
 ELEMENTS DE CODE
 ********************************************************/
 code {
-	padding: 0 5px;
-	border: 1px solid;
-	border-radius: 3px;
-	background-color: var(--input-color);
+	font-family: var(--mono);
+	font-size: 0.88em;
+	padding: 1px 6px;
+	border: 1px solid var(--line-strong);
+	border-radius: 5px;
+	background-color: var(--raised);
+	color: var(--text);
 }
 
 pre {
+	font-family: var(--mono);
+	font-size: 0.88rem;
+	line-height: 1.55;
 	tab-size: 7;
 	box-sizing: border-box;
-	border: 1px solid;
+	border: 1px solid var(--line-strong);
 	width: 100% !important;
 	margin-right: 0;
 	display: flex;
+	overflow: auto;
 }
 pre[class*=language-] {
-  border-radius: 10px;
+	border-radius: var(--r-ctl);
+	background: #f8fafc;
 }
 pre div.code-logo {
-	flex: 0 0 30px;
+	flex: 0 0 34px;
 	padding: 5px;
 	vertical-align: top;
-	border-right: 1px solid;
+	border-right: 1px solid var(--line-strong);
 }
 pre div.code-logo img {
-	width: 30px;
+	width: 24px;
 	margin: 0 auto;
+	display: block;
 }
 pre code {
 	border: none;
+	background: transparent;
+	padding: 0 8px;
+	font-size: inherit;
 }
 
 pre.answer {
-    white-space: pre-wrap;
+	white-space: pre-wrap;
 	border: 0;
 	margin: 5px;
 }
 
 /***********************************************************************/
-/* Mise en forme des zones de code */
+/* Mise en forme des zones de code : un liseré de couleur discret selon le langage */
 /***********************************************************************/
 
 pre.language-python {
-	border: 1px solid yellow;
+	border-left: 3px solid #d4a017;
 }
 
 code.Assembleur, pre.language-assembleur {
-	border-color: lightgrey;
+	border-color: #94a3b8;
 }
 
 code.Hypertext, pre.language-markup {
-	border-color: red;
+	border-left: 3px solid #dc2626;
 }
 
 code.CSS, pre.language-css {
-	border-color: blue;
+	border-left: 3px solid #2563eb;
 }
 
 code.Javascript, pre.language-javascript {
-	border-color: gold;
+	border-left: 3px solid #ca8a04;
 }
 
 code.Algorithme, pre.language-algorithm {
-	border-color: grey;
+	border-left: 3px solid #64748b;
 }
 
 code.SQL, pre.language-sql {
-    border-color: grey;
+	border-left: 3px solid #64748b;
 }
 
 code.Shell, pre.language-shell {
-    border-color: #FFCCFF;
+	border-left: 3px solid #db2777;
 }
-
-

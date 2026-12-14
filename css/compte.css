@@ -1,66 +1,107 @@
+/***********************************************************************/
+/* Page "Compte" : carte d'identité + paramètres                       */
+/***********************************************************************/
 div#carte {
 	display: flex;
 	flex-flow: row wrap;
-	background-color: var(--input-color);
+	gap: 8px 32px;
+	align-items: flex-start;
 	justify-content: flex-start;
-    font-family: "DM sans", sans-serif;
+	background-color: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	padding: 24px;
+	font-family: var(--sans);
 }
 
 /* Photo d'identité */
 div#carte figure#photo {
-	flex: 0 0 100px;
-	margin: 0 10px 0 0;
+	flex: 0 0 104px;
+	width: 104px;
+	margin: 0;
+	padding: 4px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--raised);
 }
 div#carte figure#photo img {
 	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	border-radius: 50%;
+	display: block;
 }
 
 /* Informations utilisateur */
 div#carte div#informations {
 	display: flex;
 	flex-flow: column nowrap;
-	margin: 0 30px 0 0;
-	padding: 10px;
+	margin: 0;
+	padding: 0;
 	justify-content: flex-start;
+	min-width: 220px;
 }
 div#carte div#informations p {
-	margin: 0 0 5px 20px;
+	margin: 0 0 6px 0;
+	color: var(--text-2);
 }
 div#carte div#informations p.titre {
-	margin: 10px 0 5px 0;
-	font-size: 1.2em;
-	color: var(--second-color);
+	margin: 0 0 10px 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--text);
 }
 
 /* Paramètres */
 div#carte div#parametres {
-	/*background-color: var(--second-color);*/
 	display: flex;
 	flex-flow: column nowrap;
-	padding: 10px;
+	padding: 0;
 }
 div#carte div#parametres p {
-	margin: 0 0 5px 20px;
+	margin: 0 0 8px 0;
 	display: flex;
 	flex-flow: row wrap;
 	align-items: center;
+	gap: 8px;
+	color: var(--text-2);
 }
 div#carte div#parametres p.titre {
-	color: var(--font-color);
-	font-size: 1.2em;
-	margin: 10px 0 5px 0;
+	color: var(--text);
+	font-size: 1.25rem;
+	font-weight: 600;
+	margin: 0 0 10px 0;
 }
 div#carte div#parametres button {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	margin: 0 0 0 10px;
+	margin: 0;
+	background-color: var(--card);
+	color: var(--text);
+	border-color: var(--line-strong);
+}
+div#carte div#parametres button:hover {
+	background-color: var(--raised);
+	border-color: var(--text-3);
+}
+div#carte div#parametres button:disabled {
+	opacity: 1;
 }
 div#carte div#parametres img {
 	width: 20px;
-	margin-right: 5px;
+	margin-right: 8px;
+	border-radius: 2px;
 }
-div#carte div#parametres p button.chosen {
-	border: solid 2px var(--font-color);
-	filter: brightness(1);
+div#carte div#parametres p button.chosen,
+div#carte div#parametres p button.chosen:disabled {
+	background-color: var(--accent-wash);
+	border: 1px solid var(--accent);
+	color: var(--accent-ink);
+	font-weight: 600;
+}
+@media (max-width: 600px) {
+	div#carte {
+		padding: 16px;
+	}
 }

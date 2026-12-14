@@ -4,7 +4,9 @@ div#file_console_team {
 }
 
 div#file_console_team div.fileinput input[type='file'] {
-	border: 1px solid var(--second-color);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	background: var(--card);
 }
 
 div#file_console_team div.fileinput button.delete {
@@ -12,35 +14,41 @@ div#file_console_team div.fileinput button.delete {
 	width: 34px;
 	background: none;
 	border: none;
+	padding: 0;
+	margin: 0;
 	grid-row: 1;
 	grid-column: 3;
+}
+div#file_console_team div.fileinput button.delete:hover {
+	background: #fbeaea;
 }
 	div#file_console_team div.fileinput button.delete img {
 		height: 20px;
 	}
-	
+
 fieldset.reports {
 	align-items: stretch;
 }
 
 div.report {
-	border: 1px solid var(--second-color);
-	border-radius: 5px;
-	padding: 5px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-ctl);
+	background: var(--bg);
+	padding: 8px 10px;
 	margin: 5px;
 	width: auto;
 }
 	div.report p {
-		font-size: 0.7em;
+		font-size: 0.85rem;
 	}
 
 /* Ici on gère le cas où la console de saisie n'est pas active */
 div#file_console_team.is-disabled {
-    opacity: 0.5;
+	opacity: 0.5;
 }
 div#file_console_team.is-disabled button,
 div#file_console_team.is-disabled input,
 div#file_console_team.is-disabled textarea,
 div#file_console_team.is-disabled select {
-    pointer-events: none;
+	pointer-events: none;
 }
