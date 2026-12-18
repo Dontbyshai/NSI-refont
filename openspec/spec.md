@@ -6,7 +6,7 @@
 - **Character.** Calme, précis, studieux.
 - **World.** Un cahier de travail papier crème et crayon graphite, posé sur un bureau clair, avec une touche de lavande pour marquer la page active et les exercices en cours.
 - **Moments.** Les barres de progression d'activité (remplissage discret lavande sur piste pierre) et la console d'exercice Python (éditeur lisible, boutons nets, sortie claire sur surface papier).
-- **Signature.** Un filet vertical lavande de 2px sur la section active de la barre latérale et sur les encadrés d'exercice, sans aucune autre décoration.
+- **Signature.** Le portrait d'al-Khwârizmî du logo v4, et un filet vertical lavande de 2px sur la section active de la barre latérale et sur les encadrés d'exercice, sans aucune autre décoration.
 
 ## 2. Audit du site d'origine (signs of slop / dette visuelle)
 
@@ -56,3 +56,30 @@
 - Contraste WCAG AA (≥ 4.5:1) vérifié sur tous les textes, boutons et champs.
 - Les 12 pages du site d'origine rendent proprement sans modifier une seule ligne de leur HTML.
 - Déployé en HTTPS 200 sur `https://nsi.shai.biz`.
+
+
+## 7. Mise à jour v2.1 (demandes de Shaï)
+
+### Logo v4
+- Logo retenu en v4 : « C · Silhouette », portrait d'al-Khwârizmî de face + « Alkhwarizmique », commit `d108b4b`, identique dans la v4.1.
+- Intégré dans `refonte-v2.css` en image SVG encodée (propriété CSS `content` sur `nav#headernav > img` et `img#logo_nsi`). Aucun fichier image à ajouter. Il passe en clair en mode sombre. Menu replié : seul le portrait reste visible.
+
+### Mode clair / mode sombre
+- Clair : palette crème inchangée.
+- Sombre, dérivé de l'ardoise : fond `#1B1D21`, barre latérale `#16181B`, cartes `#22252A`, survol `#2C3037`, bordures `#32363D` / `#444A53`, texte `#ECEAE1` / `#A9AEB5` / `#949BA3`, accent lavande `#B9ADEA` (texte sombre `#1B1D21` sur les boutons lavande). Tous les contrastes de texte sont ≥ 4,5:1.
+- Automatique avec `prefers-color-scheme: dark`. Choix manuel via `data-theme="dark"` ou `data-theme="light"` sur `<html>`, mémorisé dans `localStorage` (`nsi-v2-theme`).
+- Code Prism et consoles lisibles dans les deux modes.
+
+### Menu rétractable
+- Bouton à icône « panneau » à côté du logo (ordinateur ≥ 960 px). Le menu se replie en rail de 72 px avec les icônes seules et des infobulles au survol ou au focus clavier. Le contenu s'élargit avec une transition de 200 ms.
+- État mémorisé (`nsi-v2-nav`). Sur téléphone, le menu hamburger existant est conservé.
+
+### Icônes
+- Un seul jeu d'icônes linéaires, 16 px, trait 1,5 : menu (accueil, ressources, activités, Python, projets, idées), déconnexion, thème, repli du menu, Sauvegarder, Exécuter, correction, précédent / suivant. Aucun emoji.
+
+### Accueil : Ma progression
+- Bloc ajouté par `refonte-v2.js` après « Bienvenue » : carte « Progression globale » (pourcentage, terminées sur ouvertes, en cours, à commencer, barre), carte « Par rubrique » (Activités, Python, Projets), liste « À reprendre ».
+- Source : l'attribut `percent` des boutons d'activité sur les listes, mémorisé dans `localStorage` lors de la visite. Aucun changement côté serveur. Sans donnée, une phrase invite à ouvrir les listes.
+
+### Installation
+- `refonte-v2.css` collé à la fin de `css/team.css` ; `refonte-v2.js` (facultatif mais conseillé) collé à la fin de `js/app-events.js`. 0 nouveau fichier.

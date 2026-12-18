@@ -1,44 +1,65 @@
 # Installer la refonte v2 par simple copier-coller
 
-Cette refonte a été conçue pour que vous n'ayez **aucun code PHP ni HTML à modifier**, **aucune police à installer** et **aucun nouveau fichier obligatoire à créer**. Tout le fonctionnement du site (formulaires, navigation, sauvegarde, console Python Skulpt, coloration Prism, menu mobile) reste strictement identique.
+Cette refonte ne demande **aucun code PHP ni HTML à modifier** et **aucun nouveau fichier obligatoire**. Tout le fonctionnement du site (formulaires, navigation, sauvegarde, console Python Skulpt, coloration Prism, menu mobile) reste identique.
+
+Elle apporte :
+- le **logo v4** (portrait d'al-Khwârizmî + « Alkhwarizmique »), intégré directement dans le CSS ;
+- le style calme inspiré de kedge.notianote.fr, avec la palette lavande / pierre / crème / ardoise ;
+- des **icônes linéaires** unifiées (16 px, trait 1,5) dans le menu, la déconnexion, Sauvegarder, Exécuter, la correction et les flèches précédent / suivant ;
+- le **mode clair et le mode sombre** (automatique selon l'appareil, ou au choix avec un bouton) ;
+- un **menu latéral rétractable** sur ordinateur (mémorisé d'une page à l'autre) ;
+- un bloc **« Ma progression »** sur la page d'accueil, façon tableau de bord.
+
+Avant de commencer : faites une copie de sauvegarde de `css/team.css` et `js/app-events.js`.
 
 ---
 
-## Méthode 1 — Zéro nouveau fichier (recommandée, 30 secondes)
+## 1. Le style (obligatoire) : coller dans `css/team.css`
 
-Sur votre serveur, toutes les pages chargent déjà `css/team.css` en toute dernière feuille de style.
+`css/team.css` est déjà la dernière feuille de style chargée sur toutes les pages.
 
-1. Faites une copie de sauvegarde de `css/team.css` (par exemple `css/team.css.bak`).
-2. Ouvrez `css/team.css` et allez tout en bas du fichier.
-3. Copiez l'intégralité du fichier `refonte-v2.css` de ce dépôt et collez-le à la fin de `css/team.css`.
-4. Enregistrez et rechargez le site (`Ctrl+F5` ou `Cmd+Shift+R`).
+1. Ouvrez `css/team.css` et allez tout en bas.
+2. Copiez tout le contenu de `refonte-v2.css` et collez-le à la fin de `css/team.css`.
+3. Enregistrez.
 
-C'est tout : **0 fichier ajouté, 0 balise modifiée.**
+Sans JavaScript, le site a déjà le nouveau style, le logo v4, les icônes, et le mode sombre automatique si l'appareil est réglé en sombre.
 
----
+## 2. Les boutons et la progression (conseillé) : coller dans `js/app-events.js`
 
-## Méthode 2 — Un seul fichier séparé (si vous préférez garder `team.css` intact)
+`js/app-events.js` est déjà chargé sur toutes les pages, y compris la connexion et l'inscription.
 
-1. Copiez le fichier `refonte-v2.css` dans votre dossier `css/`.
-2. Dans votre gabarit d'en-tête HTML (là où est chargé `css/team.css`), ajoutez cette unique ligne juste après :
+1. Ouvrez `js/app-events.js` et allez tout en bas.
+2. Copiez tout le contenu de `refonte-v2.js` et collez-le à la fin de `js/app-events.js`.
+3. Enregistrez et rechargez le site (`Ctrl+F5` ou `Cmd+Shift+R`).
 
+Ce script ajoute seulement des éléments d'affichage. Il ne touche ni aux formulaires, ni aux envois, ni aux fonctions existantes.
+
+**Autre possibilité (1 nouveau fichier)** : déposer `refonte-v2.js` dans `js/` et ajouter dans l'en-tête, après `app-events.js` :
 ```html
-<link rel="stylesheet" href="css/refonte-v2.css">
+<script src="js/refonte-v2.js" defer></script>
 ```
+
+---
+
+## Ce que fait chaque partie
+
+| Élément | Sans JavaScript | Avec `refonte-v2.js` |
+|---|---|---|
+| Logo v4 (menu, connexion, inscription) | oui | oui |
+| Icônes linéaires | oui | oui |
+| Mode sombre automatique (réglage de l'appareil) | oui | oui |
+| Bouton « Mode sombre / Mode clair » mémorisé | non | oui |
+| Menu rétractable (rail d'icônes 72 px, infobulles) | non | oui |
+| « Ma progression » sur l'accueil | non | oui |
+
+### Ma progression
+Sur les listes **Activités**, **Python** et **Projets**, le site indique déjà la progression de chaque activité (attribut `percent` des boutons). Le script la mémorise dans le navigateur de l'élève (`localStorage`) et l'affiche sur l'accueil : progression globale, activités terminées / en cours / à commencer, moyenne par rubrique et activités à reprendre. Aucune donnée n'est envoyée au serveur. Tant que l'élève n'a pas ouvert ces listes, l'accueil affiche une phrase qui l'invite à le faire.
+
+### Menu rétractable
+Le bouton à côté du logo replie le menu en rail d'icônes ; le portrait du logo reste visible. Au survol d'une icône, son nom apparaît. Sur téléphone, le menu hamburger existant est conservé.
 
 ---
 
 ## Revenir en arrière
 
-- **Méthode 1 :** restaurez `css/team.css.bak` (ou supprimez le bloc collé en bas de `css/team.css`).
-- **Méthode 2 :** supprimez la ligne `<link>` ajoutée.
-
----
-
-## Palette et principes utilisés
-
-- **Crème (fond principal) :** `#FAF9ED`
-- **Pierre (surface secondaire et bordures 1px) :** `#DFDFD6`
-- **Ardoise (texte et chrome) :** `#555C63` / `#23272B`
-- **Lavande (accent unique, contrasté AA) :** `#A393DC` / `#6151A6`
-- **Zéro dépendance externe bloquante :** fonctionne aussi bien sur le réseau du lycée hors-ligne grâce à la pile typographique système (`SF Pro / Inter / Segoe UI` et `SF Mono / Menlo / Consolas`).
+Restaurez les copies de sauvegarde de `css/team.css` et `js/app-events.js` (ou supprimez les blocs collés à la fin).

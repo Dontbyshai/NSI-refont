@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Alkhwarizmique · Aperçu de la refonte v2</title>
+<title>Alkhwarizmique · Aperçu de la refonte v2.1</title>
 <link rel="icon" href="/v2/img/logo_icon.svg">
 <style>
 :root {
@@ -96,7 +96,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
 
   <section class="hero">
     <div>
-      <h1>Une interface calme et lisible, sans toucher au code PHP</h1>
+      <h1>Refonte v2.1 : logo v4, modes clair et sombre, menu rétractable</h1>
       <p class="lead">Cette version adapte directement les pages envoyées au navigateur par le site NSI Alkhwarizmique. Barre latérale fixe, hiérarchie claire et palette papier crème / lavande : aucune structure HTML n'est modifiée.</p>
       <div class="actions">
         <a class="btn primary" href="/v2/pages/01-accueil.html">Ouvrir la refonte v2</a>
@@ -105,15 +105,16 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
     </div>
     <aside class="install-card">
       <h2>Mise en place côté enseignant</h2>
-      <p>Un seul bloc CSS à copier-coller. Zéro nouveau fichier obligatoire, zéro police à héberger, zéro modification PHP.</p>
+      <p>Deux blocs à copier-coller dans des fichiers déjà présents. Zéro nouveau fichier obligatoire, zéro modification PHP.</p>
       <ol class="install-steps">
         <li>Ouvrir <code>css/team.css</code> (déjà chargé en dernier sur chaque page).</li>
         <li>Coller le contenu de <code>refonte-v2.css</code> à la fin du fichier.</li>
+        <li>Coller le contenu de <code>refonte-v2.js</code> à la fin de <code>js/app-events.js</code> (thème, menu rétractable, progression).</li>
         <li>Enregistrer et recharger la page.</li>
       </ol>
       <div class="actions">
         <button class="btn" type="button" id="copyCssBtn">Copier refonte-v2.css</button>
-        <a class="btn" href="/refonte-v2.css" target="_blank" rel="noopener">Voir le CSS</a>
+        <button class="btn" type="button" id="copyJsBtn">Copier refonte-v2.js</button>
       </div>
     </aside>
   </section>
@@ -174,7 +175,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
   </div>
 
   <footer>
-    <span>Aperçu statique non indexé (nsi.shai.biz) — données anonymisées</span>
+    <span>Aperçu statique non indexé (nsi.shai.biz), données anonymisées · <a href="/COPIER-COLLER.md">Guide copier-coller</a></span>
     <span>Dépôt GitHub : Dontbyshai/NSI-refont</span>
   </footer>
 </div>
@@ -188,6 +189,17 @@ document.getElementById("copyCssBtn").addEventListener("click", function () {
     setTimeout(function () { btn.textContent = "Copier refonte-v2.css"; }, 2200);
   }).catch(function () {
     location.href = "/refonte-v2.css";
+  });
+});
+document.getElementById("copyJsBtn").addEventListener("click", function () {
+  var btn = this;
+  fetch("/refonte-v2.js").then(function (r) { return r.text(); }).then(function (txt) {
+    return navigator.clipboard.writeText(txt);
+  }).then(function () {
+    btn.textContent = "JS copié dans le presse-papiers";
+    setTimeout(function () { btn.textContent = "Copier refonte-v2.js"; }, 2200);
+  }).catch(function () {
+    location.href = "/refonte-v2.js";
   });
 });
 </script>
