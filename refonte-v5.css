@@ -1,0 +1,2436 @@
+/* ============================================================================
+   ALKHWARIZMIQUE (NSI) — REFONTE v5
+   Architecture : Copier-coller (0 nouveau fichier requis)
+   Installation : Coller à la fin de css/team.css (ou charger après team.css)
+   Palette      : Lavande (#A393DC / #6151A6) · Pierre (#DFDFD6) ·
+                  Crème (#FAF9ED) · Ardoise (#555C63 / #23272B)
+   Référence    : Style calme & structuré inspiré de kedge.notianote.fr
+   ============================================================================ */
+
+:root {
+	/* Palette 4 gouttes + échelle neutre */
+	--nsi-canvas: #FAF9ED;
+	--nsi-sidebar: #F2F1E6;
+	--nsi-surface: #FFFFFF;
+	--nsi-surface-soft: #F5F4E9;
+	--nsi-hover: #E8E7DC;
+	--nsi-border: #DFDFD6;
+	--nsi-border-strong: #C9C9BE;
+
+	--nsi-ink: #23272B;
+	--nsi-ink-2: #555C63;
+	--nsi-ink-3: #687078;
+
+	--nsi-accent: #A393DC;
+	--nsi-accent-strong: #6151A6;
+	--nsi-accent-hover: #4E408E;
+	--nsi-accent-wash: #EFEBF9;
+	--nsi-accent-track: #E2DCF5;
+
+	--nsi-pos: #2D7A52;
+	--nsi-pos-wash: #E6F2EC;
+	--nsi-neg: #B83B3B;
+	--nsi-neg-wash: #F9EAEA;
+	--nsi-warn: #8A6116;
+	--nsi-warn-wash: #F8F0DC;
+
+	--nsi-sidebar-w: 256px;
+	--nsi-radius-sm: 6px;
+	--nsi-radius-md: 10px;
+	--nsi-radius-lg: 14px;
+	--nsi-radius-xl: 16px;
+	--nsi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--nsi-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+	--nsi-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	/* Remappage des variables héritées du site (y compris styles inline PHP) */
+	--main-color: #FAF9ED;
+	--second-color: #6151A6;
+	--third-color: #A393DC;
+	--font-color: #23272B;
+	--input-color: #FFFFFF;
+	--black-color: #F2F1E6;
+	--admin-color: #555C63;
+	--progress-color: #2D7A52;
+	--sidenav-color: #F2F1E6;
+	--menu-color: #555C63;
+	--deconnexion-color: #B83B3B;
+	--hover-color: #E8E7DC;
+	--link-color: #6151A6;
+	--done-color: #E2DCF5;
+	--tp-color: #555C63;
+	--bilan-color: #F2F1E6;
+	--allegement-color: #F2F1E6;
+	--premiere-color: #6151A6;
+	--terminale-color: #555C63;
+	--prof-color: #2D7A52;
+	--invite-color: #687078;
+	--code-font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	--code-font-size: 13px;
+	--code-line-height: 1.55;
+}
+
+/* ============================================================================
+   1. BASE & TYPOGRAPHIE
+   ============================================================================ */
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--nsi-canvas);
+	color-scheme: light;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background-color: var(--nsi-canvas);
+	color: var(--nsi-ink);
+	font-family: var(--nsi-font);
+	font-size: 14px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	display: flex;
+	flex-direction: column;
+}
+
+button, input, select, textarea {
+	font-family: var(--nsi-font);
+	color: var(--nsi-ink);
+}
+
+:focus-visible {
+	outline: 2px solid var(--nsi-accent-strong);
+	outline-offset: 2px;
+	border-radius: var(--nsi-radius-sm);
+}
+
+::selection {
+	background-color: var(--nsi-accent-wash);
+	color: var(--nsi-ink);
+}
+
+a {
+	color: var(--nsi-accent-strong);
+	text-decoration: underline;
+	text-decoration-color: rgba(97, 81, 166, 0.35);
+	text-underline-offset: 3px;
+	transition: color 140ms var(--nsi-ease), text-decoration-color 140ms var(--nsi-ease);
+}
+
+a:hover {
+	color: var(--nsi-accent-hover);
+	text-decoration-color: var(--nsi-accent-hover);
+}
+
+header {
+	display: none;
+}
+
+/* Titres */
+main h1,
+main > h2 {
+	font-family: var(--nsi-font);
+	font-size: 24px;
+	line-height: 32px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--nsi-ink);
+	margin: 0 0 20px;
+	padding: 0;
+	text-align: left;
+	text-transform: none;
+	border: 0;
+	text-shadow: none;
+}
+
+main h3 {
+	font-family: var(--nsi-font);
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--nsi-ink);
+	margin: 28px 0 12px;
+	padding: 0 0 8px;
+	border-bottom: 1px solid var(--nsi-border);
+	text-align: left;
+}
+
+main > h2 + h3 {
+	margin-top: 8px;
+}
+
+main h4 {
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+	color: var(--nsi-ink);
+	margin: 20px 0 8px;
+}
+
+main p {
+	margin: 0 0 12px;
+	color: var(--nsi-ink);
+	max-width: 76ch;
+}
+
+main ul,
+main ol {
+	margin: 0 0 16px;
+	padding-left: 20px;
+	max-width: 76ch;
+	color: var(--nsi-ink);
+}
+
+main li {
+	margin-bottom: 8px;
+}
+
+.important {
+	display: inline-block;
+	background-color: var(--nsi-accent-wash);
+	color: var(--nsi-accent-hover);
+	font-weight: 500;
+	padding: 1px 6px;
+	border-radius: var(--nsi-radius-sm);
+	font-family: var(--nsi-mono);
+	font-size: 12.5px;
+}
+
+/* ============================================================================
+   2. BARRE LATÉRALE FIXE DESKTOP (nav#headernav — coquille kedge.notianote.fr)
+   ============================================================================ */
+nav#headernav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	width: var(--nsi-sidebar-w);
+	background-color: var(--nsi-sidebar);
+	border-right: 1px solid var(--nsi-border);
+	box-shadow: none;
+	padding: 20px 12px 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	gap: 16px;
+	overflow-y: auto;
+	z-index: 60;
+}
+
+/* Marque en haut de la barre latérale */
+nav#headernav > img {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	margin: 0 0 4px 8px;
+	padding: 6px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: 12px;
+	flex-shrink: 0;
+}
+
+nav#headernav > ul:not(#shortmenu) {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 auto;
+	align-items: stretch;
+	justify-content: flex-start;
+	flex-wrap: nowrap;
+	width: 100%;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+nav#headernav > ul:not(#shortmenu) > li {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	border-bottom: none;
+}
+
+nav#headernav > ul:not(#shortmenu) > li.chosen {
+	border-bottom: none;
+}
+
+nav#headernav .menu_general_button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 36px;
+	padding: 0 12px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: var(--nsi-radius-md);
+	background: transparent;
+	color: var(--nsi-ink);
+	font-family: var(--nsi-font);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1;
+	text-align: left;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background-color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease), color 140ms var(--nsi-ease);
+}
+
+nav#headernav .menu_general_button:hover {
+	background-color: var(--nsi-hover);
+	color: var(--nsi-ink);
+	transform: none;
+}
+
+/* Élément actif : surface blanche + filet signature lavande 2px */
+nav#headernav > ul:not(#shortmenu) > li.chosen > .menu_general_button,
+nav#sidenav > ul:not(#shortmenu) > li.chosen > .menu_general_button {
+	background-color: var(--nsi-surface);
+	border-color: var(--nsi-border);
+	box-shadow: inset 3px 0 0 var(--nsi-accent-strong);
+	color: var(--nsi-ink);
+	font-weight: 500;
+}
+
+/* Icônes linéaires SVG (16px, trait 1.5px, aucun emoji) */
+nav#headernav > ul:not(#shortmenu) button.menu_general_button::before,
+nav#sidenav > ul:not(#shortmenu) button.menu_general_button::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	background-color: var(--nsi-ink-2);
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: 16px 16px;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: 16px 16px;
+	transition: background-color 140ms var(--nsi-ease);
+}
+
+nav#headernav > ul:not(#shortmenu) > li.chosen > button.menu_general_button::before,
+nav#sidenav > ul:not(#shortmenu) > li.chosen > button.menu_general_button::before {
+	background-color: var(--nsi-accent-strong);
+}
+
+button.menu_general_button[value="menu.home"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6'/%3E%3C/svg%3E");
+}
+
+button.menu_general_button[value="menu.ressources"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+}
+
+button.menu_general_button[value="menu.activities:normal"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E");
+}
+
+button.menu_general_button[value="menu.activities:python"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E");
+}
+
+button.menu_general_button[value="menu.activities:projet"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+}
+
+button.menu_general_button[value="menu.wall"]::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+}
+
+/* Pied de la barre latérale : Compte + Déconnexion */
+nav#headernav > ul#shortmenu {
+	margin-top: auto;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--nsi-border);
+	display: flex;
+	flex-direction: row;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	list-style: none;
+}
+
+nav#headernav > ul#shortmenu > li {
+	margin: 0;
+	border: 0;
+}
+
+nav#headernav > ul#shortmenu > li:first-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button {
+	height: 40px;
+	padding: 0 8px;
+	gap: 10px;
+}
+
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button::after,
+nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button::after {
+	content: "Mon compte";
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+nav#headernav > ul#shortmenu > li.chosen > button.menu_general_button {
+	background-color: var(--nsi-surface);
+	border-color: var(--nsi-border);
+	box-shadow: inset 3px 0 0 var(--nsi-accent-strong);
+}
+
+nav#headernav ul#shortmenu img.avatar,
+nav#sidenav ul#shortmenu img.avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid var(--nsi-border-strong);
+	flex-shrink: 0;
+}
+
+nav#headernav a#deconnexion,
+nav#sidenav a#deconnexion {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border-radius: var(--nsi-radius-md);
+	border: 1px solid transparent;
+	background: transparent;
+}
+
+nav#headernav a#deconnexion:hover,
+nav#sidenav a#deconnexion:hover {
+	background-color: var(--nsi-neg-wash);
+	border-color: rgba(184, 59, 59, 0.25);
+}
+
+nav#headernav a#deconnexion img,
+nav#sidenav a#deconnexion img {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	opacity: 0.78;
+}
+
+/* ============================================================================
+   3. NAVIGATION MOBILE (section#hamburger existante, sans JS supplémentaire)
+   ============================================================================ */
+section#hamburger {
+	display: none;
+}
+
+@media (max-width: 959px) {
+	nav#headernav {
+		display: none;
+	}
+
+	section#hamburger {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		position: sticky;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 56px;
+		padding: 0 16px;
+		background-color: var(--nsi-sidebar);
+		border-bottom: 1px solid var(--nsi-border);
+		z-index: 80;
+	}
+
+	section#hamburger::before {
+		content: "Alkhwarizmique · NSI";
+		margin-right: auto;
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--nsi-ink);
+	}
+
+	#openBtn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--nsi-radius-md);
+		border: 1px solid var(--nsi-border-strong);
+		background-color: var(--nsi-surface);
+		text-decoration: none;
+		position: static;
+	}
+
+	#burger-icon {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		width: 18px;
+	}
+
+	#burger-icon span {
+		display: block;
+		width: 18px;
+		height: 1.5px;
+		background-color: var(--nsi-ink);
+		border-radius: 2px;
+		margin: 0;
+	}
+
+	nav#sidenav {
+		position: fixed;
+		top: 0;
+		right: -280px;
+		width: 272px;
+		height: 100%;
+		background-color: var(--nsi-sidebar);
+		border-left: 1px solid var(--nsi-border);
+		box-shadow: -8px 0 24px rgba(35, 39, 43, 0.08);
+		padding: 56px 12px 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		transition: right 200ms var(--nsi-ease);
+		z-index: 100;
+	}
+
+	nav#sidenav.active {
+		right: 0;
+	}
+
+	nav#sidenav a#closeBtn {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 36px;
+		height: 36px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: var(--nsi-radius-md);
+		font-size: 22px;
+		line-height: 1;
+		color: var(--nsi-ink-2);
+		text-decoration: none;
+	}
+
+	nav#sidenav a#closeBtn:hover {
+		background-color: var(--nsi-hover);
+		color: var(--nsi-ink);
+	}
+
+	nav#sidenav > ul:not(#shortmenu) {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	nav#sidenav button.menu_general_button {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		height: 40px;
+		padding: 0 12px;
+		border-radius: var(--nsi-radius-md);
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--nsi-ink);
+		font-size: 14px;
+		font-weight: 400;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	nav#sidenav button.menu_general_button:hover {
+		background-color: var(--nsi-hover);
+	}
+
+	nav#sidenav > ul#shortmenu {
+		margin-top: auto;
+		padding-top: 12px;
+		border-top: 1px solid var(--nsi-border);
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	nav#sidenav > ul#shortmenu > li {
+		width: auto;
+	}
+}
+
+/* ============================================================================
+   4. ZONE DE CONTENU PRINCIPAL (div#layout, section#corps, main)
+   ============================================================================ */
+div#layout {
+	flex: 1 0 auto;
+	display: flex;
+	margin-left: var(--nsi-sidebar-w);
+	background-color: var(--nsi-canvas);
+	transition: none;
+}
+
+section#corps {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	gap: 24px;
+	max-width: 1160px;
+	width: 100%;
+	padding: 32px 40px 48px;
+	margin: 0;
+}
+
+section#corps > main {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+	max-width: 960px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+/* Pages sans barre latérale (login / register) */
+body:not(:has(nav#headernav)) div#layout,
+body:not(:has(nav#headernav)) footer {
+	margin-left: 0;
+}
+
+@media (max-width: 1120px) {
+	section#corps {
+		flex-direction: column;
+		padding: 24px 24px 40px;
+	}
+}
+
+@media (max-width: 959px) {
+	div#layout {
+		margin-left: 0;
+	}
+	section#corps {
+		padding: 20px 16px 36px;
+	}
+}
+
+/* ============================================================================
+   5. BARRE DE PROGRESSION D'ACTIVITÉ (#menu_progression)
+   ============================================================================ */
+section#menu_progression {
+	margin-left: var(--nsi-sidebar-w);
+	padding: 12px 40px;
+	background-color: var(--nsi-surface);
+	border-bottom: 1px solid var(--nsi-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	position: relative;
+	z-index: 20;
+}
+
+section#menu_progression div.part {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	padding: 4px;
+	background-color: var(--nsi-surface-soft);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-md);
+}
+
+section#menu_progression button.progress {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 30px;
+	min-width: 30px;
+	padding: 0 10px;
+	margin: 0;
+	border-radius: var(--nsi-radius-sm);
+	border: 1px solid var(--nsi-border-strong);
+	background-color: var(--nsi-surface);
+	color: var(--nsi-ink-2);
+	font-size: 12.5px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	box-shadow: none;
+	transition: background-color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease), color 140ms var(--nsi-ease);
+}
+
+section#menu_progression button.progress:hover:not(:disabled) {
+	background-color: var(--nsi-hover);
+	color: var(--nsi-ink);
+}
+
+section#menu_progression button.progress.done {
+	background-color: var(--nsi-pos-wash);
+	border-color: rgba(45, 122, 82, 0.28);
+	color: var(--nsi-pos);
+}
+
+section#menu_progression button.progress.chosen,
+section#menu_progression button.progress.current {
+	background-color: var(--nsi-accent-strong);
+	border-color: var(--nsi-accent-strong);
+	color: #FFFFFF;
+}
+
+section#menu_progression button.progress.off,
+section#menu_progression button.progress:disabled {
+	background-color: var(--nsi-sidebar);
+	border-color: var(--nsi-border);
+	color: var(--nsi-ink-3);
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+@media (max-width: 959px) {
+	section#menu_progression {
+		margin-left: 0;
+		padding: 12px 16px;
+	}
+}
+
+/* ============================================================================
+   6. CARTES D'ACTIVITÉS, PYTHON ET PROJETS (div.Act)
+   ============================================================================ */
+div.Act {
+	display: grid;
+	grid-template-columns: 248px minmax(0, 1fr);
+	align-items: center;
+	gap: 20px;
+	padding: 16px 20px;
+	margin: 0 0 12px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	transition: border-color 140ms var(--nsi-ease), background-color 140ms var(--nsi-ease);
+}
+
+div.Act:hover {
+	background-color: var(--nsi-surface);
+	border-color: var(--nsi-border-strong);
+}
+
+div.Act > button.activite {
+	width: 100%;
+	min-height: 44px;
+	margin: 0;
+	padding: 10px 14px;
+	border: 1px solid var(--nsi-border-strong);
+	border-left-width: 3px;
+	border-radius: var(--nsi-radius-md);
+	background-color: var(--nsi-sidebar);
+	color: var(--nsi-ink);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.35;
+	text-align: left;
+	cursor: pointer;
+	box-shadow: none;
+	transition: border-color 140ms var(--nsi-ease), transform 120ms var(--nsi-ease);
+}
+
+div.Act > button.activite.Prem {
+	border-left-color: var(--nsi-accent-strong);
+}
+
+div.Act > button.activite.Term {
+	border-left-color: var(--nsi-ink-2);
+}
+
+div.Act > button.activite.opened:hover {
+	border-color: var(--nsi-accent-strong);
+}
+
+div.Act > button.activite.opened:active {
+	transform: scale(0.985);
+}
+
+div.Act > button.activite.locked,
+div.Act > button.activite:disabled {
+	background-image: none !important;
+	background-color: var(--nsi-sidebar) !important;
+	border-color: var(--nsi-border);
+	border-left-color: var(--nsi-border-strong);
+	color: var(--nsi-ink-3);
+	cursor: not-allowed;
+	opacity: 0.72;
+}
+
+div.Act > p.description {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--nsi-ink-2);
+	max-width: none;
+}
+
+@media (max-width: 720px) {
+	div.Act {
+		grid-template-columns: 1fr;
+		gap: 12px;
+		padding: 16px;
+	}
+}
+
+/* ============================================================================
+   7. RESSOURCES (table#logiciels -> grille de cartes)
+   ============================================================================ */
+table#logiciels {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: transparent;
+	border: 0;
+	margin: 12px 0 24px;
+}
+
+table#logiciels tbody {
+	display: block;
+}
+
+table#logiciels tr {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+	gap: 12px;
+}
+
+table#logiciels td,
+table#logiciels td.leftcol {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 16px 12px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	transition: border-color 140ms var(--nsi-ease), background-color 140ms var(--nsi-ease);
+}
+
+table#logiciels td:hover {
+	border-color: var(--nsi-accent);
+	background-color: var(--nsi-surface);
+}
+
+table#logiciels td a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	color: var(--nsi-ink);
+	font-weight: 500;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+table#logiciels img.miniature {
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+	margin: 0;
+}
+
+/* Tableaux génériques dans le contenu */
+main table:not(#logiciels) {
+	width: 100%;
+	border-collapse: collapse;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	overflow: hidden;
+	margin: 16px 0;
+	font-size: 13.5px;
+}
+
+main table:not(#logiciels) th,
+main table:not(#logiciels) td {
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--nsi-border);
+	text-align: left;
+	color: var(--nsi-ink);
+}
+
+main table:not(#logiciels) th {
+	background-color: var(--nsi-surface-soft);
+	font-weight: 500;
+	color: var(--nsi-ink-2);
+}
+
+/* ============================================================================
+   8. CONSOLE LATÉRALE D'EXERCICE (section#console)
+   ============================================================================ */
+section#console {
+	flex: 0 0 264px;
+	width: 264px;
+	position: sticky;
+	top: 24px;
+	margin: 0;
+	padding: 20px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	box-shadow: none;
+}
+
+#console_title p {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--nsi-ink);
+	position: static;
+	opacity: 1;
+}
+
+#console_head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#save_button {
+	width: 100%;
+	height: 36px;
+	padding: 0 16px;
+	border-radius: var(--nsi-radius-md);
+	border: 1px solid var(--nsi-accent-strong);
+	background-color: var(--nsi-accent-strong);
+	color: #FFFFFF;
+	font-size: 13.5px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 140ms var(--nsi-ease), opacity 140ms var(--nsi-ease), transform 120ms var(--nsi-ease);
+}
+
+#save_button:hover:not(:disabled) {
+	background-color: var(--nsi-accent-hover);
+}
+
+#save_button:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+#save_button:disabled {
+	background-color: var(--nsi-sidebar);
+	border-color: var(--nsi-border);
+	color: var(--nsi-ink-3);
+	cursor: default;
+	opacity: 0.85;
+}
+
+#console_remark label {
+	display: block;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--nsi-ink-2);
+	margin-bottom: 6px;
+}
+
+#console_remark textarea {
+	width: 100%;
+	min-height: 160px;
+	max-height: 320px;
+	padding: 10px 12px;
+	background-color: var(--nsi-canvas);
+	border: 1px solid var(--nsi-border-strong);
+	border-radius: var(--nsi-radius-md);
+	color: var(--nsi-ink);
+	font-size: 13px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+@media (max-width: 1120px) {
+	section#console {
+		position: static;
+		width: 100%;
+		flex: 0 0 auto;
+	}
+	#console_remark textarea {
+		min-height: 88px;
+	}
+}
+
+/* ============================================================================
+   9. EXERCICES, FIELDSETS, FORMULAIRES & CONSOLE PYTHON
+   ============================================================================ */
+fieldset {
+	margin: 0 0 20px;
+	padding: 20px 24px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-left: 3px solid var(--nsi-accent);
+	border-radius: var(--nsi-radius-lg);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	align-items: stretch;
+	width: 100%;
+	box-shadow: none;
+}
+
+fieldset legend {
+	color: var(--nsi-ink);
+	font-size: 15px;
+	font-weight: 600;
+	text-shadow: none;
+	padding: 2px 10px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-sm);
+}
+
+fieldset p {
+	margin: 0;
+	width: 100%;
+	color: var(--nsi-ink);
+	max-width: none;
+}
+
+fieldset label {
+	color: var(--nsi-ink-2);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+textarea,
+fieldset input[type="text"],
+fieldset input[type="number"],
+fieldset input[type="email"],
+fieldset select {
+	width: 100%;
+	padding: 10px 12px;
+	background-color: var(--nsi-canvas);
+	border: 1px solid var(--nsi-border-strong);
+	border-radius: var(--nsi-radius-md);
+	color: var(--nsi-ink);
+	font-size: 13.5px;
+	line-height: 1.55;
+	transition: border-color 140ms var(--nsi-ease), box-shadow 140ms var(--nsi-ease), background-color 140ms var(--nsi-ease);
+}
+
+textarea:focus,
+fieldset input:focus,
+fieldset select:focus {
+	background-color: var(--nsi-surface);
+	border-color: var(--nsi-accent-strong);
+	box-shadow: 0 0 0 3px var(--nsi-accent-wash);
+	outline: none;
+}
+
+/* Boutons d'action dans les exercices */
+fieldset button,
+#endPage button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 16px;
+	border-radius: var(--nsi-radius-md);
+	border: 1px solid var(--nsi-border-strong);
+	background-color: var(--nsi-surface);
+	color: var(--nsi-ink);
+	font-size: 13.5px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease), transform 120ms var(--nsi-ease);
+}
+
+fieldset button:hover:not(:disabled),
+#endPage button:hover:not(:disabled) {
+	background-color: var(--nsi-hover);
+	border-color: var(--nsi-ink-3);
+}
+
+fieldset button:active:not(:disabled),
+#endPage button:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+#runButton,
+#nextButton {
+	background-color: var(--nsi-accent-strong);
+	border-color: var(--nsi-accent-strong);
+	color: #FFFFFF;
+}
+
+#runButton:hover:not(:disabled),
+#nextButton:hover:not(:disabled) {
+	background-color: var(--nsi-accent-hover);
+	border-color: var(--nsi-accent-hover);
+}
+
+#endPage {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--nsi-border);
+}
+
+/* Pièces jointes et rapports d'équipe */
+.file_console {
+	background-color: var(--nsi-surface-soft);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-md);
+	padding: 12px 16px;
+}
+
+div#file_console_team div.fileinput input[type="file"] {
+	border: 1px solid var(--nsi-border-strong);
+	border-radius: var(--nsi-radius-sm);
+	padding: 6px;
+	background-color: var(--nsi-surface);
+}
+
+div.report {
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-md);
+	padding: 12px;
+	margin: 4px 0;
+	background-color: var(--nsi-surface-soft);
+}
+
+/* Console Python (fieldset.pyFieldset) */
+fieldset.pyFieldset {
+	box-shadow: none;
+	padding: 20px 24px;
+	gap: 16px;
+}
+
+fieldset.pyFieldset > div.top {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+}
+
+fieldset.pyFieldset > div.top > div.buttonBar {
+	flex: 0 0 128px;
+	gap: 8px;
+}
+
+fieldset.pyFieldset > div.top > div.buttonBar > button {
+	width: 100%;
+}
+
+fieldset.pyFieldset label {
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--nsi-ink-2);
+}
+
+.mainOutputField,
+#item4191Output,
+#item4191Message {
+	background-color: var(--nsi-surface-soft);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-md);
+	padding: 12px;
+	font-family: var(--nsi-mono);
+	font-size: 13px;
+	color: var(--nsi-ink);
+}
+
+/* ============================================================================
+   10. BLOCS DE CODE & COLORATION SYNTAXIQUE (papier clair, lisible)
+   ============================================================================ */
+code {
+	font-family: var(--nsi-mono);
+	font-size: 12.5px;
+	padding: 2px 6px;
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-sm);
+	background-color: var(--nsi-surface-soft);
+	color: var(--nsi-ink);
+}
+
+pre,
+pre[class*="language-"] {
+	background-color: var(--nsi-surface-soft) !important;
+	border: 1px solid var(--nsi-border) !important;
+	border-radius: var(--nsi-radius-md) !important;
+	padding: 14px 16px !important;
+	margin: 12px 0 !important;
+	color: var(--nsi-ink) !important;
+	font-family: var(--nsi-mono) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+	text-shadow: none !important;
+	overflow-x: auto;
+}
+
+pre code,
+pre[class*="language-"] code {
+	background: transparent !important;
+	border: 0 !important;
+	padding: 0 !important;
+	color: var(--nsi-ink) !important;
+	text-shadow: none !important;
+}
+
+pre div.code-logo {
+	border-right: 1px solid var(--nsi-border);
+	padding: 4px 10px 4px 0;
+	margin-right: 12px;
+}
+
+/* Jetons Prism harmonisés avec la palette */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata { color: #687078 !important; }
+.token.punctuation { color: #555C63 !important; }
+.token.keyword,
+.token.boolean { color: #6151A6 !important; font-weight: 500; }
+.token.function,
+.token.class-name { color: #3D3273 !important; }
+.token.string,
+.token.char { color: #2D7A52 !important; }
+.token.number,
+.token.constant { color: #8A5A00 !important; }
+.token.operator { color: #555C63 !important; background: transparent !important; }
+
+.copy-btn {
+	top: 8px;
+	right: 8px;
+	padding: 4px 10px;
+	font-size: 12px;
+	border: 1px solid var(--nsi-border-strong);
+	border-radius: var(--nsi-radius-sm);
+	background-color: var(--nsi-surface);
+	color: var(--nsi-ink-2);
+	opacity: 0.9;
+	text-shadow: none;
+}
+
+.copy-btn:hover {
+	opacity: 1;
+	background-color: var(--nsi-hover);
+	color: var(--nsi-ink);
+	filter: none;
+}
+
+.copy-btn svg {
+	stroke: var(--nsi-ink-2);
+}
+
+/* ============================================================================
+   11. PAGE COMPTE (#carte) & MUR À IDÉES (iframe)
+   ============================================================================ */
+div#carte {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	padding: 24px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	font-family: var(--nsi-font);
+}
+
+div#carte figure#photo {
+	margin: 0;
+	width: 96px;
+}
+
+div#carte figure#photo img {
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid var(--nsi-border);
+}
+
+div#carte div#informations,
+div#carte div#parametres {
+	margin: 0;
+	padding: 0;
+	gap: 6px;
+}
+
+div#carte div#informations p,
+div#carte div#parametres p {
+	margin: 0 0 6px;
+	color: var(--nsi-ink-2);
+	font-size: 14px;
+}
+
+div#carte div#informations p.titre,
+div#carte div#parametres p.titre {
+	margin: 0 0 12px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--nsi-ink);
+}
+
+div#carte div#parametres button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 14px;
+	margin: 4px 8px 4px 0;
+	border-radius: var(--nsi-radius-md);
+	border: 1px solid var(--nsi-border-strong);
+	background-color: var(--nsi-surface);
+	color: var(--nsi-ink);
+	font-size: 13.5px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+div#carte div#parametres button.chosen {
+	background-color: var(--nsi-accent-wash);
+	border-color: var(--nsi-accent-strong);
+	color: var(--nsi-accent-hover);
+}
+
+@media (max-width: 780px) {
+	div#carte {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+}
+
+main iframe {
+	width: 100%;
+	min-height: 620px;
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	background-color: var(--nsi-surface);
+}
+
+/* ============================================================================
+   12. CONNEXION & INSCRIPTION (login.html, register.html)
+   ============================================================================ */
+body:not(:has(nav#headernav)) {
+	justify-content: center;
+	align-items: center;
+	padding: 32px 16px;
+	background-color: var(--nsi-canvas);
+}
+
+body:not(:has(nav#headernav)) main {
+	width: 100%;
+	max-width: 420px;
+	margin: 0 auto;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+img#logo_nsi {
+	width: 56px;
+	height: 56px;
+	object-fit: contain;
+	padding: 8px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: 14px;
+	margin: 0 auto 16px;
+	display: block;
+}
+
+h2.login {
+	font-size: 20px;
+	font-weight: 600;
+	color: var(--nsi-ink);
+	text-align: center;
+	margin: 0 0 8px;
+}
+
+p.register {
+	width: 100%;
+	max-width: 400px;
+	margin: 0 auto 16px;
+	font-size: 13.5px;
+	color: var(--nsi-ink-2);
+	text-align: center;
+}
+
+form.box {
+	width: 100%;
+	max-width: 400px;
+	margin: 0 auto;
+	padding: 28px 24px 24px;
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-xl);
+	box-shadow: 0 8px 24px rgba(35, 39, 43, 0.05);
+}
+
+input.box-input,
+select.box-choice {
+	width: 100%;
+	height: 44px;
+	margin: 0 0 14px;
+	padding: 0 14px;
+	background-color: var(--nsi-canvas);
+	border: 1px solid var(--nsi-border-strong);
+	border-radius: var(--nsi-radius-md);
+	color: var(--nsi-ink);
+	font-size: 14px;
+	transition: border-color 140ms var(--nsi-ease), box-shadow 140ms var(--nsi-ease), background-color 140ms var(--nsi-ease);
+}
+
+input.box-input:focus,
+select.box-choice:focus {
+	background-color: var(--nsi-surface);
+	border-color: var(--nsi-accent-strong);
+	box-shadow: 0 0 0 3px var(--nsi-accent-wash);
+	outline: none;
+}
+
+input.box-button {
+	width: 100%;
+	height: 44px;
+	margin: 4px 0 0;
+	border: 0;
+	border-radius: var(--nsi-radius-md);
+	background-color: var(--nsi-accent-strong);
+	color: #FFFFFF;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 140ms var(--nsi-ease), transform 120ms var(--nsi-ease);
+}
+
+input.box-button:hover {
+	background-color: var(--nsi-accent-hover);
+}
+
+input.box-button:active {
+	transform: scale(0.985);
+}
+
+p.box-register {
+	margin: 16px 0 0;
+	font-size: 13px;
+	color: var(--nsi-ink-2);
+	text-align: center;
+}
+
+p.box-register a {
+	color: var(--nsi-accent-strong);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+p.box-register a:hover {
+	text-decoration: underline;
+}
+
+/* ============================================================================
+   13. MODALE NON SAUVEGARDÉE & PIED DE PAGE
+   ============================================================================ */
+#unsavedModal {
+	background-color: rgba(35, 39, 43, 0.45);
+}
+
+#unsavedModal .modal-box {
+	background-color: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-xl);
+	padding: 24px;
+	color: var(--nsi-ink);
+	box-shadow: 0 12px 32px rgba(35, 39, 43, 0.12);
+}
+
+footer {
+	margin-top: auto;
+	margin-left: var(--nsi-sidebar-w);
+	padding: 20px 40px;
+	background-color: var(--nsi-canvas);
+	border-top: 1px solid var(--nsi-border);
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	text-align: left;
+}
+
+footer div#footer-left,
+footer div#footer-right {
+	flex: 0 0 auto;
+}
+
+footer div#footer-center {
+	flex: 1 1 auto;
+	opacity: 1;
+	margin: 0;
+}
+
+footer p {
+	margin: 0 0 4px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--nsi-ink-3);
+}
+
+#footer-center a {
+	color: var(--nsi-ink-2);
+}
+
+footer img {
+	height: 36px;
+	width: auto;
+	opacity: 0.85;
+}
+
+@media (max-width: 959px) {
+	footer {
+		margin-left: 0;
+		padding: 20px 16px;
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: left;
+	}
+}
+
+/* ============================================================================
+   14. CORRECTIFS DE SPÉCIFICITÉ & MOBILE (vérifiés visuellement)
+   ============================================================================ */
+body {
+	overflow-x: clip;
+}
+
+section#menu_progression {
+	justify-content: flex-start !important;
+}
+
+/* Activités verrouillées */
+div.Act > button.activite.locked,
+div.Act > button.activite.locked:hover,
+div.Act > button.activite:disabled {
+	background-image: none !important;
+	background-color: var(--nsi-sidebar) !important;
+	border-color: var(--nsi-border) !important;
+	border-left-color: var(--nsi-border-strong) !important;
+	color: var(--nsi-ink-3) !important;
+	opacity: 0.8 !important;
+}
+
+/* Bouton Sauvegarder désactivé */
+section#console #save_button:disabled,
+#save_button:disabled {
+	background-color: var(--nsi-sidebar) !important;
+	border: 1px solid var(--nsi-border) !important;
+	color: var(--nsi-ink-3) !important;
+	opacity: 1 !important;
+	cursor: default !important;
+}
+
+/* Boutons Correction et Pièces jointes */
+fieldset button[id^="corbtn"],
+fieldset button.correction {
+	background-color: var(--nsi-accent-wash) !important;
+	border: 1px solid var(--nsi-accent) !important;
+	color: var(--nsi-accent-hover) !important;
+	font-weight: 500 !important;
+	width: 100%;
+}
+
+fieldset button[id^="corbtn"]:hover,
+fieldset button.correction:hover {
+	background-color: var(--nsi-accent-track) !important;
+}
+
+.file_console,
+.file_console .fileinput {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	gap: 8px !important;
+	max-width: 100% !important;
+}
+
+.file_console input[type="file"] {
+	max-width: 100% !important;
+	font-size: 13px;
+}
+
+/* Logo sur les pages connexion / inscription */
+img#logo_nsi {
+	position: static !important;
+	top: auto !important;
+	left: auto !important;
+	transform: none !important;
+	margin: 0 auto 20px !important;
+	display: block !important;
+}
+
+/* Icône hamburger mobile propre */
+@media (max-width: 959px) {
+	#openBtn {
+		position: static !important;
+		top: auto !important;
+		right: auto !important;
+		width: 40px !important;
+		height: 40px !important;
+		padding: 0 !important;
+	}
+	#burger-icon {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 4px !important;
+		width: 18px !important;
+		height: 18px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	#burger-icon span {
+		display: block !important;
+		width: 18px !important;
+		height: 2px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		background-color: var(--nsi-ink) !important;
+		border-radius: 2px !important;
+		position: static !important;
+		transform: none !important;
+	}
+	section#corps,
+	section#corps > main,
+	fieldset {
+		max-width: 100% !important;
+		min-width: 0 !important;
+	}
+	fieldset {
+		padding: 16px !important;
+	}
+}
+
+/* Spécificité maximale pour les boutons désactivés (activités verrouillées + Sauvegarder) */
+body section#corps div.Act > button.activite.locked,
+body section#corps div.Act > button.activite:disabled,
+body section#corps section#console button#save_button:disabled {
+	background: var(--nsi-sidebar) !important;
+	background-color: var(--nsi-sidebar) !important;
+	background-image: none !important;
+	border: 1px solid var(--nsi-border) !important;
+	color: var(--nsi-ink-3) !important;
+	filter: none !important;
+	opacity: 0.85 !important;
+}
+
+/* ============================================================================
+   15. LOGO v4 (portrait d'al-Khwârizmî + « Alkhwarizmique »), intégré en CSS
+   Le logo choisi en v4 est embarqué en image SVG dans ce fichier : aucun
+   fichier image à ajouter. Il suit la couleur du texte (clair / sombre).
+   ============================================================================ */
+:root {
+	--nsi-logo-v4: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjIgNDgiIHdpZHRoPSIyMjIiIGhlaWdodD0iNDgiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQWxraHdhcml6bWlxdWUiPiA8ZGVmcz48bWFzayBpZD0icGMiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCI+PGcgZmlsbD0iI2ZmZiI+PHBhdGggZD0iTTEyIDIyLjJjLTEtNS43IDEuNS0xMC42IDUuNi0xM0MxOS44IDcuOSAyMS45IDcuMiAyNCA3LjJzNC4yLjcgNi40IDJjNC4xIDIuNCA2LjYgNy4zIDUuNiAxMy0zLjUgMS40LTcuNiAyLTEyIDJzLTguNS0uNi0xMi0yeiIvPjxwYXRoIGQ9Ik01IDQ4YzEtNiA1LjUtOS44IDExLjUtMTEgMi4xIDMuNiA0LjYgNS44IDcuNSA2LjYgMi45LS44IDUuNC0zIDcuNS02LjYgNiAxLjIgMTAuNSA1IDExLjUgMTF6Ii8+PC9nPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTMuNCAxOC40YzMuNSAxLjYgNyAyLjMgMTAuNiAyLjNzNy4xLS43IDEwLjYtMi4zTTE1LjYgMTMuNGM1LjQgMy4yIDExLjUgMi44IDE3LjItLjkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2LjYgMjYuNGMuNCA3IDMgMTMuMyA3LjQgMTYuOCA0LjQtMy41IDctOS44IDcuNC0xNi44LS45IDIuOC0yLjggNC44LTUuNCA1LjItLjYtLjUtMS4zLS44LTItLjhzLTEuNC4zLTIgLjhjLTIuNi0uNC00LjUtMi40LTUuNC01LjJ6IiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PHBhdGggZD0iTTE2LjYgMjYuNGMuNCA3IDMgMTMuMyA3LjQgMTYuOCA0LjQtMy41IDctOS44IDcuNC0xNi44LS45IDIuOC0yLjggNC44LTUuNCA1LjItLjYtLjUtMS4zLS44LTItLjhzLTEuNC4zLTIgLjhjLTIuNi0uNC00LjUtMi40LTUuNC01LjJ6IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjwvZGVmcz48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIGZpbGw9IiMwMDAiIG1hc2s9InVybCgjcGMpIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTYuNiAyMy42Yy4xIDEuMi4zIDIuNC42IDMuNE0zMS40IDIzLjZjLS4xIDEuMi0uMyAyLjQtLjYgMy40Ii8+PHBhdGggZD0iTTE5LjkgMjYuMmgyLjRNMjUuNyAyNi4yaDIuNCIvPjxwYXRoIGQ9Ik0yNCAyNi42djIuNCIvPjwvZz4gPHRleHQgeD0iNTgiIHk9IjMxLjUiIHRleHRMZW5ndGg9IjE2MCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiBmb250LWZhbWlseT0iJ0lCTSBQbGV4IE1vbm8nLCB1aS1tb25vc3BhY2UsICdTRiBNb25vJywgTWVubG8sIENvbnNvbGFzLCAnTGliZXJhdGlvbiBNb25vJywgJ0RlamFWdSBTYW5zIE1vbm8nLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIwIiBmaWxsPSIjMDAwIj5BbGtod2FyaXptaXF1ZTwvdGV4dD4gPC9zdmc+");
+	--nsi-portrait-v4: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFsa2h3YXJpem1pcXVlIj4gPGRlZnM+PG1hc2sgaWQ9InBjIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiPjxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Ik0xMiAyMi4yYy0xLTUuNyAxLjUtMTAuNiA1LjYtMTNDMTkuOCA3LjkgMjEuOSA3LjIgMjQgNy4yczQuMi43IDYuNCAyYzQuMSAyLjQgNi42IDcuMyA1LjYgMTMtMy41IDEuNC03LjYgMi0xMiAycy04LjUtLjYtMTItMnoiLz48cGF0aCBkPSJNNSA0OGMxLTYgNS41LTkuOCAxMS41LTExIDIuMSAzLjYgNC42IDUuOCA3LjUgNi42IDIuOS0uOCA1LjQtMyA3LjUtNi42IDYgMS4yIDEwLjUgNSAxMS41IDExeiIvPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTEzLjQgMTguNGMzLjUgMS42IDcgMi4zIDEwLjYgMi4zczcuMS0uNyAxMC42LTIuM00xNS42IDEzLjRjNS40IDMuMiAxMS41IDIuOCAxNy4yLS45IiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0xNi42IDI2LjRjLjQgNyAzIDEzLjMgNy40IDE2LjggNC40LTMuNSA3LTkuOCA3LjQtMTYuOC0uOSAyLjgtMi44IDQuOC01LjQgNS4yLS42LS41LTEuMy0uOC0yLS44cy0xLjQuMy0yIC44Yy0yLjYtLjQtNC41LTIuNC01LjQtNS4yeiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjxwYXRoIGQ9Ik0xNi42IDI2LjRjLjQgNyAzIDEzLjMgNy40IDE2LjggNC40LTMuNSA3LTkuOCA3LjQtMTYuOC0uOSAyLjgtMi44IDQuOC01LjQgNS4yLS42LS41LTEuMy0uOC0yLS44cy0xLjQuMy0yIC44Yy0yLjYtLjQtNC41LTIuNC01LjQtNS4yeiIgZmlsbD0iI2ZmZiIvPjwvbWFzaz48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMDAwIiBtYXNrPSJ1cmwoI3BjKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE2LjYgMjMuNmMuMSAxLjIuMyAyLjQuNiAzLjRNMzEuNCAyMy42Yy0uMSAxLjItLjMgMi40LS42IDMuNCIvPjxwYXRoIGQ9Ik0xOS45IDI2LjJoMi40TTI1LjcgMjYuMmgyLjQiLz48cGF0aCBkPSJNMjQgMjYuNnYyLjQiLz48L2c+ICA8L3N2Zz4=");
+	--nsi-rail-w: 72px;
+}
+
+nav#headernav > img,
+.nsi-brand-row > img,
+img#logo_nsi {
+	content: var(--nsi-logo-v4) !important;
+	object-fit: contain !important;
+	object-position: left center !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+}
+
+nav#headernav > img,
+.nsi-brand-row > img {
+	width: 186px !important;
+	height: 40px !important;
+	margin: 0 0 0 6px !important;
+}
+
+img#logo_nsi {
+	width: 222px !important;
+	height: 48px !important;
+	object-position: center !important;
+	margin: 0 auto 24px !important;
+}
+
+/* ============================================================================
+   16. ICÔNES LINÉAIRES UNIFIÉES (16px, trait 1.5, une seule colonne)
+   ============================================================================ */
+button.menu_general_button[value="menu.home"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6'/%3E%3C/svg%3E"); }
+button.menu_general_button[value="menu.ressources"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E"); }
+button.menu_general_button[value="menu.activities:normal"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E"); }
+button.menu_general_button[value="menu.activities:python"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E"); }
+button.menu_general_button[value="menu.activities:projet"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
+button.menu_general_button[value="menu.wall"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"); }
+
+nav#headernav a#deconnexion img,
+nav#sidenav a#deconnexion img { display: none !important; }
+nav#headernav a#deconnexion::before,
+nav#sidenav a#deconnexion::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background-color: var(--nsi-ink-2);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+nav#headernav a#deconnexion:hover::before,
+nav#sidenav a#deconnexion:hover::before { background-color: var(--nsi-neg); }
+
+#save_button,
+#runButton,
+fieldset button.correction,
+#previousButton,
+#nextButton { gap: 8px !important; }
+
+#save_button::before,
+#runButton::before,
+fieldset button.correction::before,
+#previousButton::before,
+#nextButton::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: 16px 16px;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: 16px 16px;
+}
+#save_button { display: inline-flex !important; align-items: center; justify-content: center; }
+#save_button::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpolyline points='17 21 17 13 7 13 7 21'/%3E%3Cpolyline points='7 3 7 8 15 8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpolyline points='17 21 17 13 7 13 7 21'/%3E%3Cpolyline points='7 3 7 8 15 8'/%3E%3C/svg%3E"); }
+#runButton { display: inline-flex !important; align-items: center; justify-content: center; }
+#runButton::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='6 4 20 12 6 20 6 4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='6 4 20 12 6 20 6 4'/%3E%3C/svg%3E"); }
+fieldset button.correction { display: inline-flex !important; align-items: center; justify-content: center; }
+fieldset button.correction::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+#previousButton::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E"); }
+#nextButton::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E"); }
+#previousButton img,
+#nextButton img { display: none !important; }
+#previousButton,
+#nextButton {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 40px !important;
+	height: 40px !important;
+	padding: 0 !important;
+	border-radius: var(--nsi-radius-md) !important;
+	border: 1px solid var(--nsi-border-strong) !important;
+	background: var(--nsi-surface) !important;
+	color: var(--nsi-ink-2) !important;
+}
+#previousButton:hover:not(:disabled),
+#nextButton:hover:not(:disabled) { background: var(--nsi-hover) !important; color: var(--nsi-ink) !important; }
+#previousButton:disabled,
+#nextButton:disabled { opacity: 0.45 !important; cursor: default; }
+
+@media (max-width: 959px) {
+	#burger-icon span { height: 1.5px !important; }
+}
+
+/* ============================================================================
+   17. BOUTONS AJOUTÉS PAR refonte-v5.js (thème + menu rétractable)
+   Sans JavaScript, ces boutons n'existent pas et le site reste utilisable.
+   ============================================================================ */
+.nsi-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--nsi-ink-2);
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 140ms var(--nsi-ease), color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease);
+}
+.nsi-icon-btn:hover { background-color: var(--nsi-hover); color: var(--nsi-ink); }
+.nsi-icon-btn::before,
+.nsi-theme-btn .nsi-ico {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: 16px 16px;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: 16px 16px;
+}
+.nsi-collapse-btn::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='m16 10-2 2 2 2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='m16 10-2 2 2 2'/%3E%3C/svg%3E"); }
+html[data-nsi-nav="collapsed"] .nsi-collapse-btn::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='m14 10 2 2-2 2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='m14 10 2 2-2 2'/%3E%3C/svg%3E"); }
+.nsi-theme-btn .nsi-ico { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"] .nsi-theme-btn .nsi-ico { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) .nsi-theme-btn .nsi-ico { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E"); }
+	html[data-theme="light"] .nsi-theme-btn .nsi-ico { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E"); }
+}
+
+.nsi-brand-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 40px;
+	margin-bottom: 4px;
+}
+.nsi-brand-row > img { flex: 0 1 auto; min-width: 0; }
+
+.nsi-theme-btn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 36px;
+	padding: 0 12px;
+	margin: 8px 0 0;
+	border: 1px solid transparent;
+	border-radius: var(--nsi-radius-md);
+	background: transparent;
+	color: var(--nsi-ink-2);
+	font: 400 14px/1 var(--nsi-font);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 140ms var(--nsi-ease), color 140ms var(--nsi-ease);
+}
+.nsi-theme-btn:hover { background-color: var(--nsi-hover); color: var(--nsi-ink); }
+nav#headernav > .nsi-theme-btn + ul#shortmenu { margin-top: 0; }
+
+.nsi-theme-float {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	z-index: 90;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--nsi-border);
+	background: var(--nsi-surface);
+}
+@media (max-width: 959px) {
+	section#hamburger .nsi-theme-btn.nsi-mobile-theme {
+		width: 40px;
+		height: 40px;
+		margin: 0 8px 0 0;
+		padding: 0;
+		justify-content: center;
+		border: 1px solid var(--nsi-border-strong);
+		background: var(--nsi-surface);
+		color: var(--nsi-ink);
+	}
+	section#hamburger .nsi-mobile-theme .nsi-label { display: none; }
+}
+
+/* ============================================================================
+   18. MENU RÉTRACTABLE (rail d'icônes 72px, desktop uniquement)
+   ============================================================================ */
+@media (min-width: 960px) {
+	nav#headernav { transition: width 200ms var(--nsi-ease), padding 200ms var(--nsi-ease); }
+	div#layout, footer, section#menu_progression { transition: margin-left 200ms var(--nsi-ease); }
+
+	html[data-nsi-nav="collapsed"] { --nsi-sidebar-w: var(--nsi-rail-w); }
+	html[data-nsi-nav="collapsed"] nav#headernav { overflow: visible; }
+	html[data-nsi-nav="collapsed"] .nsi-brand-row { flex-direction: column; gap: 8px; }
+	html[data-nsi-nav="collapsed"] nav#headernav img[src*="logo"],
+	html[data-nsi-nav="collapsed"] .nsi-brand-row > img {
+		content: var(--nsi-portrait-v4) !important;
+		width: 32px !important;
+		height: 32px !important;
+		margin: 0 !important;
+		object-position: center !important;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav .menu_general_button {
+		font-size: 0 !important;
+		gap: 0 !important;
+		justify-content: center;
+		padding: 0 !important;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu { flex-direction: column; gap: 4px; }
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button::after { content: none; }
+	html[data-nsi-nav="collapsed"] .nsi-theme-btn { justify-content: center; padding: 0; font-size: 0; gap: 0; }
+	html[data-nsi-nav="collapsed"] nav#headernav li { position: relative; }
+
+	/* Infobulles quand le menu est replié */
+	html[data-nsi-nav="collapsed"] nav#headernav [data-nsi-tip]:hover::after,
+	html[data-nsi-nav="collapsed"] nav#headernav [data-nsi-tip]:focus-visible::after {
+		content: attr(data-nsi-tip);
+		position: absolute;
+		left: calc(100% + 12px);
+		top: 50%;
+		transform: translateY(-50%);
+		padding: 4px 8px;
+		border-radius: 6px;
+		background: var(--nsi-ink);
+		color: var(--nsi-canvas);
+		font: 500 12px/16px var(--nsi-font);
+		white-space: nowrap;
+		pointer-events: none;
+		z-index: 120;
+		box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-theme-btn,
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-collapse-btn { position: relative; }
+}
+
+/* ============================================================================
+   19. MODE SOMBRE (dérivé de l'ardoise de la palette)
+   Automatique si le système est en sombre, ou manuel via data-theme sur <html>
+   (bouton ajouté par refonte-v5.js, mémorisé dans localStorage).
+   ============================================================================ */
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) {
+		color-scheme: dark;
+		--nsi-canvas: #1B1D21;
+		--nsi-sidebar: #16181B;
+		--nsi-surface: #22252A;
+		--nsi-surface-soft: #262A30;
+		--nsi-hover: #2C3037;
+		--nsi-border: #32363D;
+		--nsi-border-strong: #444A53;
+
+		--nsi-ink: #ECEAE1;
+		--nsi-ink-2: #A9AEB5;
+		--nsi-ink-3: #949BA3;
+
+		--nsi-accent: #A393DC;
+		--nsi-accent-strong: #B9ADEA;
+		--nsi-accent-hover: #C9BFF0;
+		--nsi-accent-wash: #2C2840;
+		--nsi-accent-track: #38324F;
+		--nsi-on-accent: #1B1D21;
+
+		--nsi-pos: #7FC79E;
+		--nsi-pos-wash: #1F2E27;
+		--nsi-neg: #F08A8A;
+		--nsi-neg-wash: #352326;
+		--nsi-warn: #D9B36A;
+		--nsi-warn-wash: #322B1C;
+
+		--main-color: #1B1D21;
+		--second-color: #B9ADEA;
+		--font-color: #ECEAE1;
+		--input-color: #22252A;
+		--black-color: #16181B;
+		--sidenav-color: #16181B;
+		--hover-color: #2C3037;
+		--link-color: #B9ADEA;
+		--done-color: #38324F;
+		--bilan-color: #262A30;
+	}
+}
+html[data-theme="dark"] {
+	color-scheme: dark;
+	--nsi-canvas: #1B1D21;
+	--nsi-sidebar: #16181B;
+	--nsi-surface: #22252A;
+	--nsi-surface-soft: #262A30;
+	--nsi-hover: #2C3037;
+	--nsi-border: #32363D;
+	--nsi-border-strong: #444A53;
+
+	--nsi-ink: #ECEAE1;
+	--nsi-ink-2: #A9AEB5;
+	--nsi-ink-3: #949BA3;
+
+	--nsi-accent: #A393DC;
+	--nsi-accent-strong: #B9ADEA;
+	--nsi-accent-hover: #C9BFF0;
+	--nsi-accent-wash: #2C2840;
+	--nsi-accent-track: #38324F;
+	--nsi-on-accent: #1B1D21;
+
+	--nsi-pos: #7FC79E;
+	--nsi-pos-wash: #1F2E27;
+	--nsi-neg: #F08A8A;
+	--nsi-neg-wash: #352326;
+	--nsi-warn: #D9B36A;
+	--nsi-warn-wash: #322B1C;
+
+	--main-color: #1B1D21;
+	--second-color: #B9ADEA;
+	--font-color: #ECEAE1;
+	--input-color: #22252A;
+	--black-color: #16181B;
+	--sidenav-color: #16181B;
+	--hover-color: #2C3037;
+	--link-color: #B9ADEA;
+	--done-color: #38324F;
+	--bilan-color: #262A30;
+}
+:root { --nsi-on-accent: #FFFFFF; }
+
+/* Éléments dont la couleur était écrite en dur (#FFFFFF) dans les sections précédentes */
+html[data-theme="dark"] section#menu_progression button.progress.chosen,
+html[data-theme="dark"] section#menu_progression button.progress.current,
+html[data-theme="dark"] #save_button:not(:disabled),
+html[data-theme="dark"] #runButton,
+html[data-theme="dark"] #nextButton.nsi-primary,
+html[data-theme="dark"] input.box-button {
+	color: var(--nsi-on-accent) !important;
+}
+html[data-theme="dark"] #nextButton { color: var(--nsi-ink-2) !important; }
+html[data-theme="dark"] nav#headernav > img,
+html[data-theme="dark"] .nsi-brand-row > img,
+html[data-theme="dark"] img#logo_nsi { filter: invert(1) brightness(1.7); }
+html[data-theme="dark"] footer img { filter: brightness(0) invert(0.9); opacity: 0.75; }
+html[data-theme="dark"] table#logiciels img.miniature { filter: none; }
+html[data-theme="dark"] .token.function,
+html[data-theme="dark"] .token.class-name { color: #C9BFF0 !important; }
+html[data-theme="dark"] .token.string,
+html[data-theme="dark"] .token.char { color: #7FC79E !important; }
+html[data-theme="dark"] .token.number,
+html[data-theme="dark"] .token.constant { color: #D9B36A !important; }
+html[data-theme="dark"] .token.comment { color: #949BA3 !important; }
+html[data-theme="dark"] .token.punctuation,
+html[data-theme="dark"] .token.operator { color: #A9AEB5 !important; }
+html[data-theme="dark"] .token.keyword,
+html[data-theme="dark"] .token.boolean { color: #B9ADEA !important; }
+html[data-theme="dark"] ::selection { background-color: var(--nsi-accent-track); color: var(--nsi-ink); }
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) section#menu_progression button.progress.chosen,
+	html:not([data-theme="light"]) section#menu_progression button.progress.current,
+	html:not([data-theme="light"]) #save_button:not(:disabled),
+	html:not([data-theme="light"]) #runButton,
+	html:not([data-theme="light"]) input.box-button { color: var(--nsi-on-accent) !important; }
+	html:not([data-theme="light"]) #nextButton { color: var(--nsi-ink-2) !important; }
+	html:not([data-theme="light"]) nav#headernav > img,
+	html:not([data-theme="light"]) .nsi-brand-row > img,
+	html:not([data-theme="light"]) img#logo_nsi { filter: invert(1) brightness(1.7); }
+	html:not([data-theme="light"]) footer img { filter: brightness(0) invert(0.9); opacity: 0.75; }
+	html:not([data-theme="light"]) .token.function,
+	html:not([data-theme="light"]) .token.class-name { color: #C9BFF0 !important; }
+	html:not([data-theme="light"]) .token.string,
+	html:not([data-theme="light"]) .token.char { color: #7FC79E !important; }
+	html:not([data-theme="light"]) .token.number,
+	html:not([data-theme="light"]) .token.constant { color: #D9B36A !important; }
+	html:not([data-theme="light"]) .token.comment { color: #949BA3 !important; }
+	html:not([data-theme="light"]) .token.punctuation,
+	html:not([data-theme="light"]) .token.operator { color: #A9AEB5 !important; }
+	html:not([data-theme="light"]) .token.keyword,
+	html:not([data-theme="light"]) .token.boolean { color: #B9ADEA !important; }
+}
+
+/* ============================================================================
+   20. ACCUEIL : « Ma progression » (façon tableau de bord kedge.notianote.fr)
+   Construit par refonte-v5.js à partir des pourcentages (attribut percent)
+   que le site affiche déjà sur les listes Activités, Python et Projets.
+   ============================================================================ */
+.nsi-progress {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 16px;
+	margin: 24px 0 32px;
+	max-width: 960px;
+}
+.nsi-progress .nsi-card {
+	background: var(--nsi-surface);
+	border: 1px solid var(--nsi-border);
+	border-radius: var(--nsi-radius-lg);
+	padding: 20px;
+	min-width: 0;
+}
+.nsi-progress .nsi-wide,
+.nsi-progress .nsi-empty { grid-column: 1 / -1; }
+.nsi-progress .nsi-card-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--nsi-ink-2);
+}
+.nsi-progress .nsi-card h4 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+	color: var(--nsi-ink);
+}
+.nsi-progress .nsi-hero-row {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.nsi-progress .nsi-big {
+	font-size: 32px;
+	line-height: 36px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--nsi-ink);
+	font-variant-numeric: tabular-nums;
+}
+.nsi-progress .nsi-big small { font-size: 18px; color: var(--nsi-ink-2); margin-left: 2px; font-weight: 400; }
+.nsi-progress .nsi-sub { margin-top: 4px; font-size: 13px; color: var(--nsi-ink-3); }
+.nsi-progress .nsi-stats { display: flex; gap: 24px; }
+.nsi-progress .nsi-stat b {
+	display: block;
+	font-size: 20px;
+	line-height: 24px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	font-variant-numeric: tabular-nums;
+}
+.nsi-progress .nsi-stat span { font-size: 12px; color: var(--nsi-ink-3); }
+.nsi-progress .nsi-bar {
+	position: relative;
+	height: 6px;
+	border-radius: 3px;
+	background: var(--nsi-border);
+	overflow: hidden;
+}
+.nsi-progress .nsi-bar > span {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+	background: var(--nsi-accent-strong);
+}
+.nsi-progress .nsi-bar.done > span { background: var(--nsi-pos); }
+.nsi-progress .nsi-hero .nsi-bar { margin-top: 20px; height: 8px; border-radius: 4px; }
+.nsi-progress .nsi-row {
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr) 56px;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 0;
+	border-top: 1px solid var(--nsi-border);
+	font-size: 13.5px;
+	color: var(--nsi-ink);
+}
+.nsi-progress .nsi-row:first-of-type { border-top: 0; padding-top: 0; }
+.nsi-progress .nsi-row b {
+	text-align: right;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: var(--nsi-ink);
+}
+.nsi-progress .nsi-row b i { font-style: normal; font-weight: 400; font-size: 12px; color: var(--nsi-ink-3); }
+.nsi-progress .nsi-item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 120px 48px;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 0;
+	border-top: 1px solid var(--nsi-border);
+}
+.nsi-progress .nsi-item:first-of-type { border-top: 0; padding-top: 0; }
+.nsi-progress .nsi-item .nsi-name { min-width: 0; font-size: 13.5px; color: var(--nsi-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nsi-progress .nsi-item .nsi-name small { display: block; font-size: 12px; color: var(--nsi-ink-3); }
+.nsi-progress .nsi-item b { text-align: right; font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
+.nsi-progress .nsi-note { margin: 12px 0 0; font-size: 12px; color: var(--nsi-ink-3); max-width: none; }
+.nsi-progress .nsi-empty p { margin: 0; color: var(--nsi-ink-2); font-size: 13.5px; }
+@media (max-width: 820px) {
+	.nsi-progress { grid-template-columns: 1fr; }
+	.nsi-progress .nsi-item { grid-template-columns: minmax(0, 1fr) 64px 44px; gap: 12px; }
+}
+
+/* ============================================================================
+   21. CORRECTIFS (menu replié, flèche suivante, bouton de thème, accueil)
+   ============================================================================ */
+nav#headernav > ul#shortmenu { height: auto !important; flex: 0 0 auto !important; }
+nav#headernav > ul#shortmenu > li { height: auto !important; }
+#nextButton { transform: none !important; -webkit-transform: none !important; animation: none !important; }
+.nsi-theme-float .nsi-label { display: none !important; }
+.nsi-progress { align-items: start; }
+.nsi-progress .nsi-hero { align-self: stretch; }
+.nsi-theme-btn .nsi-ico { flex: 0 0 16px !important; width: 16px !important; height: 16px !important; }
+
+/* ============================================================================
+   22. PIED DE LA BARRE LATÉRALE (mode clair / sombre + compte + déconnexion)
+   Façon kedge.notianote.fr : bloc calé en bas, pastille d'avatar aux couleurs
+   du thème, nom de l'élève, bouton de déconnexion discret.
+   ========================================================================== */
+:root {
+	--nsi-ico-user: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%273.75%27%2F%3E%3Cpath%20d%3D%27M4.75%2020.25a7.25%207.25%200%200%201%2014.5%200%27%2F%3E%3C%2Fsvg%3E");
+	--nsi-avatar-bg: #E7E2F6;
+	--nsi-avatar-ink: #4B3F86;
+	--nsi-avatar-ring: rgba(75, 63, 134, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) {
+		--nsi-avatar-bg: #34304A;
+		--nsi-avatar-ink: #CFC6F3;
+		--nsi-avatar-ring: rgba(207, 198, 243, 0.16);
+	}
+}
+html[data-theme="dark"] {
+	--nsi-avatar-bg: #34304A;
+	--nsi-avatar-ink: #CFC6F3;
+	--nsi-avatar-ring: rgba(207, 198, 243, 0.16);
+}
+
+/* --- Calé en bas (le bouton de thème, sinon le bloc compte) --- */
+nav#headernav > .nsi-theme-btn { margin-top: auto; margin-bottom: -8px; }
+nav#headernav > ul#shortmenu { margin-top: auto; }
+nav#headernav > .nsi-theme-btn + ul#shortmenu { margin-top: 0; }
+
+/* --- Bouton de thème : même gabarit que les entrées du menu --- */
+nav#headernav > .nsi-theme-btn,
+nav#sidenav .nsi-theme-btn {
+	height: 36px;
+	padding: 0 12px;
+	gap: 10px;
+	color: var(--nsi-ink);
+}
+nav#headernav > .nsi-theme-btn .nsi-ico,
+nav#sidenav .nsi-theme-btn .nsi-ico { background-color: var(--nsi-ink-2); }
+nav#headernav > .nsi-theme-btn:hover .nsi-ico,
+nav#sidenav .nsi-theme-btn:hover .nsi-ico { background-color: var(--nsi-ink); }
+
+/* --- Séparateur + ligne compte --- */
+nav#headernav > ul#shortmenu,
+nav#sidenav > ul#shortmenu {
+	padding: 8px 0 0 !important;
+	border-top: 1px solid var(--nsi-border);
+	gap: 4px;
+}
+nav#headernav > ul#shortmenu > li,
+nav#sidenav > ul#shortmenu > li { display: flex; align-items: center; margin: 0; padding: 0; }
+nav#headernav > ul#shortmenu > li:last-child,
+nav#sidenav > ul#shortmenu > li:last-child { flex: 0 0 auto; }
+
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button,
+nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button {
+	height: 48px;
+	padding: 0 8px;
+	gap: 10px;
+	min-width: 0;
+	overflow: hidden;
+	position: relative;
+}
+
+/* Pastille d'avatar : remplace la silhouette grise par défaut */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before {
+	content: "";
+	display: inline-block;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	-webkit-mask: none;
+	mask: none;
+}
+
+/* icône utilisateur au trait, centrée dans la pastille (sans JS ou sans nom connu) */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before {
+	background-color: var(--nsi-avatar-bg);
+	background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%234B3F86%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 17px 17px;
+	box-shadow: inset 0 0 0 1px var(--nsi-avatar-ring);
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+	html:not([data-theme="light"]) nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFC6F3%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E"); }
+}
+html[data-theme="dark"] nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+html[data-theme="dark"] nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFC6F3%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E"); }
+/* avec initiales : la pastille reste, l'icône s'efface */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button.nsi-has-initials::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button.nsi-has-initials::before { background-image: none !important; }
+nav#headernav ul#shortmenu img.avatar,
+nav#sidenav ul#shortmenu img.avatar {
+	display: none !important;
+	transform: none !important;
+}
+/* photo personnelle éventuelle : on la garde, proprement cerclée */
+nav#headernav ul#shortmenu img.avatar:not([src*="avatar.png"]),
+nav#sidenav ul#shortmenu img.avatar:not([src*="avatar.png"]) {
+	display: block !important;
+	width: 30px !important;
+	height: 30px !important;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid var(--nsi-avatar-ring);
+	background: var(--nsi-avatar-bg);
+}
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"]))::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"]))::before,
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"])) .nsi-acct-initials,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"])) .nsi-acct-initials {
+	display: none !important;
+}
+
+/* Texte : nom (ou « Mon compte ») + sous-titre */
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button::after,
+nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button::after {
+	content: "Mon compte";
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	min-width: 0;
+}
+.nsi-acct-initials {
+	position: absolute !important;
+	left: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	margin-left: 0 !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	margin-left: -40px;
+	border-radius: 50%;
+	font: 600 11.5px/1 var(--nsi-font);
+	letter-spacing: 0.02em;
+	color: var(--nsi-avatar-ink);
+	pointer-events: none;
+	position: relative;
+	z-index: 1;
+}
+.nsi-acct-text {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+	text-align: left;
+	line-height: 1.15;
+}
+.nsi-acct-text .nsi-acct-name {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.nsi-acct-text .nsi-acct-sub {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--nsi-ink-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+button.menu_general_button.nsi-has-text::after { content: none !important; }
+
+/* --- Déconnexion --- */
+nav#headernav a#deconnexion,
+nav#sidenav a#deconnexion {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	transition: background-color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease);
+}
+nav#headernav a#deconnexion:hover,
+nav#sidenav a#deconnexion:hover {
+	background-color: var(--nsi-neg-wash);
+	border-color: transparent;
+}
+nav#headernav a#deconnexion:focus-visible,
+nav#sidenav a#deconnexion:focus-visible,
+nav#headernav > ul#shortmenu button:focus-visible,
+nav#headernav > .nsi-theme-btn:focus-visible {
+	outline: 2px solid var(--nsi-accent-strong);
+	outline-offset: 1px;
+}
+
+/* --- Menu mobile : même pied, plus le bouton de thème --- */
+@media (max-width: 959px) {
+	nav#sidenav > ul#shortmenu { margin-top: auto; }
+	nav#sidenav .nsi-theme-btn.nsi-drawer-theme {
+		margin: auto 0 -4px;
+		width: 100%;
+		height: 40px;
+	}
+	nav#sidenav .nsi-theme-btn.nsi-drawer-theme + ul#shortmenu { margin-top: 0; }
+	nav#sidenav > ul#shortmenu > li:first-child { flex: 1 1 auto; min-width: 0; }
+	nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button { width: 100%; }
+}
+
+/* --- Rail replié 72 px --- */
+@media (min-width: 960px) {
+	html[data-nsi-nav="collapsed"] nav#headernav > .nsi-theme-btn { margin-bottom: -8px; width: 100%; height: 36px; }
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu {
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		padding-top: 8px !important;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li,
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li:first-child {
+		flex: 0 0 auto;
+		width: 100%;
+		justify-content: center;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button {
+		width: 40px;
+		height: 40px;
+		padding: 0 !important;
+		justify-content: center;
+		margin: 0 auto;
+		overflow: visible;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-acct-text { display: none; }
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-acct-initials { margin-left: 0; }
+	html[data-nsi-nav="collapsed"] nav#headernav a#deconnexion { margin: 0 auto; }
+}
