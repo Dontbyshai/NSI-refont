@@ -87,9 +87,9 @@
 ## 8. Mise à jour v2.2 (pied du menu + démo cliquable)
 
 - **Pied de la barre latérale** calé en bas sur ordinateur (`margin-top: auto` sur le bouton de thème, sinon sur `#shortmenu`). Même traitement dans le tiroir mobile, qui reçoit aussi le bouton de thème.
-- **Avatar** : la silhouette grise par défaut (`avatar.png`) est masquée et remplacée par une pastille lavande (claire) ou ardoise violacée (sombre), jamais blanche. Initiales de l'élève si le nom est connu (« Bienvenue, … »,` #informations p.titre`, ou` localStorage ``nsi-v2-name`), sinon icône utilisateur au trait. Une photo personnelle est conservée.
+- **Avatar** : la silhouette grise par défaut (`avatar.png`) est masquée et remplacée par une pastille lavande (claire) ou ardoise violacée (sombre), jamais blanche. Initiales de l'élève si le nom est connu (« Bienvenue, … », `#informations p.titre`, ou `localStorage` `nsi-v2-name`), sinon icône utilisateur au trait. Une photo personnelle est conservée.
 - **Nom** affiché avec « Mon compte » en sous-titre ; sans nom, « Mon compte » seul.
 - **Déconnexion** : bouton 32 px, survol discret, `title` et infobulle « Se déconnecter ».
 - **Menu replié 72 px** : thème, pastille et déconnexion empilés et centrés, avec infobulles.
-- `#nav_form`,` #menu_progression `et les formulaires ne sont pas modifiés. Toujours deux blocs à coller :` refonte-v2.css `et` refonte-v2.js`.
-- **Démo nsi.shai.biz** : `/` ouvre directement la démonstration (`/v2/pages/01-accueil.html`) ; le portail de comparaison et de copier-coller est sur` /portail.html`. Les clics de la démo sont gérés par` v2/demo-nav.js`, chargé uniquement par les pages HTML de démonstration. Ce fichier ne fait pas partie de la refonte et ne doit pas être installé par le professeur.
+- `#nav_form`, `#menu_progression` et les formulaires ne sont pas modifiés. Toujours deux blocs à coller : `refonte-v2.css` et `refonte-v2.js`.
+- **Démo nsi.shai.biz** : `/` ouvre directement la démonstration (`/v2/pages/01-accueil.html`) ; le portail de comparaison et de copier-coller est sur `/portail.html`. Les clics de la démo sont gérés par `v2/demo-nav.js`, chargé uniquement par les pages HTML de démonstration. Ce fichier ne fait pas partie de la refonte et ne doit pas être installé par le professeur.
