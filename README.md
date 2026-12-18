@@ -1,9 +1,19 @@
-# NSI refont
+# Alkhwarizmique (NSI) — Refonte v2
 
-Copie visuelle (HTML, CSS, images) du site du cours de NSI **Alkhwarizmique** (lycée Sidoine Apollinaire), récupérée en lecture seule avec l'accord du professeur, pour une refonte du design.
+Refonte visuelle calme, structurée et prête à l'emploi par **simple copier-coller** pour le site de spécialité NSI **Alkhwarizmique** (lycées Saint-Alyre et Sévigné-Saint-Louis).
 
-- `pages/` : les pages de l'espace élève (accueil, ressources, activités, Python, projets, idées, compte, 3 exemples d'activité)
-- `pages-publiques/` : connexion et inscription
-- `css/`, `js/`, `img/` : ressources du site (chemins relatifs, ouvrir les pages directement dans un navigateur)
-- `docs/MANIFEST.md` : liste des pages, comment y accéder, gabarits
-- Les données personnelles de l'élève sont remplacées par des valeurs fictives.
+- **Aperçu en ligne :** [https://nsi.shai.biz](https://nsi.shai.biz)
+- **Guide d'installation (30 secondes) :** [`COPIER-COLLER.md`](./COPIER-COLLER.md)
+- **Spécification & direction artistique (OpenSpec + unslop) :** [`openspec/spec.md`](./openspec/spec.md)
+- **Feuille de style autonome à copier-coller :** [`refonte-v2.css`](./refonte-v2.css)
+
+## Principe
+
+Aucun fichier PHP ni HTML n'est modifié, aucune police n'est à héberger et aucun script supplémentaire n'est nécessaire : il suffit de coller [`refonte-v2.css`](./refonte-v2.css) à la fin de `css/team.css` (déjà chargé en dernier sur toutes les pages du site).
+
+## Palette utilisée
+
+- **Lavande (accent) :** `#A393DC` / `#6151A6` (contraste AA ≥ 5,9:1)
+- **Pierre (bordures & surfaces secondaires) :** `#DFDFD6` / `#F2F1E6`
+- **Crème (toile de fond) :** `#FAF9ED`
+- **Ardoise (texte & chrome) :** `#555C63` / `#23272B`
