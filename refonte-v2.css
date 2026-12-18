@@ -2195,3 +2195,242 @@ nav#headernav > ul#shortmenu > li { height: auto !important; }
 .nsi-progress { align-items: start; }
 .nsi-progress .nsi-hero { align-self: stretch; }
 .nsi-theme-btn .nsi-ico { flex: 0 0 16px !important; width: 16px !important; height: 16px !important; }
+
+/* ============================================================================
+   22. PIED DE LA BARRE LATÉRALE (mode clair / sombre + compte + déconnexion)
+   Façon kedge.notianote.fr : bloc calé en bas, pastille d'avatar aux couleurs
+   du thème, nom de l'élève, bouton de déconnexion discret.
+   ========================================================================== */
+:root {
+	--nsi-ico-user: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%273.75%27%2F%3E%3Cpath%20d%3D%27M4.75%2020.25a7.25%207.25%200%200%201%2014.5%200%27%2F%3E%3C%2Fsvg%3E");
+	--nsi-avatar-bg: #E7E2F6;
+	--nsi-avatar-ink: #4B3F86;
+	--nsi-avatar-ring: rgba(75, 63, 134, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) {
+		--nsi-avatar-bg: #34304A;
+		--nsi-avatar-ink: #CFC6F3;
+		--nsi-avatar-ring: rgba(207, 198, 243, 0.16);
+	}
+}
+html[data-theme="dark"] {
+	--nsi-avatar-bg: #34304A;
+	--nsi-avatar-ink: #CFC6F3;
+	--nsi-avatar-ring: rgba(207, 198, 243, 0.16);
+}
+
+/* --- Calé en bas (le bouton de thème, sinon le bloc compte) --- */
+nav#headernav > .nsi-theme-btn { margin-top: auto; margin-bottom: -8px; }
+nav#headernav > ul#shortmenu { margin-top: auto; }
+nav#headernav > .nsi-theme-btn + ul#shortmenu { margin-top: 0; }
+
+/* --- Bouton de thème : même gabarit que les entrées du menu --- */
+nav#headernav > .nsi-theme-btn,
+nav#sidenav .nsi-theme-btn {
+	height: 36px;
+	padding: 0 12px;
+	gap: 10px;
+	color: var(--nsi-ink);
+}
+nav#headernav > .nsi-theme-btn .nsi-ico,
+nav#sidenav .nsi-theme-btn .nsi-ico { background-color: var(--nsi-ink-2); }
+nav#headernav > .nsi-theme-btn:hover .nsi-ico,
+nav#sidenav .nsi-theme-btn:hover .nsi-ico { background-color: var(--nsi-ink); }
+
+/* --- Séparateur + ligne compte --- */
+nav#headernav > ul#shortmenu,
+nav#sidenav > ul#shortmenu {
+	padding: 8px 0 0 !important;
+	border-top: 1px solid var(--nsi-border);
+	gap: 4px;
+}
+nav#headernav > ul#shortmenu > li,
+nav#sidenav > ul#shortmenu > li { display: flex; align-items: center; margin: 0; padding: 0; }
+nav#headernav > ul#shortmenu > li:last-child,
+nav#sidenav > ul#shortmenu > li:last-child { flex: 0 0 auto; }
+
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button,
+nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button {
+	height: 48px;
+	padding: 0 8px;
+	gap: 10px;
+	min-width: 0;
+	overflow: hidden;
+	position: relative;
+}
+
+/* Pastille d'avatar : remplace la silhouette grise par défaut */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before {
+	content: "";
+	display: inline-block;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	-webkit-mask: none;
+	mask: none;
+}
+
+/* icône utilisateur au trait, centrée dans la pastille (sans JS ou sans nom connu) */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before {
+	background-color: var(--nsi-avatar-bg);
+	background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%234B3F86%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 17px 17px;
+	box-shadow: inset 0 0 0 1px var(--nsi-avatar-ring);
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+	html:not([data-theme="light"]) nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFC6F3%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E"); }
+}
+html[data-theme="dark"] nav#headernav ul#shortmenu > li:first-child > button.menu_general_button::before,
+html[data-theme="dark"] nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFC6F3%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278.25%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M5.25%2019.75a6.75%206.75%200%200%201%2013.5%200%27%2F%3E%3C%2Fsvg%3E"); }
+/* avec initiales : la pastille reste, l'icône s'efface */
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button.nsi-has-initials::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button.nsi-has-initials::before { background-image: none !important; }
+nav#headernav ul#shortmenu img.avatar,
+nav#sidenav ul#shortmenu img.avatar {
+	display: none !important;
+	transform: none !important;
+}
+/* photo personnelle éventuelle : on la garde, proprement cerclée */
+nav#headernav ul#shortmenu img.avatar:not([src*="avatar.png"]),
+nav#sidenav ul#shortmenu img.avatar:not([src*="avatar.png"]) {
+	display: block !important;
+	width: 30px !important;
+	height: 30px !important;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid var(--nsi-avatar-ring);
+	background: var(--nsi-avatar-bg);
+}
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"]))::before,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"]))::before,
+nav#headernav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"])) .nsi-acct-initials,
+nav#sidenav ul#shortmenu > li:first-child > button.menu_general_button:has(img.avatar:not([src*="avatar.png"])) .nsi-acct-initials {
+	display: none !important;
+}
+
+/* Texte : nom (ou « Mon compte ») + sous-titre */
+nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button::after,
+nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button::after {
+	content: "Mon compte";
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	min-width: 0;
+}
+.nsi-acct-initials {
+	position: absolute !important;
+	left: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	margin-left: 0 !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	margin-left: -40px;
+	border-radius: 50%;
+	font: 600 11.5px/1 var(--nsi-font);
+	letter-spacing: 0.02em;
+	color: var(--nsi-avatar-ink);
+	pointer-events: none;
+	position: relative;
+	z-index: 1;
+}
+.nsi-acct-text {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+	text-align: left;
+	line-height: 1.15;
+}
+.nsi-acct-text .nsi-acct-name {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--nsi-ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.nsi-acct-text .nsi-acct-sub {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--nsi-ink-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+button.menu_general_button.nsi-has-text::after { content: none !important; }
+
+/* --- Déconnexion --- */
+nav#headernav a#deconnexion,
+nav#sidenav a#deconnexion {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	transition: background-color 140ms var(--nsi-ease), border-color 140ms var(--nsi-ease);
+}
+nav#headernav a#deconnexion:hover,
+nav#sidenav a#deconnexion:hover {
+	background-color: var(--nsi-neg-wash);
+	border-color: transparent;
+}
+nav#headernav a#deconnexion:focus-visible,
+nav#sidenav a#deconnexion:focus-visible,
+nav#headernav > ul#shortmenu button:focus-visible,
+nav#headernav > .nsi-theme-btn:focus-visible {
+	outline: 2px solid var(--nsi-accent-strong);
+	outline-offset: 1px;
+}
+
+/* --- Menu mobile : même pied, plus le bouton de thème --- */
+@media (max-width: 959px) {
+	nav#sidenav > ul#shortmenu { margin-top: auto; }
+	nav#sidenav .nsi-theme-btn.nsi-drawer-theme {
+		margin: auto 0 -4px;
+		width: 100%;
+		height: 40px;
+	}
+	nav#sidenav .nsi-theme-btn.nsi-drawer-theme + ul#shortmenu { margin-top: 0; }
+	nav#sidenav > ul#shortmenu > li:first-child { flex: 1 1 auto; min-width: 0; }
+	nav#sidenav > ul#shortmenu > li:first-child > button.menu_general_button { width: 100%; }
+}
+
+/* --- Rail replié 72 px --- */
+@media (min-width: 960px) {
+	html[data-nsi-nav="collapsed"] nav#headernav > .nsi-theme-btn { margin-bottom: -8px; width: 100%; height: 36px; }
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu {
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		padding-top: 8px !important;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li,
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li:first-child {
+		flex: 0 0 auto;
+		width: 100%;
+		justify-content: center;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav > ul#shortmenu > li:first-child > button.menu_general_button {
+		width: 40px;
+		height: 40px;
+		padding: 0 !important;
+		justify-content: center;
+		margin: 0 auto;
+		overflow: visible;
+	}
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-acct-text { display: none; }
+	html[data-nsi-nav="collapsed"] nav#headernav .nsi-acct-initials { margin-left: 0; }
+	html[data-nsi-nav="collapsed"] nav#headernav a#deconnexion { margin: 0 auto; }
+}

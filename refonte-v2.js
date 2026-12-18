@@ -116,11 +116,75 @@
 			var el = tips[i];
 			var v = el.getAttribute("value");
 			var tip = (v && LABELS[v]) || (el.id === "deconnexion" ? "Déconnexion" : (el.textContent || "").trim());
-			if (tip) el.setAttribute("data-nsi-tip", tip);
+			if (el.id === "deconnexion") { tip = "Se déconnecter"; el.setAttribute("title", tip); el.setAttribute("aria-label", tip); }
+		if (tip) el.setAttribute("data-nsi-tip", tip);
 			var li = el.parentElement;
 			if (li && li.tagName === "LI") li.style.position = "relative";
 		}
 		return true;
+	}
+
+	/* ---------- Pied de menu : avatar à initiales + nom de l'élève ---------- */
+	function readName() {
+		var name = "";
+		var hs = document.querySelectorAll("main h1, main h2, main h3");
+		for (var i = 0; i < hs.length && !name; i++) {
+			var m = clean(hs[i].textContent).match(/^Bienvenue,?\s+(.+)$/i);
+			if (m) name = m[1];
+		}
+		if (!name) {
+			var t = document.querySelector("#informations p.titre");
+			if (t) name = clean(t.textContent);
+		}
+		name = name.replace(/[!.]+$/, "").trim();
+		if (name && name.length <= 60) store.set("nsi-v2-name", name);
+		else name = store.get("nsi-v2-name") || "";
+		return name;
+	}
+	function initials(name) {
+		var parts = name.split(/\s+/).filter(Boolean);
+		if (!parts.length) return "";
+		var a = parts[0].charAt(0);
+		var b = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
+		return (a + b).toLocaleUpperCase("fr");
+	}
+	function setupAccount() {
+		var name = readName();
+		var btns = document.querySelectorAll("ul#shortmenu button[value='menu.account']");
+		for (var i = 0; i < btns.length; i++) {
+			var b = btns[i];
+			if (b.querySelector(".nsi-acct-text")) continue;
+			var img = b.querySelector("img.avatar");
+			var custom = img && !/avatar\.png(\?|$)/.test(img.getAttribute("src") || "");
+			if (name && !custom) {
+				var ini = document.createElement("span");
+				ini.className = "nsi-acct-initials";
+				ini.setAttribute("aria-hidden", "true");
+				ini.textContent = initials(name);
+				b.appendChild(ini);
+				b.classList.add("nsi-has-initials");
+			}
+			var txt = document.createElement("span");
+			txt.className = "nsi-acct-text";
+			var n1 = document.createElement("span");
+			n1.className = "nsi-acct-name";
+			n1.textContent = name || "Mon compte";
+			txt.appendChild(n1);
+			if (name) {
+				var n2 = document.createElement("span");
+				n2.className = "nsi-acct-sub";
+				n2.textContent = "Mon compte";
+				txt.appendChild(n2);
+			}
+			b.appendChild(txt);
+			b.classList.add("nsi-has-text");
+			if (name) b.setAttribute("data-nsi-tip", name + " · Mon compte");
+		}
+		var outs = document.querySelectorAll("a#deconnexion");
+		for (var j = 0; j < outs.length; j++) {
+			outs[j].setAttribute("title", "Se déconnecter");
+			outs[j].setAttribute("aria-label", "Se déconnecter");
+		}
 	}
 
 	function setupMobileAndPublic(hasSidebar) {
@@ -132,6 +196,12 @@
 		}
 		var burger = document.querySelector("section#hamburger");
 		var openBtn = document.getElementById("openBtn");
+		// Tiroir mobile : bouton de thème au-dessus du bloc compte, comme sur ordinateur
+		var drawer = document.querySelector("nav#sidenav");
+		var dShort = drawer && drawer.querySelector(":scope > ul#shortmenu");
+		if (dShort && !drawer.querySelector(".nsi-drawer-theme")) {
+			drawer.insertBefore(themeButton("nsi-drawer-theme"), dShort);
+		}
 		if (burger && openBtn && !burger.querySelector(".nsi-mobile-theme")) {
 			var m = themeButton("nsi-mobile-theme");
 			burger.insertBefore(m, openBtn);
@@ -237,6 +307,7 @@
 	function init() {
 		var hasSidebar = setupSidebar();
 		setupMobileAndPublic(hasSidebar);
+		setupAccount();
 		refreshThemeButtons();
 		saveList();
 		buildProgress();

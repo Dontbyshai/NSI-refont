@@ -60,6 +60,9 @@ Le bouton à côté du logo replie le menu en rail d'icônes ; le portrait du lo
 
 ---
 
+### Pied du menu (mode sombre, compte, déconnexion)
+Le bouton « Mode sombre / Mode clair », le bloc compte et la déconnexion sont calés en bas du menu, comme sur kedge.notianote.fr. La silhouette grise par défaut est remplacée par une pastille aux couleurs du thème : les initiales de l'élève si son nom est connu (« Bienvenue, … » sur l'accueil ou la page compte, mémorisé dans le navigateur), sinon une petite icône utilisateur au trait. Le nom s'affiche à côté, avec « Mon compte » en dessous. Le bouton de déconnexion a l'infobulle « Se déconnecter ». Sans JavaScript, la pastille affiche l'icône utilisateur et le texte « Mon compte ». Une photo personnelle, si l'élève en a une, est conservée.
+
 ## Revenir en arrière
 
 Restaurez les copies de sauvegarde de `css/team.css` et `js/app-events.js` (ou supprimez les blocs collés à la fin).
