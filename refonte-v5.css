@@ -1,10 +1,10 @@
 /* ============================================================================
-   ALKHWARIZMIQUE (NSI) — REFONTE v2
+   ALKHWARIZMIQUE (NSI) — REFONTE v5
    Architecture : Copier-coller (0 nouveau fichier requis)
    Installation : Coller à la fin de css/team.css (ou charger après team.css)
    Palette      : Lavande (#A393DC / #6151A6) · Pierre (#DFDFD6) ·
                   Crème (#FAF9ED) · Ardoise (#555C63 / #23272B)
-   Référence    : Style calme & structuré inspiré de kedge.notianote.fr + unslop
+   Référence    : Style calme & structuré inspiré de kedge.notianote.fr
    ============================================================================ */
 
 :root {
@@ -1783,7 +1783,7 @@ fieldset button.correction::before { -webkit-mask-image: url("data:image/svg+xml
 }
 
 /* ============================================================================
-   17. BOUTONS AJOUTÉS PAR refonte-v2.js (thème + menu rétractable)
+   17. BOUTONS AJOUTÉS PAR refonte-v5.js (thème + menu rétractable)
    Sans JavaScript, ces boutons n'existent pas et le site reste utilisable.
    ============================================================================ */
 .nsi-icon-btn {
@@ -1933,7 +1933,7 @@ nav#headernav > .nsi-theme-btn + ul#shortmenu { margin-top: 0; }
 /* ============================================================================
    19. MODE SOMBRE (dérivé de l'ardoise de la palette)
    Automatique si le système est en sombre, ou manuel via data-theme sur <html>
-   (bouton ajouté par refonte-v2.js, mémorisé dans localStorage).
+   (bouton ajouté par refonte-v5.js, mémorisé dans localStorage).
    ============================================================================ */
 @media (prefers-color-scheme: dark) {
 	html:not([data-theme="light"]) {
@@ -2071,7 +2071,7 @@ html[data-theme="dark"] ::selection { background-color: var(--nsi-accent-track);
 
 /* ============================================================================
    20. ACCUEIL : « Ma progression » (façon tableau de bord kedge.notianote.fr)
-   Construit par refonte-v2.js à partir des pourcentages (attribut percent)
+   Construit par refonte-v5.js à partir des pourcentages (attribut percent)
    que le site affiche déjà sur les listes Activités, Python et Projets.
    ============================================================================ */
 .nsi-progress {

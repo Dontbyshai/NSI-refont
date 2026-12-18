@@ -1,17 +1,17 @@
 /* ============================================================================
-   ALKHWARIZMIQUE (NSI) — REFONTE v2 · refonte-v2.js (facultatif)
+   ALKHWARIZMIQUE (NSI) — REFONTE v5 · refonte-v5.js (facultatif)
    ----------------------------------------------------------------------------
    Ajoute : bouton mode clair / mode sombre (mémorisé), menu latéral
    rétractable sur ordinateur (mémorisé), infobulles du menu replié, et le
    bloc « Ma progression » sur la page d'accueil.
    Ne modifie aucun formulaire, aucun envoi, aucune fonction du site.
    Installation : coller ce fichier à la fin de js/app-events.js
-   (ou l'ajouter avec <script src="js/refonte-v2.js" defer></script>).
+   (ou l'ajouter avec <script src="js/refonte-v5.js" defer></script>).
    ========================================================================== */
 (function () {
 	"use strict";
-	if (window.__nsiRefonteV2) return;
-	window.__nsiRefonteV2 = true;
+	if (window.__nsiRefonteV5) return;
+	window.__nsiRefonteV5 = true;
 
 	var root = document.documentElement;
 	var store = {
@@ -20,9 +20,9 @@
 	};
 
 	/* ---------- Préférences appliquées tout de suite (évite un flash) ---------- */
-	var savedTheme = store.get("nsi-v2-theme");
+	var savedTheme = store.get("nsi-v5-theme");
 	if (savedTheme === "dark" || savedTheme === "light") root.setAttribute("data-theme", savedTheme);
-	if (store.get("nsi-v2-nav") === "collapsed") root.setAttribute("data-nsi-nav", "collapsed");
+	if (store.get("nsi-v5-nav") === "collapsed") root.setAttribute("data-nsi-nav", "collapsed");
 
 	function systemDark() {
 		return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -47,7 +47,7 @@
 	function toggleTheme() {
 		var next = currentTheme() === "dark" ? "light" : "dark";
 		root.setAttribute("data-theme", next);
-		store.set("nsi-v2-theme", next);
+		store.set("nsi-v5-theme", next);
 		refreshThemeButtons();
 	}
 	function themeButton(extraClass) {
@@ -97,7 +97,7 @@
 				e.preventDefault();
 				if (collapsed()) root.removeAttribute("data-nsi-nav");
 				else root.setAttribute("data-nsi-nav", "collapsed");
-				store.set("nsi-v2-nav", collapsed() ? "collapsed" : "open");
+				store.set("nsi-v5-nav", collapsed() ? "collapsed" : "open");
 				refreshCollapse(cb);
 			});
 			refreshCollapse(cb);
@@ -137,8 +137,8 @@
 			if (t) name = clean(t.textContent);
 		}
 		name = name.replace(/[!.]+$/, "").trim();
-		if (name && name.length <= 60) store.set("nsi-v2-name", name);
-		else name = store.get("nsi-v2-name") || "";
+		if (name && name.length <= 60) store.set("nsi-v5-name", name);
+		else name = store.get("nsi-v5-name") || "";
 		return name;
 	}
 	function initials(name) {
@@ -236,7 +236,7 @@
 				o: !(b.disabled || b.classList.contains("locked"))
 			});
 		}
-		store.set("nsi-v2-progress:" + cat, JSON.stringify({ t: Date.now(), items: items }));
+		store.set("nsi-v5-progress:" + cat, JSON.stringify({ t: Date.now(), items: items }));
 	}
 
 	function buildProgress() {
@@ -245,7 +245,7 @@
 		var data = [], all = [], last = 0;
 		for (var i = 0; i < CATS.length; i++) {
 			var d = null;
-			try { d = JSON.parse(store.get("nsi-v2-progress:" + CATS[i][0]) || "null"); } catch (e) { d = null; }
+			try { d = JSON.parse(store.get("nsi-v5-progress:" + CATS[i][0]) || "null"); } catch (e) { d = null; }
 			var open = d ? d.items.filter(function (x) { return x.o && x.p !== null; }) : [];
 			var avg = open.length ? Math.round(open.reduce(function (s, x) { return s + x.p; }, 0) / open.length) : null;
 			var locked = d ? d.items.filter(function (x) { return !x.o; }).length : 0;

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Alkhwarizmique · Aperçu de la refonte v2.1</title>
-<link rel="icon" href="/v2/img/logo_icon.svg">
+<title>Alkhwarizmique · Version 5 de la refonte</title>
+<link rel="icon" href="/v5/img/logo_icon.svg">
 <style>
 :root {
   --canvas: #FAF9ED;
@@ -64,7 +64,7 @@ code { font-family: var(--mono); font-size: 12px; padding: 2px 6px; background: 
 .page-card-title { font-size: 14px; font-weight: 500; color: var(--ink); }
 .page-card-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
 .page-links { display: flex; gap: 12px; font-size: 12.5px; font-weight: 500; }
-.page-links a.v2 { color: var(--accent-strong); }
+.page-links a.v5 { color: var(--accent-strong); }
 .page-links a.old { color: var(--ink-3); }
 .page-links a:hover { text-decoration: underline; }
 
@@ -80,10 +80,10 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <img src="/v2/img/logo.svg" alt="Alkhwarizmique">
+      <img src="/v5/img/logo.svg" alt="Alkhwarizmique">
       <div>
-        <div class="brand-name">Alkhwarizmique · Refonte v2</div>
-        <div class="brand-sub">Adaptation CSS par copier-coller sur le DOM d'origine</div>
+        <div class="brand-name">Alkhwarizmique · Refonte version 5</div>
+        <div class="brand-sub">Installation par simple copier-coller</div>
       </div>
     </div>
     <div class="swatches" aria-label="Palette de couleurs">
@@ -96,10 +96,10 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
 
   <section class="hero">
     <div>
-      <h1>Refonte v2.1 : logo v4, modes clair et sombre, menu rétractable</h1>
-      <p class="lead">Cette version adapte directement les pages envoyées au navigateur par le site NSI Alkhwarizmique. Barre latérale fixe, hiérarchie claire et palette papier crème / lavande : aucune structure HTML n'est modifiée.</p>
+      <h1>Refonte version 5</h1>
+      <p class="lead">Toutes les pages de la version 5 sont en ligne et interactives : on peut cliquer partout comme sur le vrai site (menu, activités, Python, projets, compte), passer du mode clair au mode sombre et replier le menu. Le logo Alkhwarizmique, la barre latérale fixe et la palette crème / lavande s'appliquent sans modifier le HTML ni le PHP.</p>
       <div class="actions">
-        <a class="btn primary" href="/v2/pages/01-accueil.html">Ouvrir la refonte v2</a>
+        <a class="btn primary" href="/v5/pages/01-accueil.html">Ouvrir la version 5</a>
         <a class="btn" href="/ancien/pages/01-accueil.html">Voir le site d'origine</a>
       </div>
     </div>
@@ -108,98 +108,98 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border
       <p>Deux blocs à copier-coller dans des fichiers déjà présents. Zéro nouveau fichier obligatoire, zéro modification PHP.</p>
       <ol class="install-steps">
         <li>Ouvrir <code>css/team.css</code> (déjà chargé en dernier sur chaque page).</li>
-        <li>Coller le contenu de <code>refonte-v2.css</code> à la fin du fichier.</li>
-        <li>Coller le contenu de <code>refonte-v2.js</code> à la fin de <code>js/app-events.js</code> (thème, menu rétractable, progression).</li>
+        <li>Coller le contenu de <code>refonte-v5.css</code> à la fin du fichier.</li>
+        <li>Coller le contenu de <code>refonte-v5.js</code> à la fin de <code>js/app-events.js</code> (thème, menu rétractable, progression).</li>
         <li>Enregistrer et recharger la page.</li>
       </ol>
       <div class="actions">
-        <button class="btn" type="button" id="copyCssBtn">Copier refonte-v2.css</button>
-        <button class="btn" type="button" id="copyJsBtn">Copier refonte-v2.js</button>
+        <button class="btn" type="button" id="copyCssBtn">Copier refonte-v5.css</button>
+        <button class="btn" type="button" id="copyJsBtn">Copier refonte-v5.js</button>
       </div>
     </aside>
   </section>
 
   <div class="section-title">
-    <span>Pages vérifiées sur le DOM réel</span>
+    <span>Toutes les pages, à comparer avec le site d'origine</span>
     <span class="section-meta">12 pages · HTML d'origine inchangé</span>
   </div>
   <div class="grid">
     <div class="page-card">
       <div><div class="page-card-title">Accueil</div><div class="page-card-sub">Présentation NSI et consignes</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/01-accueil.html">Refonte v2</a><a class="old" href="/ancien/pages/01-accueil.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/01-accueil.html">Version 5</a><a class="old" href="/ancien/pages/01-accueil.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Ressources</div><div class="page-card-sub">Grille des logiciels et liens</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/02-ressources.html">Refonte v2</a><a class="old" href="/ancien/pages/02-ressources.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/02-ressources.html">Version 5</a><a class="old" href="/ancien/pages/02-ressources.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Activités NSI</div><div class="page-card-sub">Cartes avec barre de progression</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/03-activites.html">Refonte v2</a><a class="old" href="/ancien/pages/03-activites.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/03-activites.html">Version 5</a><a class="old" href="/ancien/pages/03-activites.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Activités Python</div><div class="page-card-sub">Parcours Langages et programmation</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/04-python.html">Refonte v2</a><a class="old" href="/ancien/pages/04-python.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/04-python.html">Version 5</a><a class="old" href="/ancien/pages/04-python.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Projets</div><div class="page-card-sub">Projets ouverts et verrouillés</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/05-projets.html">Refonte v2</a><a class="old" href="/ancien/pages/05-projets.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/05-projets.html">Version 5</a><a class="old" href="/ancien/pages/05-projets.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Mur à idées</div><div class="page-card-sub">Padlet collaboratif intégré</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/06-idees.html">Refonte v2</a><a class="old" href="/ancien/pages/06-idees.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/06-idees.html">Version 5</a><a class="old" href="/ancien/pages/06-idees.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Compte élève</div><div class="page-card-sub">Profil, lycée, langue préférée</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/07-compte.html">Refonte v2</a><a class="old" href="/ancien/pages/07-compte.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/07-compte.html">Version 5</a><a class="old" href="/ancien/pages/07-compte.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Exercice · Récursivité E1</div><div class="page-card-sub">Barre d'étapes, console, code</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/08-activite-recursivite-E1.html">Refonte v2</a><a class="old" href="/ancien/pages/08-activite-recursivite-E1.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/08-activite-recursivite-E1.html">Version 5</a><a class="old" href="/ancien/pages/08-activite-recursivite-E1.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Console Python · POO</div><div class="page-card-sub">Éditeur Skulpt, tâches et sortie</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/09-activite-python-poo.html">Refonte v2</a><a class="old" href="/ancien/pages/09-activite-python-poo.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/09-activite-python-poo.html">Version 5</a><a class="old" href="/ancien/pages/09-activite-python-poo.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Projet · Escape Game</div><div class="page-card-sub">Cahier des charges et pièces jointes</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages/10-projet-escape-game.html">Refonte v2</a><a class="old" href="/ancien/pages/10-projet-escape-game.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages/10-projet-escape-game.html">Version 5</a><a class="old" href="/ancien/pages/10-projet-escape-game.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Connexion</div><div class="page-card-sub">Formulaire public d'accès</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages-publiques/login.html">Refonte v2</a><a class="old" href="/ancien/pages-publiques/login.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages-publiques/login.html">Version 5</a><a class="old" href="/ancien/pages-publiques/login.html">Origine</a></div>
     </div>
     <div class="page-card">
       <div><div class="page-card-title">Inscription</div><div class="page-card-sub">Création de compte élève</div></div>
-      <div class="page-links"><a class="v2" href="/v2/pages-publiques/register.html">Refonte v2</a><a class="old" href="/ancien/pages-publiques/register.html">Origine</a></div>
+      <div class="page-links"><a class="v5" href="/v5/pages-publiques/register.html">Version 5</a><a class="old" href="/ancien/pages-publiques/register.html">Origine</a></div>
     </div>
   </div>
 
   <footer>
-    <span>Aperçu statique non indexé (nsi.shai.biz), données anonymisées · <a href="/COPIER-COLLER.md">Guide copier-coller</a></span>
+    <span>Démonstration interactive sur nsi.shai.biz, données anonymisées · <a href="/COPIER-COLLER.md">Guide copier-coller</a></span>
     <span>Dépôt GitHub : Dontbyshai/NSI-refont</span>
   </footer>
 </div>
 <script>
 document.getElementById("copyCssBtn").addEventListener("click", function () {
   var btn = this;
-  fetch("/refonte-v2.css").then(function (r) { return r.text(); }).then(function (txt) {
+  fetch("/refonte-v5.css").then(function (r) { return r.text(); }).then(function (txt) {
     return navigator.clipboard.writeText(txt);
   }).then(function () {
     btn.textContent = "CSS copié dans le presse-papiers";
-    setTimeout(function () { btn.textContent = "Copier refonte-v2.css"; }, 2200);
+    setTimeout(function () { btn.textContent = "Copier refonte-v5.css"; }, 2200);
   }).catch(function () {
-    location.href = "/refonte-v2.css";
+    location.href = "/refonte-v5.css";
   });
 });
 document.getElementById("copyJsBtn").addEventListener("click", function () {
   var btn = this;
-  fetch("/refonte-v2.js").then(function (r) { return r.text(); }).then(function (txt) {
+  fetch("/refonte-v5.js").then(function (r) { return r.text(); }).then(function (txt) {
     return navigator.clipboard.writeText(txt);
   }).then(function () {
     btn.textContent = "JS copié dans le presse-papiers";
-    setTimeout(function () { btn.textContent = "Copier refonte-v2.js"; }, 2200);
+    setTimeout(function () { btn.textContent = "Copier refonte-v5.js"; }, 2200);
   }).catch(function () {
-    location.href = "/refonte-v2.js";
+    location.href = "/refonte-v5.js";
   });
 });
 </script>

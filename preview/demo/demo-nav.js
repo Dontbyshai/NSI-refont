@@ -5,7 +5,7 @@
    (menus, activités, étapes, précédent / suivant, déconnexion, connexion)
    en ouvrant la page de démonstration correspondante.
    Il ne fait PAS partie de la refonte : le professeur ne doit pas l'installer.
-   Il ne modifie ni refonte-v2.css ni refonte-v2.js.
+   Il ne modifie ni refonte-v5.css ni refonte-v5.js.
    ========================================================================== */
 (function () {
   "use strict";
@@ -173,7 +173,7 @@
       if (/register/.test(here)) {
         var fn = f.querySelector("[name='us_firstname']"), ln = f.querySelector("[name='us_lastname']");
         var nm = ((fn && fn.value) || "").trim() + " " + ((ln && ln.value) || "").trim();
-        try { if (nm.trim()) localStorage.setItem("nsi-v2-name", nm.trim()); } catch (x) {}
+        try { if (nm.trim()) localStorage.setItem("nsi-v5-name", nm.trim()); } catch (x) {}
       }
       go("pages/01-accueil.html");
       return;

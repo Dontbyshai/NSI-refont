@@ -1,19 +1,31 @@
-# Alkhwarizmique (NSI) — Refonte v2
+# Refonte NSI (Alkhwarizmique) — Version 5
 
-Refonte visuelle calme, structurée et prête à l'emploi par **simple copier-coller** pour le site de spécialité NSI **Alkhwarizmique** (lycées Saint-Alyre et Sévigné-Saint-Louis).
+**Toutes les pages de la version 5 sont en ligne et interactives ici : [https://nsi.shai.biz](https://nsi.shai.biz)**
 
-- **Aperçu en ligne :** [https://nsi.shai.biz](https://nsi.shai.biz)
-- **Guide d'installation (30 secondes) :** [`COPIER-COLLER.md`](./COPIER-COLLER.md)
-- **Spécification & direction artistique (OpenSpec + unslop) :** [`openspec/spec.md`](./openspec/spec.md)
-- **Feuille de style autonome à copier-coller :** [`refonte-v2.css`](./refonte-v2.css)
+Le lien ouvre directement l'accueil du site avec la version 5. On peut cliquer partout comme sur le vrai site : le menu de gauche (Accueil, Ressources, Activités, Python, Projets, Idées, Mon compte, Déconnexion), les activités et les projets, la console Python, les étapes d'une activité, la correction et la sauvegarde. Le mode clair / sombre, le menu rétractable et le bloc « Ma progression » de l'accueil fonctionnent aussi. C'est le moyen le plus simple de voir le rendu en conditions réelles avant de l'installer.
 
-## Principe
+Pour comparer chaque page avec le site d'origine et copier les fichiers : [https://nsi.shai.biz/portail.html](https://nsi.shai.biz/portail.html)
 
-Aucun fichier PHP ni HTML n'est modifié, aucune police n'est à héberger et aucun script supplémentaire n'est nécessaire : il suffit de coller [`refonte-v2.css`](./refonte-v2.css) à la fin de `css/team.css` (déjà chargé en dernier sur toutes les pages du site).
+## Ce que change la version 5
 
-## Palette utilisée
+- Le logo Alkhwarizmique (portrait d'al-Khwârizmî) dans le menu, la connexion et l'inscription.
+- Une barre latérale fixe à gauche, sur le modèle de kedge.notianote.fr, avec des icônes au trait.
+- Le mode clair (palette crème, pierre, lavande et ardoise) et le mode sombre, au choix ou selon l'appareil.
+- Un menu rétractable sur ordinateur.
+- Un pied de menu avec le bouton de thème, la pastille de l'élève (initiales) et la déconnexion.
+- Un bloc « Ma progression » sur l'accueil.
 
-- **Lavande (accent) :** `#A393DC` / `#6151A6` (contraste AA ≥ 5,9:1)
-- **Pierre (bordures & surfaces secondaires) :** `#DFDFD6` / `#F2F1E6`
-- **Crème (toile de fond) :** `#FAF9ED`
-- **Ardoise (texte & chrome) :** `#555C63` / `#23272B`
+## Installation
+
+Rien à modifier dans le PHP ni dans le HTML, et aucun nouveau fichier à ajouter sur le serveur :
+
+1. Coller tout le contenu de [`refonte-v5.css`](./refonte-v5.css) à la fin de `css/team.css`.
+2. Coller tout le contenu de [`refonte-v5.js`](./refonte-v5.js) à la fin de `js/app-events.js`.
+
+Le détail est dans [`COPIER-COLLER.md`](./COPIER-COLLER.md).
+
+## Contenu du dépôt
+
+- `refonte-v5.css` et `refonte-v5.js` : les deux fichiers de la version 5.
+- `pages/`, `pages-publiques/`, `css/`, `js/`, `img/` : copie des pages du site d'origine (données personnelles remplacées par des valeurs fictives).
+- `preview/` : les pages publiées sur nsi.shai.biz. `preview/demo/demo-nav.js` sert uniquement à faire fonctionner les clics de la démonstration en ligne ; il ne faut pas l'installer sur le site du professeur.
